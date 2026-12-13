@@ -1,75 +1,182 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import ProjectVisual from "@/components/projects/ProjectVisual";
+import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
+import { getPortfolioStats } from "@/data/stats";
 
 export default function Home() {
+  const stats = getPortfolioStats();
+  const topHighlight = PROJECTS.find((p) => p.slug === "spil-maritime-drl");
+  const secondaryHighlights = [
+    PROJECTS.find((p) => p.slug === "caliber-sparekit-plantpulse"),
+    PROJECTS.find((p) => p.slug === "poisson-tabat-peatland"),
+    PROJECTS.find((p) => p.slug === "airnav-aviation-analytics"),
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const indexLinks = [
+    {
+      index: "01",
+      title: "Profile & verified honors",
+      meta: `Universitas Airlangga · GPA ${PROFILE.gpa} · ${stats.externalPodiums} Podiums (${stats.firstPlaces}× 1st)`,
+      href: "/profile",
+    },
+    {
+      index: "02",
+      title: "Experience & technical stack",
+      meta: `PT SPIL · AirNav Indonesia · ${stats.teachingCoursesCount}× FTMM TA · IRIS R&D Director`,
+      href: "/experience",
+    },
+    {
+      index: "03",
+      title: "Systems & research archive",
+      meta: `${stats.flagshipCount} Flagship Builds · ${stats.totalProjects} Total Works · ${stats.liveDemoCount} Live Demos`,
+      href: "/projects",
+    },
+    {
+      index: "04",
+      title: "Contact & links",
+      meta: "Graduating Aug 2027 · GitHub · LinkedIn · Kaggle · Email",
+      href: "/contact",
+    },
+  ];
+
   return (
-    <div className="flex flex-col md:flex-row items-center justify-between min-h-[85vh] text-left gap-12 lg:gap-20 animate-in fade-in duration-1000 relative max-w-7xl mx-auto px-4 md:px-8">
-      
-      {/* Comets / Shooting Stars for Home Only */}
-      <div className="absolute top-10 left-10 w-px h-32 bg-gradient-to-b from-transparent via-accent to-transparent opacity-40 transform rotate-45 pointer-events-none animate-[pulse_3s_ease-in-out_infinite]"></div>
-      <div className="absolute bottom-20 right-20 w-px h-40 bg-gradient-to-b from-transparent via-foreground to-transparent opacity-20 transform -rotate-45 pointer-events-none animate-[pulse_4s_ease-in-out_infinite_1s]"></div>
+    <div className="w-full min-w-0">
+      <OrbitHero ringSeconds={52} />
 
-      {/* Left Column: Content & Buttons */}
-      <div className="flex-1 space-y-8 relative z-10 order-2 md:order-1 flex flex-col items-center md:items-start text-center md:text-left">
-        {/* Hero Badge */}
-        <div className="hero-badge inline-flex items-center space-x-3 bg-foreground/[0.03] border border-accent/20 rounded-full px-5 py-2 text-sm w-max shadow-[0_0_15px_rgba(226,194,117,0.15)] backdrop-blur-md reveal visible">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent shadow-[0_0_8px_rgba(226,194,117,1)]"></span>
-          </span>
-          <span className="text-gray-300 font-medium tracking-wide uppercase">Get to Know Me</span>
-        </div>
+      {/* Selected Flagships & Directory */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 border-t border-hairline space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left: Lead Featured Work (SPIL Game + Thesis DRL) */}
+          {topHighlight && (
+            <div className="lg:col-span-7 min-w-0">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono text-[12px] text-accent">
+                  02 · Lead thesis &amp; internship work
+                </span>
+                <Link
+                  href={`/projects/${topHighlight.slug}`}
+                  className="text-[13px] font-medium text-accent hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Open case study</span>
+                  <ArrowUpRight size={14} strokeWidth={1.5} />
+                </Link>
+              </div>
 
-        {/* Main Headline */}
-        <div className="space-y-6">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.1]">
-            Faiz Iqbal <br className="hidden md:block" /><span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-foreground to-accent animate-gradient-text">Itishom</span>
-          </h1>
-          <h2 className="text-2xl md:text-3xl font-medium text-muted">
-            I'm a <span className="text-foreground glow-text font-semibold tracking-wide">Data Science student who loves social science.</span>
-          </h2>
-          <p className="text-lg md:text-xl text-muted max-w-xl leading-relaxed">
-          Driven by data, fueled by innovation, solving problems through actionable insights and transformative solutions.
-          </p>
-        </div>
+              <Link
+                href={`/projects/${topHighlight.slug}`}
+                className="group block rounded-[16px] bg-card border border-hairline hover:border-strong transition-colors duration-150 p-3.5"
+              >
+                <ProjectVisual
+                  project={topHighlight}
+                  aspectClass="aspect-[16/9]"
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                />
+                <div className="px-2 pt-4 pb-2 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-serif text-[20px] md:text-[22px] font-medium text-ink group-hover:text-accent transition-colors duration-150">
+                      {topHighlight.title}
+                    </h2>
+                    <p className="text-[14px] text-secondary mt-1 line-clamp-2">
+                      {topHighlight.summary}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[12px] text-muted tabular-nums shrink-0 pt-1">
+                    {topHighlight.period}
+                  </span>
+                </div>
+              </Link>
+            </div>
+          )}
 
-        {/* Bottom CTA / Info moved up */}
-        <div className="pt-4 flex flex-wrap justify-center md:justify-start gap-4">
-          <Link href="/profile" className="btn-primary px-8 py-3.5 rounded-full bg-accent text-background font-bold shadow-[0_0_20px_var(--star-glow-strong)] transition-all hover:scale-105">
-            Explore My Journey
-          </Link>
-          <Link href="/projects" className="btn-primary px-8 py-3.5 rounded-full backdrop-blur-sm border border-border-light text-foreground font-bold hover:shadow-[0_0_20px_var(--star-glow)] transition-all hover:scale-105">
-            View Projects
-          </Link>
-          <a href="/cv-faiz-iqbal.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-3.5 rounded-full backdrop-blur-sm bg-foreground/5 border border-border-light text-foreground font-bold hover:border-accent/40 hover:bg-accent/10 transition-all hover:-translate-y-1 flex items-center gap-2 group">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:text-accent transition-colors"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Resume
-          </a>
-        </div>
-      </div>
-
-      {/* Right Column: Abstract Animated Centerpiece (Star / Astrolabe) */}
-      <div className="flex-1 flex items-center justify-center relative w-full max-w-md order-1 md:order-2">
-        <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] flex items-center justify-center pointer-events-none">
-          {/* Outer Orbit */}
-          <div className="absolute inset-0 rounded-full border border-accent/20 border-dashed animate-[spin_20s_linear_infinite]"></div>
-          {/* Inner Orbit */}
-          <div className="absolute inset-10 lg:inset-16 rounded-full border border-white/10 animate-[spin_15s_linear_infinite_reverse]">
-            <div className="absolute top-0 left-1/2 w-3 h-3 bg-foreground rounded-full shadow-[0_0_15px_white] -translate-x-1/2 -translate-y-1/2"></div>
+          {/* Right: Site Directory */}
+          <div className="lg:col-span-5 min-w-0">
+            <div className="mb-4">
+              <span className="font-mono text-[12px] text-muted">
+                03 · Index
+              </span>
+            </div>
+            <div className="rounded-[16px] bg-card border border-hairline divide-y divide-hairline overflow-hidden">
+              {indexLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-raised/70 transition-colors duration-150"
+                >
+                  <div className="flex items-start gap-4 min-w-0 flex-1">
+                    <span className="font-mono text-[12px] text-accent tabular-nums pt-0.5 shrink-0">
+                      {item.index}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-medium text-ink">
+                        {item.title}
+                      </p>
+                      <p className="text-[13px] text-muted truncate mt-0.5">
+                        {item.meta}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.5}
+                    className="text-muted group-hover:text-ink transition-colors duration-150 shrink-0"
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
-          {/* Deep Glow */}
-          <div className="absolute inset-16 lg:inset-24 rounded-full bg-accent/10 blur-3xl animate-pulse"></div>
-          {/* Core Star */}
-          <div className="relative z-10 text-8xl lg:text-9xl text-accent drop-shadow-[0_0_35px_rgba(226,194,117,0.8)] animate-[pulse_3s_ease-in-out_infinite]">
-            ✦
-          </div>
-          {/* Data Nodes */}
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-foreground rounded-full shadow-[0_0_8px_white] animate-twinkle stagger-1"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-2.5 h-2.5 bg-accent rounded-full shadow-[0_0_12px_rgba(226,194,117,1)] animate-twinkle stagger-3"></div>
-          <div className="absolute top-1/2 right-0 w-1.5 h-1.5 bg-foreground/60 rounded-full animate-twinkle stagger-2"></div>
-          <div className="absolute bottom-1/3 left-4 w-2 h-2 bg-accent/60 rounded-full animate-twinkle stagger-4"></div>
         </div>
-      </div>
 
+        {/* Secondary Flagship Strip */}
+        <div className="pt-8 border-t border-hairline space-y-5">
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-mono text-[12px] text-muted">
+              04 · More Flagship Systems
+            </span>
+            <Link
+              href="/projects"
+              className="text-[13px] font-medium text-ink hover:text-accent inline-flex items-center gap-1 transition-colors duration-150"
+            >
+              <span>Explore all {stats.flagshipCount} flagships</span>
+              <ArrowRight size={14} strokeWidth={1.5} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {secondaryHighlights.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/projects/${item.slug}`}
+                className="group rounded-[14px] bg-card border border-hairline hover:border-strong p-4 flex flex-col gap-3 transition-colors duration-150"
+              >
+                <ProjectVisual
+                  project={item}
+                  aspectClass="aspect-[16/10]"
+                  sizes="(max-width: 768px) 100vw, 360px"
+                />
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="text-accent font-medium truncate">
+                      {item.award ? item.award.placement : item.category}
+                    </span>
+                    <span className="text-muted tabular-nums shrink-0">
+                      {item.year}
+                    </span>
+                  </div>
+                  <h3 className="text-[15.5px] font-medium text-ink group-hover:text-accent transition-colors duration-150 line-clamp-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13px] text-secondary line-clamp-2">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,213 @@
+import type { ExperienceItem } from "./types";
+
+export const EXPERIENCES: ExperienceItem[] = [
+  // =========================================================
+  // TRACK 1: INDUSTRY INTERNSHIPS
+  // =========================================================
+  {
+    id: "pt-spil",
+    track: "industry",
+    role: "AI & Data Science Intern (Thesis Track)",
+    org: "PT Salam Pacific Indonesia Lines (PT SPIL)",
+    shortOrg: "PT SPIL",
+    period: "Jan 2026 – Jul 2026",
+    current: false,
+    monogram: "SP",
+    highlightMetric: "IDR 1,593.6M DRL mean net revenue (+14.3% vs heuristic bot)",
+    points: [
+      "Built the SPIL Game: 4 Jalur maritime operations web simulator (Next.js/React/TypeScript) with 74 passing automated tests and calibrated heuristic bots benchmarked across 200 deterministic seeds.",
+      "Conducted Undergraduate Thesis research training MaskablePPO Deep Reinforcement Learning agents for multi-corridor container slot pricing and allocation, achieving IDR 1,593.6M mean net revenue (+2.4% vs Simulated Annealing, +14.3% vs heuristic bots, Friedman χ² = 870.65, p < 0.001).",
+      "Kept simulator and research boundaries strictly documented: production game bots use calibrated heuristics while the Python DRL suite evaluates reproducible offline policy performance.",
+    ],
+  },
+  {
+    id: "airnav-indonesia",
+    track: "industry",
+    role: "Data Analyst & Software Engineering Intern (PKL)",
+    org: "PERUM LPPNPI (AirNav Indonesia — Cabang Surabaya)",
+    shortOrg: "AirNav Surabaya",
+    period: "Feb 2026 – Mar 2026",
+    current: false,
+    logo: "/experience/airnav-logo.webp",
+    monogram: "AN",
+    highlightMetric: "1 hr → 1 min reporting · 8 ICAO branches",
+    points: [
+      "Engineered Airsight, an internal Laravel 12 + Filament v3 aviation analytics and automated Excel/PDF reporting platform serving 8 ICAO operational branches under Cabang Surabaya.",
+      "Automated parsing and reconciliation of historical daily flight movement, runway utilization, and peak-hour logs — cutting manual report assembly from ~1 hour to under 1 minute.",
+      "Delivered drill-down YoY/MoM performance indicators and standardized audit tables for operational planning (built strictly over historical log batches rather than live radar feeds).",
+    ],
+  },
+
+  // =========================================================
+  // TRACK 2: ACADEMIC TEACHING ASSISTANTSHIPS (3 COURSES)
+  // =========================================================
+  {
+    id: "ta-strukdat",
+    track: "teaching",
+    role: "Teaching Assistant — Data Structures (Struktur Data)",
+    org: "Faculty of Advanced Technology and Multidiscipline (FTMM), Universitas Airlangga",
+    shortOrg: "FTMM UNAIR",
+    period: "Odd Semester 2026/2027",
+    current: true,
+    logo: "/experience/unair-logo.webp",
+    monogram: "DS",
+    highlightMetric: "Strukdat Gaming · 60-player live SSE quiz",
+    points: [
+      "Built Strukdat Gaming, an interactive 2.5D isometric Stack, Queue, and Graph learning lab paired with a Server-Sent Events (SSE) multiplayer classroom quiz supporting 60 concurrent students.",
+      "Authored practicum modules on Hash Tables and Graphs (TM12–TM13) alongside custom animated instructional videos.",
+    ],
+  },
+  {
+    id: "ta-datmin2",
+    track: "teaching",
+    role: "Teaching Assistant — Data Mining II Practicum",
+    org: "Faculty of Advanced Technology and Multidiscipline (FTMM), Universitas Airlangga",
+    shortOrg: "FTMM UNAIR",
+    period: "Odd Semester 2026/2027",
+    current: true,
+    logo: "/experience/unair-logo.webp",
+    monogram: "DM",
+    highlightMetric: "PyTorch · timm · Optuna CIFAR-10 lab",
+    points: [
+      "Authored dual bare/annotated CIFAR-10 computer vision practicum notebooks benchmarking classical features (PCA, HOG, Color Histograms, GLCM + SVM/RF), scratch CNN vs ViT-Mini, and transfer learning (ConvNeXt-Tiny, DeiT-Small, Swin-Tiny).",
+      "Embedded strict leakage prevention (train-only normalization statistics), AMP fp16 Kaggle P100 workflows, freeze/unfreeze ablation, and 12-trial Optuna MedianPruner tuning.",
+    ],
+  },
+  {
+    id: "ta-komstat",
+    track: "teaching",
+    role: "Teaching Assistant — Statistical Computing (Komputasi Statistika)",
+    org: "Faculty of Advanced Technology and Multidiscipline (FTMM), Universitas Airlangga",
+    shortOrg: "FTMM UNAIR",
+    period: "Even Semester 2025/2026",
+    current: false,
+    logo: "/experience/unair-logo.webp",
+    monogram: "SC",
+    highlightMetric: "RMarkdown labs + OLS vs MLE animations",
+    points: [
+      "Prepared reproducible RMarkdown practicum notebooks and response sessions covering numerical optimization, Ordinary Least Squares (OLS), and Maximum Likelihood Estimation (MLE).",
+      "Produced visual explainer animations (OLS vs MLE, Visual Guide to MLE) to clarify likelihood intuition for second-year Data Science cohorts.",
+    ],
+  },
+
+  // =========================================================
+  // TRACK 3: RESEARCH LEADERSHIP & CAMPUS ORGANIZATIONS
+  // =========================================================
+  {
+    id: "iris-director",
+    track: "leadership",
+    role: "Director of Research and Development",
+    org: "Innovative Research on Intelligence Systems (IRIS Unair)",
+    shortOrg: "IRIS Unair",
+    period: "Jan 2026 – Present",
+    current: true,
+    logo: "/experience/iris-logo.webp",
+    monogram: "IR",
+    highlightMetric: "Led 28 members · 4 R&D tracks · Anti-leakage ML sim",
+    points: [
+      "Directed a 28-member R&D division (4 Project Managers, 3 Competition Managers, and 21 Researchers) across 4 long-term applied tracks: GlucoSight, TB-Insight, Smart System Ormawa, and IRIS Market Intelligence.",
+      "Engineered the anti-leakage semi-synthetic electricity market simulator for IRIS × Avalon Kaggle Clash 3, closing a 96.8% target leak and 0.00000 external lookup exploit.",
+      "Guided division competition readiness and research quality reviews contributing to 14+ national and international awards during 2026.",
+    ],
+  },
+  {
+    id: "bem-irjen",
+    track: "leadership",
+    role: "Inspectorate General",
+    org: "Student Executive Board FTMM Universitas Airlangga",
+    shortOrg: "BEM FTMM UNAIR",
+    period: "Jan 2025 – Jan 2026",
+    current: false,
+    logo: "/experience/bem-peta-logo.webp",
+    monogram: "BM",
+    highlightMetric: "119 staff evaluated · 18 work programs",
+    points: [
+      "Supervised, audited, and mentored the Kekraf, PBSO, and PSDM ministries, serving on the Steering Committee for 18 cabinet work programs.",
+      "Operated the monthly talent-tracking and KPI evaluation system covering 119 staff across 12 ministries.",
+    ],
+  },
+  {
+    id: "iris-researcher",
+    track: "leadership",
+    role: "Researcher (Batch 2023)",
+    org: "Innovative Research on Intelligence Systems (IRIS Unair)",
+    shortOrg: "IRIS Unair",
+    period: "Feb 2025 – Dec 2025",
+    current: false,
+    logo: "/experience/iris-logo.webp",
+    monogram: "IR",
+    highlightMetric: "Researcher of the Year 2025 · 1st Kaggle Clash 3",
+    points: [
+      "Named IRIS Researcher of the Year 2025 and won 1st Place in Kaggle Clash 3.",
+      "Completed 2 short-term and 1 long-term applied NLP research project on Maduranese–Indonesian neural machine translation (Cendol/NanoT5).",
+    ],
+  },
+  {
+    id: "bsi-coordinator",
+    track: "leadership",
+    role: "Coordinator",
+    org: "BSI Scholarship Awardee Association of Universitas Airlangga",
+    shortOrg: "BSI Scholarship UNAIR",
+    period: "Oct 2024 – Present",
+    current: true,
+    monogram: "BS",
+    points: [
+      "Served as official mediator across scholarship awardees, mentors, and Bank Syariah Indonesia (BSI) program representatives.",
+      "Led and organized the BSI Scholarship Workshop & Sharing Session 2025 for awardee cohorts.",
+    ],
+  },
+  {
+    id: "kkn-bbk-8",
+    track: "leadership",
+    role: "Tech & Digital Education Lead (KKN-BBK 8)",
+    org: "Universitas Airlangga Community Service — Desa Demung 2, Situbondo",
+    shortOrg: "KKN-BBK 8 UNAIR",
+    period: "Jul 2026 – Aug 2026",
+    current: false,
+    monogram: "KK",
+    points: [
+      'Designed and built EduWash "Kaka PINTAS", an interactive Next.js 16 + @dnd-kit sanitation education web game for primary-school hygiene outreach.',
+    ],
+  },
+  {
+    id: "bem-adkesma",
+    track: "leadership",
+    role: "Staff, Ministry of Student Advocacy and Welfare (Adkesma)",
+    org: "Student Executive Board FTMM Universitas Airlangga",
+    shortOrg: "BEM FTMM UNAIR",
+    period: "Feb 2024 – Jan 2025",
+    current: false,
+    logo: "/experience/bem-aksara-logo.webp",
+    monogram: "AD",
+    points: [
+      "Served as Chief of Committee (CoC) for DILAN (Monthly Discussions) and SIDIKA, and contributed across 13 student advocacy and welfare programs (2 CoC, 5 Coordinator roles).",
+    ],
+  },
+  {
+    id: "himatesda-kesma",
+    track: "leadership",
+    role: "Student Welfare Staff (Kesma)",
+    org: "Data Science Student Association (HIMATESDA), Universitas Airlangga",
+    shortOrg: "HIMATESDA",
+    period: "Mar 2024 – Dec 2024",
+    current: false,
+    monogram: "HM",
+    points: [
+      "Led execution for Silabus Sains Data (SSD) and Kesma Information Tools (KIT), contributing across 6 departmental student-support initiatives.",
+    ],
+  },
+  {
+    id: "jjua-staff",
+    track: "leadership",
+    role: "Organizational Staff",
+    org: "Ju-Jitsu Student Activity Unit (UKM JJUA), Universitas Airlangga",
+    shortOrg: "UKM JJUA",
+    period: "Oct 2023 – Nov 2024",
+    current: false,
+    logo: "/experience/jjua-logo.webp",
+    monogram: "JJ",
+    points: [
+      "Supported core training schedules, event coordination, and the 2024 campus student-organization exhibition.",
+    ],
+  },
+];

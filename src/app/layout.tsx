@@ -1,42 +1,39 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource/instrument-sans/400.css";
+import "@fontsource/instrument-sans/500.css";
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/newsreader/500.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
+import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
-import BackgroundGlow from "@/components/BackgroundGlow";
-import ScrollReveal from "@/components/ScrollReveal";
-import ParticlesBackground from "@/components/ParticlesBackground";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Faiz Iqbal Itishom | Data Analyst & Automation Practitioner",
-  description: "Portfolio of Faiz Iqbal Itishom. Discover my journey navigating the data universe, blending statistical rigor with modern technology to deliver brilliant insights.",
+  metadataBase: new URL("https://faiziqbal.vercel.app"),
+  title: {
+    default: "Faiz Iqbal Itishom — AI & Data Systems Engineer Portfolio",
+    template: "%s — Faiz Iqbal Itishom",
+  },
+  description:
+    "Portfolio of Faiz Iqbal Itishom — AI & Data Systems Engineer (Applied ML, GeoAI, Interactive Analytics). AI Intern at PT SPIL, AirNav Indonesia PKL alumnus, Director of R&D at IRIS Unair, 20 data competition podiums (8× 1st place).",
   openGraph: {
-    title: "Faiz Iqbal Itishom | Portfolio",
-    description: "Data Analyst & Automation Practitioner based in Indonesia.",
-    url: "https://faiziqbal.vercel.app", 
-    siteName: "Faiz Iqbal Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Faiz Iqbal Itishom Portfolio Preview",
-      },
-    ],
+    title: "Faiz Iqbal Itishom — AI & Data Systems Engineer",
+    description:
+      "Applied ML, GeoAI spatial analytics, Deep RL thesis work, and interactive decision systems — 20 external podiums (8× 1st place).",
+    url: "https://faiziqbal.vercel.app",
+    siteName: "Faiz Iqbal Itishom",
     locale: "en_ID",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Faiz Iqbal Itishom | Portfolio",
-    description: "Data Analyst & Automation Practitioner based in Indonesia.",
-    images: ["/og-image.png"],
+    title: "Faiz Iqbal Itishom — AI & Data Systems Engineer",
+    description:
+      "Applied ML, GeoAI spatial analytics, Deep RL thesis work, and interactive decision systems.",
   },
 };
 
@@ -46,18 +43,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body
-        className={`${inter.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col relative`}
-      >
-        <ParticlesBackground />
-        <BackgroundGlow />
-        <ScrollReveal />
-        <Navbar />
-        <main className="flex-1 mt-24 max-w-7xl mx-auto w-full px-6 md:px-12 pb-10 relative z-10 shadow-none bg-transparent py-0">
-          {children}
-        </main>
-        <Footer />
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="font-sans antialiased bg-page text-ink min-h-screen flex flex-col">
+        <ThemeProvider>
+          <Navbar />
+          <main className="flex-1 w-full min-w-0 pt-16">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

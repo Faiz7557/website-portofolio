@@ -1,288 +1,399 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
+import ProfilePortrait from "@/components/profile/ProfilePortrait";
+import { AWARDS } from "@/data/awards";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { PROFILE } from "@/data/profile";
+import { getPortfolioStats } from "@/data/stats";
 
-export default function Profile() {
-  const [theme, setTheme] = useState("dark");
+export const metadata: Metadata = {
+  title: "Profile & Honors",
+  description:
+    "Academic background (GPA 3.52/4.00), verified certifications, UKBI 686, and 20 external competition podiums by Faiz Iqbal Itishom.",
+};
 
-  useEffect(() => {
-    // Read initial theme
-    const saved = localStorage.getItem("theme");
-    if (saved) setTheme(saved);
+export default function ProfilePage() {
+  const stats = getPortfolioStats();
 
-    // Listen for toggle-theme events dispatched by Navbar
-    const handleThemeChange = () => {
-      const current = localStorage.getItem("theme") ?? "dark";
-      setTheme(current);
-    };
-    window.addEventListener("storage", handleThemeChange);
+  const quickStats = [
+    { figure: String(stats.externalPodiums), label: "External podiums" },
+    { figure: `${stats.firstPlaces}×`, label: "1st place finishes" },
+    { figure: "3.52", label: "Current GPA" },
+    { figure: String(stats.totalProjects), label: "Verified works" },
+  ];
 
-    // Also listen via MutationObserver on <html> class changes
-    const observer = new MutationObserver(() => {
-      const isLight = document.documentElement.classList.contains("light-mode");
-      setTheme(isLight ? "light" : "dark");
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  const firstPlaceAwards = AWARDS.filter(
+    (a) => a.scope === "external" && a.tier === "1st"
+  );
+  const podiumRunnerAwards = AWARDS.filter(
+    (a) => a.scope === "external" && (a.tier === "2nd" || a.tier === "3rd")
+  );
+  const honorableAndFinalists = AWARDS.filter(
+    (a) =>
+      a.scope === "external" &&
+      (a.tier === "honorable" ||
+        a.tier === "finalist" ||
+        a.tier === "semifinalist" ||
+        a.tier === "rank" ||
+        a.tier === "selection")
+  );
+  const internalAwards = AWARDS.filter((a) => a.scope === "internal");
 
-    return () => {
-      window.removeEventListener("storage", handleThemeChange);
-      observer.disconnect();
-    };
-  }, []);
-
-  const [profilePhoto, setProfilePhoto] = useState<string>("");
-
-  useEffect(() => {
-    const baseName = theme === "light" ? "faiz-profile-light" : "faiz-profile-dark";
-
-    const tryLoad = (extensions: string[]) => {
-      if (extensions.length === 0) {
-        setProfilePhoto(""); // show fallback star
-        return;
-      }
-      const [ext, ...rest] = extensions;
-      const img = new window.Image();
-      img.src = `/${baseName}.${ext}`;
-      img.onload = () => setProfilePhoto(`/${baseName}.${ext}`);
-      img.onerror = () => tryLoad(rest);
-    };
-
-    tryLoad(["jpg", "jpeg", "png", "webp"]);
-  }, [theme]);
   return (
-    <div className="flex flex-col space-y-16 animate-in fade-in duration-1000 mt-12 relative z-10">
-      
-      {/* Bio Section */}
-      <section className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-20 relative px-4 md:px-0">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[120%] bg-accent/5 rounded-[100%] blur-[100px] -z-10 pointer-events-none"></div>
-
-        {/* Text Content */}
-        <div className="flex-1 space-y-8 relative z-10 w-full">
-          <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full border border-accent/30 bg-accent/5 backdrop-blur-md shadow-[0_0_20px_rgba(226,194,117,0.1)]">
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+    <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-16 space-y-16 animate-enter">
+      {/* Header & Bio Split */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-7 space-y-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[12px] text-muted">
+              01 / Profile
             </span>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase">Open for Collaboration</span>
+            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[6px] bg-card border border-hairline text-[12px] text-secondary">
+              <span className="w-1.5 h-1.5 rounded-full bg-positive" />
+              {PROFILE.availability}
+            </span>
           </div>
-          
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-foreground tracking-tight leading-tight">
-            Bridging Data with <br className="hidden lg:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-accent/80 dark:via-[#f0d588] to-accent drop-shadow-sm">Human Impact.</span>
+
+          <h1 className="font-serif text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+            AI &amp; Data Systems shaped by{" "}
+            <span className="italic font-normal text-secondary">
+              operational evidence
+            </span>
           </h1>
-          
-          <div className="space-y-4 max-w-2xl relative">
-            <div className="absolute left-0 top-2 bottom-2 w-1 bg-gradient-to-b from-accent/80 to-transparent rounded-full"></div>
-            <p className="text-lg md:text-xl text-foreground/90 leading-relaxed font-normal pl-6">
-              I am <span className="font-bold text-foreground">Faiz Iqbal Itishom</span>, a Data Science & Technology undergraduate at Universitas Airlangga. I specialize in transforming complex datasets into intuitive, actionable insights that drive decision-making.
-            </p>
-            <p className="text-base md:text-lg text-muted leading-relaxed font-light pl-6">
-              Beyond the algorithms, my deep interest in <span className="text-foreground font-medium">social science</span> fuels my leadership and organizational endeavors. Over the past five semesters, I've actively led teams and academically competed in both international and national levels, forming a firm belief that the best technological solutions are those built with a profound understanding of the people they serve.
-            </p>
+
+          <div className="space-y-4 max-w-2xl text-[15px] md:text-[16px] leading-[1.68] text-secondary">
+            {PROFILE.bioParagraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
-          
-          {/* Quick Stats / Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4">
-             <div className="flex flex-col p-4 md:p-5 rounded-2xl bg-foreground/5 border border-border-light backdrop-blur-sm hover:border-accent/40 transition-colors">
-               <span className="text-3xl font-black text-accent mb-1 drop-shadow-md">30+</span>
-               <span className="text-xs text-muted uppercase tracking-wider font-semibold">Competitions</span>
-             </div>
-             <div className="flex flex-col p-4 md:p-5 rounded-2xl bg-foreground/5 border border-border-light backdrop-blur-sm hover:border-accent/40 transition-colors">
-               <span className="text-3xl font-black text-accent mb-1 drop-shadow-md">3.50</span>
-               <span className="text-xs text-muted uppercase tracking-wider font-semibold">Current GPA</span>
-             </div>
-             <div className="flex flex-col p-4 md:p-5 rounded-2xl bg-foreground/5 border border-border-light backdrop-blur-sm hover:border-accent/40 transition-colors col-span-2 md:col-span-1">
-               <span className="text-3xl font-black text-accent mb-1 drop-shadow-md">5+</span>
-               <span className="text-xs text-muted uppercase tracking-wider font-semibold">Organizations</span>
-             </div>
+
+          {/* Quick Stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            {quickStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-[12px] bg-card border border-hairline p-4"
+              >
+                <p className="font-mono text-[24px] sm:text-[26px] font-medium text-ink tabular-nums leading-none">
+                  {stat.figure}
+                </p>
+                <p className="text-[12px] text-muted mt-2">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link
+              href="/experience"
+              className="h-10 px-4 rounded-[8px] bg-ink text-page text-[14px] font-medium inline-flex items-center gap-2 hover:opacity-90 transition-opacity duration-150"
+            >
+              <span>View experience</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </Link>
+            <Link
+              href="/projects"
+              className="h-10 px-4 rounded-[8px] bg-card border border-strong text-ink text-[14px] font-medium inline-flex items-center gap-2 hover:bg-raised transition-colors duration-150"
+            >
+              <span>Explore {stats.flagshipCount} flagships</span>
+              <ArrowRight size={15} strokeWidth={1.5} className="text-muted" />
+            </Link>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-4 rounded-[8px] bg-card border border-hairline text-secondary hover:text-ink text-[14px] font-medium inline-flex items-center gap-2 hover:bg-raised transition-colors duration-150"
+            >
+              <span>Resume PDF</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} className="text-muted" />
+            </a>
           </div>
         </div>
 
-        {/* Squircle Image Layout */}
-        <div className="w-full max-w-[320px] md:max-w-[400px] aspect-[4/5] relative flex-shrink-0 group mx-auto lg:mx-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent rounded-[3rem] transform rotate-3 scale-105 opacity-50 blur-xl group-hover:opacity-80 transition-opacity duration-700"></div>
-          
-          {/* Main Photo Card - Squircle */}
-          <div className="absolute inset-0 rounded-[3rem] border border-border-light shadow-2xl overflow-hidden bg-white/40 dark:bg-[#0c0d14] backdrop-blur-xl z-10 transform transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-[1.03]">
-            {profilePhoto ? (
-              <Image 
-                src={profilePhoto}
-                alt="Faiz Iqbal Itishom"
-                fill
-                unoptimized={process.env.NODE_ENV === 'development'}
-                className="object-cover object-top opacity-100 transition-transform duration-[2000ms] group-hover:scale-110"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-foreground/5">
-                <span className="text-8xl text-accent/50 drop-shadow-[0_0_15px_rgba(226,194,117,0.5)]">✦</span>
-              </div>
-            )}
-            {/* Inner Glass Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 dark:from-black/80 dark:via-black/10 to-transparent opacity-80 z-20 pointer-events-none"></div>
+        {/* Portrait Card */}
+        <div className="lg:col-span-5 max-w-[380px] w-full mx-auto lg:mx-0 lg:ml-auto">
+          <ProfilePortrait />
+        </div>
+      </section>
+
+      {/* Education & Credentials */}
+      <section className="pt-12 border-t border-hairline grid grid-cols-1 lg:grid-cols-2 gap-10">
+        {/* Education */}
+        <div className="space-y-6">
+          <div className="flex items-center gap-2.5">
+            <GraduationCap
+              size={18}
+              strokeWidth={1.5}
+              className="text-accent"
+            />
+            <span className="font-mono text-[12px] text-muted">
+              02 / Education
+            </span>
           </div>
-          
-          {/* Floating Badge Area */}
-          <div className="absolute -bottom-4 -left-4 md:-bottom-8 md:-left-8 z-30 bg-black/80 dark:bg-black/60 backdrop-blur-xl border border-white/20 dark:border-white/10 p-3 md:p-4 rounded-2xl shadow-2xl transform transition-transform duration-700 group-hover:-translate-y-2 group-hover:translate-x-2 flex items-center gap-3 md:gap-4">
-             <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 dark:bg-accent/20 flex items-center justify-center border border-accent/40 text-xl md:text-2xl shadow-[0_0_15px_rgba(226,194,117,0.3)]">
-                🚀
-             </div>
-             <div>
-               <p className="text-white font-bold text-xs md:text-sm">Data Science</p>
-               <p className="text-accent text-[10px] md:text-xs font-mono uppercase tracking-widest mt-0.5">Surabaya, ID</p>
-             </div>
+
+          <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink leading-tight">
+            Academic background
+          </h2>
+
+          <div className="space-y-4">
+            {PROFILE.education.map((edu) => (
+              <div
+                key={edu.school}
+                className="rounded-[14px] bg-card border border-hairline p-6 space-y-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[18px] font-medium text-ink">
+                      {edu.school}
+                    </h3>
+                    <p className="text-[14px] text-secondary mt-0.5">
+                      {edu.degree}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[12px] text-muted tabular-nums shrink-0">
+                    {edu.period}
+                  </span>
+                </div>
+
+                <ul className="pt-3 border-t border-hairline space-y-2 text-[14px] text-secondary">
+                  {edu.highlights.map((item) => (
+                    <li key={item} className="flex items-baseline gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 translate-y-[-1px]" />
+                      <span className="tabular-nums">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certifications & Language Proficiency */}
+        <div className="space-y-6">
+          <div className="flex items-center gap-2.5">
+            <Award size={18} strokeWidth={1.5} className="text-accent" />
+            <span className="font-mono text-[12px] text-muted">
+              03 / Credentials &amp; Training
+            </span>
+          </div>
+
+          <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink leading-tight">
+            Certifications &amp; proficiency
+          </h2>
+
+          <div className="rounded-[14px] bg-card border border-hairline p-6">
+            <ul className="divide-y divide-hairline">
+              {CERTIFICATIONS.map((cert) => (
+                <li
+                  key={cert.title}
+                  className="py-3.5 first:pt-1 last:pb-1 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-4 text-[14px]">
+                    <span className="font-medium text-ink">{cert.title}</span>
+                    <span className="font-mono text-[12px] text-accent tabular-nums shrink-0">
+                      {cert.meta}
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-muted">
+                    {cert.issuer}
+                    {cert.note ? ` · ${cert.note}` : ""}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Education & Certifications */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-12">
-        
-        {/* Education */}
-        <section className="space-y-8 relative">
-          <div className="absolute top-[40px] md:top-[60px] bottom-0 left-[15px] md:left-[23px] w-[2px] bg-gradient-to-b from-accent via-accent/20 to-transparent -z-10"></div>
-          
-          <h2 className="text-3xl md:text-4xl font-black text-foreground flex items-center mb-10 tracking-tight relative z-10 bg-background/0 w-fit">
-            <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-accent/20 backdrop-blur-sm flex items-center justify-center border border-accent/40 shadow-[0_0_15px_rgba(226,194,117,0.3)] mr-4 md:mr-5">
-              🎓
-            </div>
-            Education Orbit
-          </h2>
-
-          <div className="space-y-8 pl-10 md:pl-16 relative">
-            
-            <motion.div 
-               initial={{ opacity: 0, x: -30 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true, margin: "-50px" }}
-               transition={{ duration: 0.6, ease: "easeOut" }}
-               className="relative glass-card p-6 md:p-8 rounded-[2rem] bg-card/40 backdrop-blur-xl border border-border-light shadow-lg hover:-translate-y-2 transition-all duration-500 hover:shadow-[0_20px_40px_rgba(226,194,117,0.15)] hover:border-accent/50 group overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-[50px] -mr-16 -mt-16 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
-              
-              <div className="absolute top-1/2 -left-[44px] md:-left-[68px] w-4 h-4 bg-accent border-4 border-background rounded-full shadow-[0_0_15px_rgba(226,194,117,0.8)] -translate-y-1/2 transition-transform duration-500 group-hover:scale-125 z-10"></div>
-              
-              <h3 className="text-2xl md:text-3xl font-black text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-foreground group-hover:to-accent transition-all duration-300">Universitas Airlangga</h3>
-              <p className="text-accent font-semibold mt-2 text-sm md:text-base">Data Science and Technology Major</p>
-              
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-4 text-sm text-muted font-mono gap-2">
-                <span className="flex items-center"><span className="mr-2">📍</span> Surabaya, Indonesia</span>
-                <span className="bg-foreground/5 shadow-sm px-3 py-1.5 rounded-md border border-border-light text-xs font-bold tracking-wider uppercase">Aug 2023 - Aug 2027 <span className="text-accent">(Expected)</span></span>
-              </div>
-              
-              <ul className="mt-6 space-y-3 text-foreground/85 text-sm md:text-base">
-                <li className="flex items-start"><span className="text-accent mr-3 font-bold drop-shadow-[0_0_5px_rgba(226,194,117,0.5)]">✦</span> <span className="font-semibold text-foreground">GPA: 3.50/4.00</span></li>
-                <li className="flex items-start"><span className="text-accent mr-3 font-bold drop-shadow-[0_0_5px_rgba(226,194,117,0.5)]">✦</span> Awardee of BSI Prestasi Scholarship (2024)</li>
-              </ul>
-            </motion.div>
-            
-            <motion.div 
-               initial={{ opacity: 0, x: -30 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true, margin: "-50px" }}
-               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-               className="relative glass-card p-6 md:p-8 rounded-[2rem] bg-card/40 backdrop-blur-xl border border-border-light shadow-lg hover:-translate-y-2 transition-all duration-500 hover:shadow-[0_20px_40px_rgba(255,255,255,0.05)] hover:border-foreground/30 group overflow-hidden">
-              <div className="absolute top-1/2 -left-[44px] md:-left-[68px] w-4 h-4 bg-foreground/40 border-4 border-background rounded-full -translate-y-1/2 transition-colors duration-500 group-hover:bg-foreground/80 z-10"></div>
-              
-              <h3 className="text-xl md:text-2xl font-bold text-foreground transition-colors duration-300">SMKN 3 Surabaya</h3>
-              <p className="text-foreground/80 font-medium mt-2 text-sm md:text-base">High School Diploma</p>
-              
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-4 text-sm text-muted font-mono gap-2">
-                <span className="flex items-center"><span className="mr-2">🎥</span> Multimedia Major</span>
-                <span className="bg-foreground/5 shadow-sm px-3 py-1.5 rounded-md border border-border-light text-xs font-bold tracking-wider uppercase">May 2020 - Jun 2023</span>
-              </div>
-              
-              <div className="mt-6 inline-flex items-center px-4 py-2 bg-foreground/5 rounded-xl border border-border-light shadow-sm">
-                <span className="text-accent mr-3 font-bold drop-shadow-[0_0_5px_rgba(226,194,117,0.5)]">✦</span>
-                <span className="text-sm md:text-base font-medium">Final Score: <span className="font-bold text-foreground">88.64/100.00</span></span>
-              </div>
-            </motion.div>
+      {/* Verified Honors & Competition Ledger */}
+      <section className="pt-12 border-t border-hairline space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="font-mono text-[12px] text-muted block">
+              04 / Verified Honors Ledger (Updated Dec 2026)
+            </span>
+            <h2 className="font-serif text-[28px] md:text-[34px] font-medium text-ink leading-tight">
+              Competition podiums &amp; distinctions
+            </h2>
+            <p className="text-[14px] text-secondary max-w-2xl">
+              Strictly verified from competition certificates and official
+              standings: {stats.firstPlaces}× 1st Place, {stats.secondPlaces}×
+              2nd Place, and {stats.thirdPlaces}× 3rd Place external podiums — plus{" "}
+              {stats.honorableMentions} Runner-Up / Honorable Mentions.
+            </p>
           </div>
-        </section>
-
-        {/* Certifications & Awards */}
-        <section className="space-y-8 relative mt-12 md:mt-0">
-          <div className="absolute top-[40px] md:top-[60px] bottom-0 left-[15px] md:left-[23px] w-[2px] bg-gradient-to-b from-accent via-accent/20 to-transparent -z-10"></div>
-
-          <h2 className="text-3xl md:text-4xl font-black text-foreground flex items-center mb-10 tracking-tight relative z-10 bg-background/0 w-fit">
-            <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-accent/20 backdrop-blur-sm flex items-center justify-center border border-accent/40 shadow-[0_0_15px_rgba(226,194,117,0.3)] mr-4 md:mr-5">
-              🏆
-            </div>
-            Achievements
-          </h2>
-          
-          <div className="space-y-8 pl-10 md:pl-16 relative">
-            <motion.div 
-               initial={{ opacity: 0, x: -30 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true, margin: "-50px" }}
-               transition={{ duration: 0.6, ease: "easeOut" }}
-               className="relative glass-card p-6 md:p-8 rounded-[2rem] bg-card/40 backdrop-blur-xl border border-border-light shadow-lg hover:-translate-y-2 transition-all duration-500 hover:shadow-[0_20px_40px_rgba(226,194,117,0.15)] hover:border-accent/50 group overflow-hidden">
-               <div className="absolute top-10 -left-[44px] md:-left-[68px] w-4 h-4 bg-accent border-4 border-background rounded-full shadow-[0_0_15px_rgba(226,194,117,0.8)] animate-pulse z-10"></div>
-               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-[50px] -mr-16 -mt-16 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
-               
-              <div className="flex items-center space-x-3 mb-6 border-b border-border-light/50 pb-4">
-                 <span className="text-2xl drop-shadow-md">📜</span>
-                 <h3 className="text-xl md:text-2xl font-black text-foreground">Certifications Array</h3>
-              </div>
-              
-              <ul className="space-y-5 text-foreground/85 text-sm md:text-base">
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-3 font-bold mt-0.5 drop-shadow-[0_0_5px_rgba(226,194,117,0.5)] transition-transform group-hover/item:scale-125">✦</span>
-                  <a href="#" className="font-medium hover:text-accent transition-colors leading-relaxed">Samsung Innovation Campus IoT Certification <span className="text-[10px] sm:text-xs ml-1 bg-accent/10 text-accent px-2 py-0.5 rounded-full border border-accent/20 align-middle">Stage 1-4</span></a>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-3 font-bold mt-0.5 drop-shadow-[0_0_5px_rgba(226,194,117,0.5)] transition-transform group-hover/item:scale-125">✦</span>
-                  <a href="#" className="font-medium hover:text-accent transition-colors leading-relaxed">Multimedia Competency Certification (LSP)</a>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-3 font-bold mt-0.5 drop-shadow-[0_0_5px_rgba(226,194,117,0.5)] transition-transform group-hover/item:scale-125">✦</span>
-                  <a href="#" className="font-medium hover:text-accent transition-colors leading-relaxed">Basic Occupational Health & Safety (K3)</a>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-3 font-bold mt-0.5 drop-shadow-[0_0_5px_rgba(226,194,117,0.5)] transition-transform group-hover/item:scale-125">✦</span>
-                  <a href="#" className="font-medium hover:text-accent transition-colors leading-relaxed">TOEFL ITP (Prediction): <span className="font-black text-foreground">520</span></a>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-3 font-bold mt-0.5 drop-shadow-[0_0_5px_rgba(226,194,117,0.5)] transition-transform group-hover/item:scale-125">✦</span>
-                  <a href="#" className="font-medium hover:text-accent transition-colors leading-relaxed flex items-center flex-wrap gap-2">UKBI: <span className="font-black text-foreground">681</span> <span className="text-[10px] sm:text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full border border-accent/20">Sangat Unggul</span></a>
-                </li>
-              </ul>
-            </motion.div>
-            
-            <motion.div 
-               initial={{ opacity: 0, x: -30 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true, margin: "-50px" }}
-               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-               className="relative glass-card p-6 md:p-8 rounded-[2rem] bg-card/40 backdrop-blur-xl border border-border-light shadow-lg hover:-translate-y-2 transition-all duration-500 hover:shadow-[0_20px_40px_rgba(226,194,117,0.15)] hover:border-accent/50 group overflow-hidden">
-              <div className="absolute top-10 -left-[44px] md:-left-[68px] w-4 h-4 bg-foreground/60 border-4 border-background rounded-full z-10 transition-colors duration-500 group-hover:bg-accent group-hover:shadow-[0_0_15px_rgba(226,194,117,0.8)]"></div>
-              
-              <div className="flex items-center space-x-3 mb-6 border-b border-border-light/50 pb-4">
-                 <span className="text-2xl drop-shadow-md">✨</span>
-                 <h3 className="text-xl md:text-2xl font-black text-foreground">Constellation of Awards</h3>
-              </div>
-              
-              <ul className="space-y-6 text-foreground/85 text-sm md:text-base">
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-4 text-xl leading-none drop-shadow-[0_0_8px_rgba(226,194,117,0.8)] mt-1 transition-transform group-hover/item:rotate-180 duration-500">★</span>
-                  <div className="font-medium leading-relaxed">Various Fields of Competition:<br/><span className="text-muted text-sm block mt-1">Data Visualization, Statistics Infographic, Machine Learning, IoT, Statistics Essay, and many more.</span></div>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-4 text-xl leading-none drop-shadow-[0_0_8px_rgba(226,194,117,0.8)] mt-0.5 transition-transform group-hover/item:rotate-180 duration-500">★</span>
-                  <div className="font-medium leading-relaxed"><span className="text-2xl font-black text-foreground mr-1">3</span> International Achievements</div>
-                </li>
-                <li className="flex items-start group/item">
-                  <span className="text-accent mr-4 text-xl leading-none drop-shadow-[0_0_8px_rgba(226,194,117,0.8)] mt-0.5 transition-transform group-hover/item:rotate-180 duration-500">★</span>
-                  <div className="font-medium leading-relaxed"><span className="text-2xl font-black text-foreground mr-1">12</span> National Achievements</div>
-                </li>
-              </ul>
-            </motion.div>
+          <div className="flex flex-wrap gap-2 font-mono text-[12px] shrink-0">
+            <span className="px-3 py-1.5 rounded-[8px] bg-accent-soft border border-accent-border text-accent font-medium tabular-nums">
+              {stats.firstPlaces}× 1st
+            </span>
+            <span className="px-3 py-1.5 rounded-[8px] bg-card border border-hairline text-ink tabular-nums">
+              {stats.secondPlaces}× 2nd
+            </span>
+            <span className="px-3 py-1.5 rounded-[8px] bg-card border border-hairline text-ink tabular-nums">
+              {stats.thirdPlaces}× 3rd
+            </span>
+            <span className="px-3 py-1.5 rounded-[8px] bg-card border border-hairline text-secondary tabular-nums">
+              {stats.honorableMentions}× HM/Harapan
+            </span>
           </div>
-        </section>
-        
-      </div>
+        </div>
+
+        {/* 1st Place Champions */}
+        <div className="space-y-4">
+          <h3 className="font-mono text-[12px] text-accent uppercase tracking-[0.06em]">
+            1st Place Champions ({firstPlaceAwards.length})
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {firstPlaceAwards.map((award) => (
+              <div
+                key={award.id}
+                className="rounded-[12px] bg-card border border-hairline p-4 flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="font-mono text-[11px] text-accent font-medium">
+                      1st Place · {award.year} · {award.level}
+                    </span>
+                    <h4 className="text-[15.5px] font-medium text-ink mt-0.5">
+                      {award.event}
+                    </h4>
+                    <p className="text-[13px] text-secondary">
+                      {award.category} — {award.host}
+                    </p>
+                  </div>
+                  {award.projectSlug && (
+                    <Link
+                      href={`/projects/${award.projectSlug}`}
+                      className="text-[12px] font-mono text-accent hover:underline inline-flex items-center gap-1 shrink-0"
+                    >
+                      <span>Project</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  )}
+                </div>
+                {award.highlight && (
+                  <p className="text-[12.5px] text-muted pt-2 border-t border-hairline">
+                    {award.highlight}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 2nd & 3rd Place Podiums */}
+        <div className="space-y-4">
+          <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
+            2nd &amp; 3rd Place Podiums ({podiumRunnerAwards.length})
+          </h3>
+          <div className="rounded-[14px] bg-card border border-hairline divide-y divide-hairline overflow-hidden">
+            {podiumRunnerAwards.map((award) => (
+              <div
+                key={award.id}
+                className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[12px] font-medium text-ink">
+                      {award.placement}
+                    </span>
+                    <span className="text-muted">·</span>
+                    <span className="text-[14.5px] font-medium text-ink">
+                      {award.event}
+                    </span>
+                    <span className="font-mono text-[11px] text-muted">
+                      ({award.year})
+                    </span>
+                  </div>
+                  <p className="text-[13px] text-secondary">
+                    {award.category} — {award.host}
+                  </p>
+                </div>
+                {award.projectSlug && (
+                  <Link
+                    href={`/projects/${award.projectSlug}`}
+                    className="font-mono text-[12px] text-accent hover:underline inline-flex items-center gap-1 shrink-0"
+                  >
+                    <span>Case study</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Honorable Mentions, Finalists & Internal */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="rounded-[14px] bg-card border border-hairline p-5 space-y-3">
+            <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
+              Honorable Mentions, Finalists &amp; Top Ranks
+            </h3>
+            <ul className="divide-y divide-hairline text-[13.5px]">
+              {honorableAndFinalists.map((award) => (
+                <li
+                  key={award.id}
+                  className="py-2.5 flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <p className="font-medium text-ink">
+                      {award.event}{" "}
+                      <span className="font-mono text-[11.5px] text-accent ml-1">
+                        {award.placement}
+                      </span>
+                    </p>
+                    <p className="text-[12.5px] text-secondary">
+                      {award.category} · {award.host} ({award.year})
+                    </p>
+                  </div>
+                  {award.projectSlug && (
+                    <Link
+                      href={`/projects/${award.projectSlug}`}
+                      className="font-mono text-[11.5px] text-muted hover:text-ink shrink-0 pt-0.5"
+                    >
+                      View →
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-[14px] bg-card border border-hairline p-5 space-y-3 h-fit">
+            <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
+              Internal Research Distinctions (IRIS Unair)
+            </h3>
+            <ul className="divide-y divide-hairline text-[13.5px]">
+              {internalAwards.map((award) => (
+                <li
+                  key={award.id}
+                  className="py-2.5 flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <p className="font-medium text-ink">
+                      {award.placement}{" "}
+                      <span className="font-mono text-[11.5px] text-muted ml-1">
+                        ({award.year})
+                      </span>
+                    </p>
+                    <p className="text-[12.5px] text-secondary">
+                      {award.event} — {award.category}
+                    </p>
+                  </div>
+                  {award.projectSlug && (
+                    <Link
+                      href={`/projects/${award.projectSlug}`}
+                      className="font-mono text-[11.5px] text-muted hover:text-ink shrink-0 pt-0.5"
+                    >
+                      View →
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
