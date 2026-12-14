@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +8,8 @@ import {
   ExternalLink,
   ShieldAlert,
 } from "lucide-react";
-import ProjectVisual from "@/components/projects/ProjectVisual";
+import { notFound } from "next/navigation";
+import ProjectDetailGallery from "@/components/projects/ProjectDetailGallery";
 import { PROJECTS } from "@/data/projects";
 import { getProjectBySlug } from "@/data/stats";
 
@@ -158,49 +157,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Primary Visual */}
-      <section aria-label="Project visual">
-        <div className="rounded-[16px] bg-card border border-hairline p-3 md:p-4">
-          <ProjectVisual
-            project={project}
-            priority
-            aspectClass="aspect-[16/9]"
-            sizes="(max-width: 1024px) 100vw, 840px"
-          />
-        </div>
-      </section>
-
-      {/* Visual Gallery */}
-      {project.gallery && project.gallery.length > 1 && (
-        <section className="space-y-4">
-          <span className="font-mono text-[12px] text-muted block">
-            Visual Gallery &amp; Screens
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {project.gallery.map((item) => (
-              <figure
-                key={item.src}
-                className="rounded-[12px] bg-card border border-hairline p-2.5 space-y-2"
-              >
-                <div className="relative w-full aspect-[16/10] rounded-[8px] overflow-hidden border border-hairline bg-raised">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 400px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                {item.caption && (
-                  <figcaption className="px-1 text-[12.5px] text-secondary">
-                    {item.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Project Visual Showcase & Interactive Gallery */}
+      <ProjectDetailGallery project={project} />
 
       {/* Case Study Sections */}
       <div className="space-y-10">

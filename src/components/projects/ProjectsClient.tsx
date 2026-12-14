@@ -14,7 +14,11 @@ import {
 import { PROJECTS } from "@/data/projects";
 import { getPortfolioStats } from "@/data/stats";
 import type { DomainTag, Project, ProjectCategory } from "@/data/types";
-import ProjectVisual from "./ProjectVisual";
+import IndexListCarousel from "@/components/ui/index-list-carousel";
+import ImageGallery from "@/components/ui/image-gallery";
+
+const INITIAL_ARCHIVE_COUNT = 12;
+const LOAD_MORE_STEP = 12;
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
@@ -95,6 +99,7 @@ export default function ProjectsClient() {
   const [includeFlagshipsInArchive, setIncludeFlagshipsInArchive] =
     useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_ARCHIVE_COUNT);
 
   const hasActiveFilter =
     search.trim() !== "" ||
@@ -159,7 +164,11 @@ export default function ProjectsClient() {
     setAwardedOnly(false);
     setIncludeFlagshipsInArchive(false);
     setSortBy("featured");
+    setVisibleCount(INITIAL_ARCHIVE_COUNT);
   };
+
+  const visibleArchive = filteredArchive.slice(0, visibleCount);
+  const remainingArchive = filteredArchive.length - visibleArchive.length;
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-16 space-y-16 animate-enter">
@@ -229,109 +238,13 @@ export default function ProjectsClient() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {flagships.map((project, idx) => (
-            <article
-              key={project.slug}
-              className="group rounded-[16px] bg-card border border-hairline hover:border-strong p-5 flex flex-col gap-4 transition-colors duration-150"
-            >
-              <Link href={`/projects/${project.slug}`} className="block">
-                <ProjectVisual project={project} priority={idx < 4} />
-              </Link>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono">
-                <span className="text-muted">{project.category}</span>
-                {project.award ? (
-                  <span className="inline-flex items-center gap-1.5 text-accent font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    {project.award.placement} · {project.award.event}
-                  </span>
-                ) : (
-                  <span className="text-muted tabular-nums">{project.period}</span>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <Link href={`/projects/${project.slug}`}>
-                  <h3 className="font-serif text-[22px] font-medium text-ink leading-snug group-hover:text-accent transition-colors duration-150">
-                    {project.title}
-                  </h3>
-                </Link>
-                <p className="text-[13.5px] font-medium text-secondary">
-                  {project.subtitle}
-                </p>
-                <p className="text-[14px] leading-[1.6] text-secondary line-clamp-3">
-                  {project.summary}
-                </p>
-              </div>
-
-              {/* Key Metrics Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-                {project.metrics.slice(0, 3).map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-[8px] bg-raised border border-hairline px-2.5 py-2 min-w-0"
-                  >
-                    <p className="font-mono text-[10.5px] text-muted truncate">
-                      {m.label}
-                    </p>
-                    <p className="font-mono text-[13px] font-medium text-ink tabular-nums truncate mt-0.5">
-                      {m.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Tech tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {project.techStack.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-[6px] bg-page border border-hairline font-mono text-[11px] text-secondary"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Row */}
-              <div className="mt-auto pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="text-[13.5px] font-medium text-ink hover:text-accent inline-flex items-center gap-1.5 transition-colors duration-150"
-                >
-                  <span>Read case study</span>
-                  <ArrowRight size={14} strokeWidth={1.6} />
-                </Link>
-
-                <div className="flex items-center gap-2">
-                  {project.links.live && (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-8 px-2.5 rounded-[7px] bg-ink text-page text-[12px] font-medium inline-flex items-center gap-1 hover:opacity-90 transition-opacity duration-150"
-                    >
-                      <span>Live</span>
-                      <ExternalLink size={12} strokeWidth={1.6} />
-                    </a>
-                  )}
-                  {project.links.github && (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-8 px-2.5 rounded-[7px] bg-raised border border-hairline text-ink text-[12px] font-medium inline-flex items-center gap-1 hover:border-strong transition-colors duration-150"
-                    >
-                      <span>Repo</span>
-                      <ArrowUpRight size={12} strokeWidth={1.6} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <IndexListCarousel
+          projects={flagships}
+          label="Flagship Index"
+          mode="full"
+          autoplay={6000}
+          ariaLabel="Flagship projects showcase"
+        />
       </section>
 
       {/* Section 2: Searchable & Multi-Filter Archive */}
@@ -353,11 +266,7 @@ export default function ProjectsClient() {
             </p>
           </div>
           <p className="font-mono text-[12px] text-muted tabular-nums shrink-0">
-            Showing {filteredArchive.length} of{" "}
-            {hasActiveFilter || includeFlagshipsInArchive
-              ? PROJECTS.length
-              : stats.archiveCount}{" "}
-            projects
+            Showing {visibleArchive.length} of {filteredArchive.length} projects
           </p>
         </div>
 
@@ -374,7 +283,10 @@ export default function ProjectsClient() {
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 placeholder="Search title, stack, event, or host..."
                 aria-label="Search projects"
                 className="w-full h-10 pl-9 pr-3 rounded-[8px] bg-page border border-hairline focus:border-accent text-[13.5px] text-ink placeholder:text-muted outline-none"
@@ -385,7 +297,10 @@ export default function ProjectsClient() {
             <div className="md:col-span-3">
               <select
                 value={domain}
-                onChange={(e) => setDomain(e.target.value as "All" | DomainTag)}
+                onChange={(e) => {
+                  setDomain(e.target.value as "All" | DomainTag);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-label="Filter by domain"
                 className="w-full h-10 px-3 rounded-[8px] bg-page border border-hairline focus:border-accent text-[13.5px] text-ink outline-none cursor-pointer"
               >
@@ -401,11 +316,12 @@ export default function ProjectsClient() {
             <div className="md:col-span-2">
               <select
                 value={String(year)}
-                onChange={(e) =>
+                onChange={(e) => {
                   setYear(
                     e.target.value === "All" ? "All" : Number(e.target.value)
-                  )
-                }
+                  );
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-label="Filter by year"
                 className="w-full h-10 px-3 rounded-[8px] bg-page border border-hairline focus:border-accent text-[13.5px] text-ink outline-none cursor-pointer"
               >
@@ -422,7 +338,10 @@ export default function ProjectsClient() {
             <div className="md:col-span-2">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                onChange={(e) => {
+                  setSortBy(e.target.value as SortOption);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-label="Sort projects"
                 className="w-full h-10 px-3 rounded-[8px] bg-page border border-hairline focus:border-accent text-[13.5px] text-ink outline-none cursor-pointer"
               >
@@ -442,7 +361,10 @@ export default function ProjectsClient() {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setCategory(cat)}
+                    onClick={() => {
+                      setCategory(cat);
+                      setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                    }}
                     className={`h-8 px-3 rounded-[7px] text-[12.5px] transition-colors duration-150 cursor-pointer ${
                       active
                         ? "bg-ink text-page font-medium"
@@ -458,7 +380,10 @@ export default function ProjectsClient() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setLiveOnly((v) => !v)}
+                onClick={() => {
+                  setLiveOnly((v) => !v);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-pressed={liveOnly}
                 className={`h-8 px-3 rounded-[7px] text-[12px] font-mono inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                   liveOnly
@@ -472,7 +397,10 @@ export default function ProjectsClient() {
 
               <button
                 type="button"
-                onClick={() => setAwardedOnly((v) => !v)}
+                onClick={() => {
+                  setAwardedOnly((v) => !v);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-pressed={awardedOnly}
                 className={`h-8 px-3 rounded-[7px] text-[12px] font-mono inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                   awardedOnly
@@ -486,7 +414,10 @@ export default function ProjectsClient() {
 
               <button
                 type="button"
-                onClick={() => setIncludeFlagshipsInArchive((v) => !v)}
+                onClick={() => {
+                  setIncludeFlagshipsInArchive((v) => !v);
+                  setVisibleCount(INITIAL_ARCHIVE_COUNT);
+                }}
                 aria-pressed={includeFlagshipsInArchive}
                 className={`h-8 px-3 rounded-[7px] text-[12px] font-mono transition-colors duration-150 cursor-pointer ${
                   includeFlagshipsInArchive
@@ -511,7 +442,7 @@ export default function ProjectsClient() {
           </div>
         </div>
 
-        {/* Archive Grid */}
+        {/* Archive Accordion Gallery (4 desktop / 2 mobile) + Load More */}
         {filteredArchive.length === 0 ? (
           <div className="rounded-[14px] bg-card border border-hairline p-10 text-center space-y-3">
             <p className="text-[16px] font-medium text-ink">
@@ -531,79 +462,45 @@ export default function ProjectsClient() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredArchive.map((item) => (
-              <article
-                key={item.slug}
-                className="group rounded-[14px] bg-card border border-hairline hover:border-strong p-4 flex flex-col transition-colors duration-150"
-              >
-                <Link href={`/projects/${item.slug}`} className="block mb-4">
-                  <ProjectVisual
-                    project={item}
-                    aspectClass="aspect-[4/3]"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
-                  />
-                </Link>
+          <div className="space-y-6">
+            <ImageGallery projects={visibleArchive} />
 
-                <div className="flex items-center justify-between gap-2 mb-2 text-[11.5px] font-mono">
-                  {item.award ? (
-                    <span className="inline-flex items-center gap-1.5 text-accent font-medium truncate">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                      {item.award.placement}
-                    </span>
-                  ) : (
-                    <span className="text-muted truncate">{item.category}</span>
-                  )}
-                  <span className="text-muted tabular-nums shrink-0">
-                    {item.year}
-                  </span>
-                </div>
-
-                <Link href={`/projects/${item.slug}`}>
-                  <h3 className="text-[16px] font-medium text-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-150 mb-1.5">
-                    {item.title}
-                  </h3>
-                </Link>
-                <p className="text-[13px] text-secondary line-clamp-2 mb-4">
-                  {item.subtitle}
+            {remainingArchive > 0 && (
+              <div className="rounded-[12px] bg-card border border-hairline px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="font-mono text-[12px] text-secondary tabular-nums">
+                  Showing {visibleArchive.length} of {filteredArchive.length}{" "}
+                  matching projects
                 </p>
 
-                <div className="mt-auto pt-3 border-t border-hairline flex items-center justify-between gap-2 text-[12px]">
-                  <Link
-                    href={`/projects/${item.slug}`}
-                    className="font-medium text-ink hover:text-accent inline-flex items-center gap-1 transition-colors duration-150"
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((c) =>
+                        Math.min(c + LOAD_MORE_STEP, filteredArchive.length)
+                      )
+                    }
+                    className="h-9 px-4 rounded-[8px] bg-ink text-page text-[13px] font-medium inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity duration-150 cursor-pointer"
                   >
-                    <span>Details</span>
-                    <ArrowRight size={13} strokeWidth={1.5} />
-                  </Link>
+                    <span>
+                      Load {Math.min(LOAD_MORE_STEP, remainingArchive)} more
+                      projects
+                    </span>
+                    <ArrowRight size={14} strokeWidth={1.6} />
+                  </button>
 
-                  <div className="flex items-center gap-2 text-muted">
-                    {item.links.live && (
-                      <a
-                        href={item.links.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[11.5px] text-accent hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>Live</span>
-                        <ExternalLink size={11} strokeWidth={1.6} />
-                      </a>
-                    )}
-                    {item.links.github && (
-                      <a
-                        href={item.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[11.5px] text-secondary hover:text-ink inline-flex items-center gap-1"
-                      >
-                        <span>Code</span>
-                        <ArrowUpRight size={11} strokeWidth={1.6} />
-                      </a>
-                    )}
-                  </div>
+                  {remainingArchive > LOAD_MORE_STEP && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredArchive.length)}
+                      className="h-9 px-3.5 rounded-[8px] bg-raised border border-hairline hover:border-strong text-[12.5px] font-medium text-ink transition-colors duration-150 cursor-pointer"
+                    >
+                      Show all ({filteredArchive.length})
+                    </button>
+                  )}
                 </div>
-              </article>
-            ))}
+              </div>
+            )}
           </div>
         )}
       </section>

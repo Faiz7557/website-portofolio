@@ -50,9 +50,12 @@ export interface ProjectLinks {
   paper?: string;
 }
 
+export type ImageFitMode = "cover-top" | "cover-center" | "contain-mat";
+
 export interface Project {
   slug: string;
   title: string;
+  shortTitle?: string;
   subtitle: string;
   tier: "flagship" | "archive";
   featuredOrder?: number;
@@ -70,6 +73,7 @@ export interface Project {
   award?: ProjectAwardBadge;
   links: ProjectLinks;
   coverImage?: string;
+  imageFit?: ImageFitMode;
   gallery?: ProjectGalleryItem[];
 }
 

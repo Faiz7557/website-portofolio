@@ -7,6 +7,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "spil-maritime-drl",
     title: "SPIL Game: 4 Jalur & Maritime DRL Pricing Thesis",
+    shortTitle: "SPIL Maritime DRL",
     subtitle: "Full-Stack Maritime Operations Simulator & MaskablePPO Revenue Optimization",
     tier: "flagship",
     featuredOrder: 1,
@@ -45,6 +46,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/AI-SPIL/SPIL-GAME",
     },
     coverImage: "/projects/spil-game-iso.webp",
+    imageFit: "cover-top",
     gallery: [
       {
         src: "/projects/spil-game-iso.webp",
@@ -66,6 +68,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "caliber-sparekit-plantpulse",
     title: "SpareKit & PlantPulse — Chandra Asri Reliability Suite",
+    shortTitle: "SpareKit & PlantPulse",
     subtitle: "Spare-Part Availability Optimizer & Evidence-Backed Plant Reliability Workspace",
     tier: "flagship",
     featuredOrder: 2,
@@ -115,6 +118,7 @@ export const PROJECTS: Project[] = [
       },
     },
     coverImage: "/projects/caliber-sparekit.webp",
+    imageFit: "cover-top",
     gallery: [
       {
         src: "/projects/caliber-sparekit.webp",
@@ -136,6 +140,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "airnav-aviation-analytics",
     title: "AirNav Airsight — Aviation Analytics & Automated Reporting",
+    shortTitle: "AirNav Airsight",
     subtitle: "Enterprise Operational Dashboard & Excel/PDF Automation Across 8 ICAO Branches",
     tier: "flagship",
     featuredOrder: 3,
@@ -166,6 +171,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/internship-airnav-project",
     },
     coverImage: "/projects/airnav-3.webp",
+    imageFit: "cover-top",
     gallery: [
       {
         src: "/projects/airnav-3.webp",
@@ -187,6 +193,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "poisson-tabat-peatland",
     title: "TABAT (Jejak Api Berulang) — Recurring Peatland Wildfire Priority System",
+    shortTitle: "TABAT Peatland GeoAI",
     subtitle: "MODIS 500m Spatial Persistence Analysis, Toroidal Inference & Offline Field Prototype",
     tier: "flagship",
     featuredOrder: 4,
@@ -223,10 +230,12 @@ export const PROJECTS: Project[] = [
     },
     links: {},
     coverImage: "/projects/poisson-2026-tabat.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "pingfest-melaju-tanpa-peta",
     title: "Melaju Tanpa Peta — 38-Province Digital Readiness Atlas",
+    shortTitle: "Melaju Tanpa Peta",
     subtitle: "K-Means Clustering, LISA Hotspots & 6-Model Spatial Econometrics Across Indonesia",
     tier: "flagship",
     featuredOrder: 5,
@@ -263,10 +272,12 @@ export const PROJECTS: Project[] = [
     },
     links: {},
     coverImage: "/projects/pingfest-2026.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "dice-energy-ensemble",
     title: "Neighborhood Multi-Output Energy Forecasting (73-Model Ensemble)",
+    shortTitle: "DICE 73-Model Energy",
     subtitle: "Exact Algebraic Identity Discovery, 1/√U Variance Weighting & Per-Column NNLS",
     tier: "flagship",
     featuredOrder: 6,
@@ -301,10 +312,12 @@ export const PROJECTS: Project[] = [
     },
     links: {},
     coverImage: "/projects/dice-2026.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "dataquest-sejiwa-plus",
     title: "SEJIWA+ (Mendengar yang Tak Terucap) — Youth Mental Health Analytics & Triage",
+    shortTitle: "SEJIWA+ Youth Triage",
     subtitle: "38-Province GWR, 413-Fold Walk-Forward SARIMAX & Bilingual Hotline 119 AI Triage",
     tier: "flagship",
     featuredOrder: 7,
@@ -342,10 +355,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/VisualQuest5",
     },
     coverImage: "/projects/dataquest-5-sejiwa.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "unity-brugada-ecg",
     title: "Brugada Syndrome 12-Lead ECG Screening with Clinical SHAP",
+    shortTitle: "Brugada 12-Lead ECG",
     subtitle: "Interpretable Cardiac Arrythmia Detection Verified Against Lead-Level Clinical Criteria",
     tier: "flagship",
     featuredOrder: 8,
@@ -383,6 +398,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "fit-machine-unlearning",
     title: "SISA-XGBoost Machine Unlearning Fairness Audit",
+    shortTitle: "SISA-XGBoost Unlearning",
     subtitle: "Measuring Right-to-be-Forgotten Collateral Failure on 129,348 Phishing URLs",
     tier: "flagship",
     featuredOrder: 9,
@@ -420,6 +436,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "simak-accessible-pdf",
     title: "SIMAK — Fail-Closed Accessible Lecture PDF Verification Engine",
+    shortTitle: "SIMAK Accessible PDF",
     subtitle: "WCAG 2.2 AA & PDF/UA-1 Remediation with Deterministic Numerical Chart Verification",
     tier: "flagship",
     featuredOrder: 10,
@@ -456,6 +473,7 @@ export const PROJECTS: Project[] = [
     },
     links: {},
     coverImage: "/projects/simak-gate.webp",
+    imageFit: "cover-top",
     gallery: [
       {
         src: "/projects/simak-gate.webp",
@@ -472,6 +490,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "sdc-nutriscan-spatial",
     title: "NUTRISCAN — Spatial Autoregressive Nutrition & Stunting Intelligence",
+    shortTitle: "NUTRISCAN Spatial SAR",
     subtitle: "SAR Spatial Econometrics & Localized Intervention Clustering",
     tier: "flagship",
     featuredOrder: 11,
@@ -508,6 +527,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "strukdat-gaming-lab",
     title: "Strukdat Gaming — 2.5D Data Structures Lab & 60-Player Quiz",
+    shortTitle: "Strukdat Gaming 2.5D",
     subtitle: "Interactive Isometric Stack/Queue/Graph Sandbox + Real-Time SSE Classroom Arena",
     tier: "flagship",
     featuredOrder: 12,
@@ -536,6 +556,7 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/strukdat-gaming",
     },
     coverImage: "/projects/strukdat-gaming.webp",
+    imageFit: "cover-top",
     gallery: [
       {
         src: "/projects/strukdat-gaming.webp",
@@ -556,6 +577,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "btf-vsafe-2025",
     title: "VSAFE — Privacy-Preserving Fall Detection IoT Pipeline",
+    shortTitle: "VSAFE Fall Detection",
     subtitle: "Computer Vision Safety Monitoring (97% Accuracy, AUC 0.991)",
     tier: "archive",
     category: "Competition",
@@ -587,10 +609,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/competition-projects/tree/main/BTF",
     },
     coverImage: "/projects/btf.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "edushield-logika-ui",
     title: "EduShield — Education Equity & Risk Early-Warning System",
+    shortTitle: "EduShield Risk Triage",
     subtitle: "UEC Finalist at LOGIKA UI 2026 + Live Vercel Prototype",
     tier: "archive",
     category: "Competition",
@@ -620,10 +644,13 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://iris-imba-logika-ui.vercel.app",
     },
+    coverImage: "/projects/edushield-logika-ui.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "pabrik-siap-pathway-m3c",
     title: "Pabrik Siap-Pathway — Industrial Readiness & Simulation Workbench",
+    shortTitle: "Pabrik Siap-Pathway",
     subtitle: "Semifinalist Rank 15 at M3C × AKTI ITB 2026",
     tier: "archive",
     category: "Competition",
@@ -653,10 +680,13 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://m3c-iris-heisenberg.vercel.app",
     },
+    coverImage: "/projects/pabrik-siap-pathway-m3c.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "suar-simulator-emic",
     title: "SUAR Simulator — Environmental & Engineering System Model",
+    shortTitle: "SUAR Acoustic Simulator",
     subtitle: "Semifinalist Rank 22 at EMIC MRDAYS ITB 2026",
     tier: "archive",
     category: "Competition",
@@ -685,10 +715,13 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://suar-simulator.vercel.app",
     },
+    coverImage: "/projects/suar-simulator-emic.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "stannum-prs-its",
     title: "Stannum — Data Analysis Interactive Prototype",
+    shortTitle: "Stannum Data Prototype",
     subtitle: "Rank 12 at PRS ITS Data Analysis Competition 2026",
     tier: "archive",
     category: "Competition",
@@ -721,6 +754,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "kehaticarbon-geomrv",
     title: "KehatiCarbon GeoMRV — Biodiversity Park Carbon & Siting Platform",
+    shortTitle: "KehatiCarbon GeoMRV",
     subtitle: "Geospatial AI Carbon MRV Architecture & Live Vercel Web Prototype",
     tier: "archive",
     category: "Competition",
@@ -743,10 +777,12 @@ export const PROJECTS: Project[] = [
       live: "https://kehaticarbon-geomrv.vercel.app",
     },
     coverImage: "/projects/kehaticarbon-siting.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "teduh-anava-21",
     title: "Teduh.id — Interactive Spatial Analytics Prototype",
+    shortTitle: "Teduh.id Spatial App",
     subtitle: "ANAVA #21 UGM 2026 Preliminary Submission",
     tier: "archive",
     category: "Competition",
@@ -766,10 +802,13 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://anava-teduh.vercel.app",
     },
+    coverImage: "/projects/teduh-anava-21.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "mtqmn-makhraj",
     title: "Makhraj — Offline-First Quranic Articulation Learning App",
+    shortTitle: "Makhraj Offline App",
     subtitle: "2nd Place MTQMN UNAIR University Selection 2026",
     tier: "archive",
     category: "Competition",
@@ -806,6 +845,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "iris-kaggle-clash-3-sim",
     title: "IRIS × Avalon Anti-Leakage Electricity Market Simulator",
+    shortTitle: "IRIS × Avalon Sim",
     subtitle: "Semi-Synthetic Competition Benchmark Engineered as IRIS R&D Director",
     tier: "archive",
     category: "Tooling",
@@ -832,6 +872,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "faiz-mods-statusbar",
     title: "faiz-mods: statusbar — Claude Code Telemetry & Workflow Plugin",
+    shortTitle: "faiz-mods: statusbar",
     subtitle: "Open-Source Developer Tooling for Context, Cache, Git & CI Telemetry",
     tier: "archive",
     category: "Tooling",
@@ -858,6 +899,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "iris-maduranese-nmt",
     title: "Maduranese–Indonesian Neural Machine Translation (Cendol / NanoT5)",
+    shortTitle: "Maduranese–ID NMT",
     subtitle: "Low-Resource Regional NLP Research at IRIS Unair",
     tier: "archive",
     category: "Industry & Thesis",
@@ -885,6 +927,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "acw-stan-2026",
     title: "Academic Weeks PKN STAN 2026 — Data Visualization",
+    shortTitle: "PKN STAN Data Viz",
     subtitle: "1st Place National Data Visualization Competition",
     tier: "archive",
     category: "Competition",
@@ -900,10 +943,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "1st Place", event: "Academic Weeks 2026", host: "PKN STAN", tier: "1st", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/acw-stan" },
     coverImage: "/projects/acw-stan.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "hse-unhas-2026",
     title: "Hasanuddin Statistics Event I — Statistical Infographic",
+    shortTitle: "Hasanuddin Stats I",
     subtitle: "1st Place National Infographics Competition",
     tier: "archive",
     category: "Competition",
@@ -919,10 +964,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "1st Place", event: "Hasanuddin Statistics Event I", host: "Universitas Hasanuddin", tier: "1st", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/HSE" },
     coverImage: "/projects/hse.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "rasio-unpad-2025",
     title: "RASIO 9.0 / Elevora — International Infographic Competition",
+    shortTitle: "RASIO 9.0 Unpad",
     subtitle: "1st Place University Infographic Competition at Unpad",
     tier: "archive",
     category: "Competition",
@@ -938,10 +985,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "1st Place", event: "RASIO 9.0 / Elevora", host: "Universitas Padjadjaran", tier: "1st", level: "International" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Rasio" },
     coverImage: "/projects/rasio.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "hitech-7-2025",
     title: "HI-TECH 7 — Student Data Visualization",
+    shortTitle: "HI-TECH 7 Data Viz",
     subtitle: "1st Place National Visualization at Politeknik Caltex Riau",
     tier: "archive",
     category: "Competition",
@@ -957,10 +1006,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "1st Place", event: "HI-TECH 7", host: "Politeknik Caltex Riau", tier: "1st", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Hitech" },
     coverImage: "/projects/hitech.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "dokter-data-2026",
     title: "Dokter Data 2026 — International Data Infographic",
+    shortTitle: "Dokter Data 2026",
     subtitle: "3rd Place International Competition at UNDIP",
     tier: "archive",
     category: "Competition",
@@ -976,10 +1027,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "3rd Place", event: "Dokter Data 2026", host: "Universitas Diponegoro", tier: "3rd", level: "International" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Dokter-Data" },
     coverImage: "/projects/dokter-data.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "nacoesta-2025",
     title: "NACOESTA 4.0 — National Data Visualization",
+    shortTitle: "NACOESTA 4.0",
     subtitle: "3rd Place at Universitas Muhammadiyah Semarang (UNIMUS)",
     tier: "archive",
     category: "Competition",
@@ -995,10 +1048,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "3rd Place", event: "NACOESTA 4.0", host: "Universitas Muhammadiyah Semarang (UNIMUS)", tier: "3rd", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Nacoesta" },
     coverImage: "/projects/nacoesta.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "ssf-uns-2025",
     title: "Sebelas Maret Statistics Fair (SSF) 2025 — SSIC",
+    shortTitle: "SSF SSIC UNS 2025",
     subtitle: "3rd Place National Statistical Infographic at UNS",
     tier: "archive",
     category: "Competition",
@@ -1014,10 +1069,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "3rd Place", event: "SSF 2025", host: "Universitas Sebelas Maret", tier: "3rd", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/SSF" },
     coverImage: "/projects/ssf.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "airnology-3-2024",
     title: "Dataquest 3.0 / Airnology 3.0 — Visual Quest",
+    shortTitle: "Airnology 3.0 Visual",
     subtitle: "2nd Place Visual Quest at Universitas Airlangga",
     tier: "archive",
     category: "Competition",
@@ -1033,10 +1090,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "2nd Place", event: "Airnology 3.0", host: "Universitas Airlangga", tier: "2nd", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Airnology" },
     coverImage: "/projects/airnology.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "psy-accretion-2024",
     title: "Psy-Accretion 2.0 — Psychology Data Infographic",
+    shortTitle: "Psy-Accretion 2.0",
     subtitle: "2nd Place National Competition at Universitas Sumatera Utara",
     tier: "archive",
     category: "Competition",
@@ -1052,10 +1111,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "2nd Place", event: "Psy-Accretion 2.0", host: "Universitas Sumatera Utara", tier: "2nd", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/PsyAcc" },
     coverImage: "/projects/psyacc.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "poisson-2025",
     title: "POISSON 2025 — Drive to 2045 Economic AI Clustering",
+    shortTitle: "POISSON 2025 STIS",
     subtitle: "Honorable Mention (International) at Politeknik Statistika STIS",
     tier: "archive",
     category: "Competition",
@@ -1071,10 +1132,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "Honorable Mention", event: "POISSON 2025", host: "Politeknik Statistika STIS", tier: "honorable", level: "International" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Poisson" },
     coverImage: "/projects/poisson.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "falcon-14-2024",
     title: "Falcon Project 14 × Qatar Airways — AI Infographic",
+    shortTitle: "Falcon 14 × Qatar",
     subtitle: "National Finalist at Universitas Pelita Harapan",
     tier: "archive",
     category: "Competition",
@@ -1090,10 +1153,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "Finalist", event: "Falcon Project 14", host: "UPH × Qatar Airways", tier: "finalist", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Falcon" },
     coverImage: "/projects/falcon.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "anava-20-2026",
     title: "ANAVA #20 — Statistical Infographic",
+    shortTitle: "ANAVA #20 UGM",
     subtitle: "Top 15 at Universitas Gadjah Mada",
     tier: "archive",
     category: "Competition",
@@ -1109,10 +1174,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "Top 15", event: "ANAVA #20", host: "Universitas Gadjah Mada", tier: "rank", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/anava-ugm" },
     coverImage: "/projects/anava-ugm.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "kaggle-clash-3-2025",
     title: "Kaggle Clash 3 — IRIS Unair Internal ML Challenge",
+    shortTitle: "Kaggle Clash 3 IRIS",
     subtitle: "1st Place Internal IRIS Unair",
     tier: "archive",
     category: "Competition",
@@ -1128,10 +1195,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "1st Place", event: "Kaggle Clash 3", host: "IRIS Unair", tier: "1st", level: "Internal IRIS" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/kaggle-clash-3" },
     coverImage: "/projects/kaggle-clash-3.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "shine-2025",
     title: "Shine Machine Learning Competition",
+    shortTitle: "Shine ML BINUS",
     subtitle: "Top 10 National at BINUS University",
     tier: "archive",
     category: "Competition",
@@ -1147,10 +1216,12 @@ export const PROJECTS: Project[] = [
     award: { placement: "Top 10", event: "Shine ML", host: "BINUS University", tier: "rank", level: "National" },
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Shine" },
     coverImage: "/projects/shine.webp",
+    imageFit: "cover-top",
   },
   {
     slug: "arsen-2025",
     title: "ARSEN — Airlangga Statistics Infographic Competition",
+    shortTitle: "ARSEN UNAIR",
     subtitle: "Top 15 Submission at Universitas Airlangga",
     tier: "archive",
     category: "Competition",
@@ -1165,6 +1236,7 @@ export const PROJECTS: Project[] = [
     techStack: ["Python", "Data Visualization"],
     links: { github: "https://github.com/Faiz7557/competition-projects/tree/main/Arsen" },
     coverImage: "/projects/arsen.webp",
+    imageFit: "contain-mat",
   },
 
   // =========================================================
@@ -1173,6 +1245,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "ruu-kuhap-sna-absa",
     title: "RUU KUHAP Public Discourse Mapping (SNA + ABSA)",
+    shortTitle: "RUU KUHAP SNA + ABSA",
     subtitle: "Louvain Social Network Analysis & 20-Model × 5-Embedding Aspect Sentiment Benchmark",
     tier: "archive",
     category: "Academic",
@@ -1197,10 +1270,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/data%20mining%20ii",
     },
     coverImage: "/projects/data-mining-ii.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "safeschool-ai",
     title: "SafeSchool AI — Spatial School Infrastructure Risk Classifier",
+    shortTitle: "SafeSchool AI Risk",
     subtitle: "Machine Learning Capstone with Live Hugging Face Space Deployment",
     tier: "archive",
     category: "Academic",
@@ -1225,6 +1300,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "5g-nidd-ids-audit",
     title: "5G-NIDD Intrusion Detection Audit",
+    shortTitle: "5G-NIDD IDS Audit",
     subtitle: "Security ML & Leakage-Checked Network Intrusion Classification",
     tier: "archive",
     category: "Academic",
@@ -1248,6 +1324,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "cermat-sdg-nlp",
     title: "CERMAT — Automated 17-SDG Document Detection Web App",
+    shortTitle: "CERMAT 17-SDG NLP",
     subtitle: "Rule-Based vs Machine Learning NLP Comparison on UNAIR Publications",
     tier: "archive",
     category: "Academic",
@@ -1268,10 +1345,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/natural-langguage-processing",
     },
     coverImage: "/projects/natural-langguage-processing.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "eduwash-kkn-bbk8",
     title: 'EduWash "Kaka PINTAS" — Gamified Sanitation Education App',
+    shortTitle: "EduWash Kaka PINTAS",
     subtitle: "KKN-BBK 8 Community Service App (Desa Demung 2, Situbondo)",
     tier: "archive",
     category: "Academic",
@@ -1295,6 +1374,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "axa-churn-clv",
     title: "PT AXA Mandiri — Insurance Churn & CLV Decision System",
+    shortTitle: "AXA Churn & CLV DSS",
     subtitle: "Predictive Attrition & Customer Lifetime Value Analytics",
     tier: "archive",
     category: "Academic",
@@ -1315,6 +1395,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "smart-fit-v2",
     title: "SMART-FIT v2 — Digital Entrepreneurship Health Platform",
+    shortTitle: "SMART-FIT v2",
     subtitle: "Full-Stack Product Prototype (KWU Capstone)",
     tier: "archive",
     category: "Academic",
@@ -1334,6 +1415,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "crypterra-network",
     title: "CRYPTERRA — Interactive Cryptography & Network Visualization",
+    shortTitle: "CRYPTERRA Crypto UI",
     subtitle: "Network Management Group Web Tool (Kelompok D)",
     tier: "archive",
     category: "Academic",
@@ -1353,6 +1435,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "spatial-tourism-gwr",
     title: "Indonesian Domestic Tourism Spatial Regression (OLS / GWR / GWLR)",
+    shortTitle: "Tourism GWR / GWLR",
     subtitle: "Geographically Weighted Analysis of Air Travel & Industrial Expenditure",
     tier: "archive",
     category: "Academic",
@@ -1373,10 +1456,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/analisis-data-spasial",
     },
     coverImage: "/projects/analisis-data-spasial.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "dm1-youtube-grade",
     title: "SocialBlade Top 100 YouTube Channel Grade Classification",
+    shortTitle: "YouTube Grade ML",
     subtitle: "8-Model Tabular Classification & GridSearchCV Benchmark (80% Accuracy)",
     tier: "archive",
     category: "Academic",
@@ -1396,10 +1481,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/data-mining",
     },
     coverImage: "/projects/data-mining.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "pkb-vtuber-slr",
     title: "AI in the VTuber Industry — Systematic Literature Review",
+    shortTitle: "AI VTuber SLR (26 Papers)",
     subtitle: "26-Paper Synthesis in IJATM Format (Intro to AI)",
     tier: "archive",
     category: "Academic",
@@ -1416,10 +1503,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/pengantar-kecerdasan-buatan",
     },
     coverImage: "/projects/pengantar-kecerdasan-buatan.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "warung-padi-db",
     title: "Warung Padi — Relational Database & Rice Marketplace System",
+    shortTitle: "Warung Padi RDBMS",
     subtitle: "Normalized RDBMS Schema, Inventory Transactions & Storefront UI",
     tier: "archive",
     category: "Academic",
@@ -1436,10 +1525,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/basis-data",
     },
     coverImage: "/projects/basis-data.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "proses-stokastik-coursework",
     title: "Stochastic Processes & Game Telemetry Analysis",
+    shortTitle: "Stochastic Telemetry",
     subtitle: "Markov Chain & Empirical Transition Modeling (Kelompok 6)",
     tier: "archive",
     category: "Academic",
@@ -1456,10 +1547,12 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/proses-stokastik",
     },
     coverImage: "/projects/proses-stokastik.webp",
+    imageFit: "contain-mat",
   },
   {
     slug: "multivariat-coursework",
     title: "Multivariate Statistical Analysis",
+    shortTitle: "Multivariate Stats",
     subtitle: "PCA, Factor & Discriminant Modeling Coursework",
     tier: "archive",
     category: "Academic",
@@ -1476,5 +1569,6 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Faiz7557/College-Project/tree/main/multivariat",
     },
     coverImage: "/projects/multivariat.webp",
+    imageFit: "contain-mat",
   },
 ];
