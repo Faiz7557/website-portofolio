@@ -117,7 +117,10 @@ export default function ProfilePage() {
       </section>
 
       {/* Education & Credentials */}
-      <section className="pt-12 border-t border-hairline grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <section
+        id="education"
+        className="scroll-mt-24 pt-12 border-t border-hairline grid grid-cols-1 lg:grid-cols-2 gap-10"
+      >
         {/* Education */}
         <div className="space-y-6">
           <div className="flex items-center gap-2.5">
@@ -206,7 +209,7 @@ export default function ProfilePage() {
       </section>
 
       {/* Verified Honors & Competition Ledger */}
-      <section className="pt-12 border-t border-hairline space-y-8">
+      <section id="honors" className="scroll-mt-24 pt-12 border-t border-hairline space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="font-mono text-[12px] text-muted block">
@@ -246,8 +249,9 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {firstPlaceAwards.map((award) => (
               <div
+                id={`award-${award.id}`}
                 key={award.id}
-                className="rounded-[12px] bg-card border border-hairline p-4 flex flex-col justify-between gap-2"
+                className="award-anchor-target scroll-mt-24 rounded-[12px] bg-card border border-hairline p-4 flex flex-col justify-between gap-2 transition-colors duration-200"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -289,8 +293,9 @@ export default function ProfilePage() {
           <div className="rounded-[14px] bg-card border border-hairline divide-y divide-hairline overflow-hidden">
             {podiumRunnerAwards.map((award) => (
               <div
+                id={`award-${award.id}`}
                 key={award.id}
-                className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="award-anchor-target scroll-mt-24 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors duration-200"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -332,8 +337,9 @@ export default function ProfilePage() {
             <ul className="divide-y divide-hairline text-[13.5px]">
               {honorableAndFinalists.map((award) => (
                 <li
+                  id={`award-${award.id}`}
                   key={award.id}
-                  className="py-2.5 flex items-start justify-between gap-3"
+                  className="award-anchor-target scroll-mt-24 px-2 -mx-2 rounded-[8px] py-2.5 flex items-start justify-between gap-3 transition-colors duration-200"
                 >
                   <div>
                     <p className="font-medium text-ink">
@@ -366,8 +372,9 @@ export default function ProfilePage() {
             <ul className="divide-y divide-hairline text-[13.5px]">
               {internalAwards.map((award) => (
                 <li
+                  id={`award-${award.id}`}
                   key={award.id}
-                  className="py-2.5 flex items-start justify-between gap-3"
+                  className="award-anchor-target scroll-mt-24 px-2 -mx-2 rounded-[8px] py-2.5 flex items-start justify-between gap-3 transition-colors duration-200"
                 >
                   <div>
                     <p className="font-medium text-ink">

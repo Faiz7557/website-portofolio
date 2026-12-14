@@ -222,7 +222,7 @@ export function SuiseiConstellationTimeline({
       }
 
       if (cometRef.current && cometInnerRef.current) {
-        const half = isMobile ? 25 : 36;
+        const half = isMobile ? 22 : 28;
         cometRef.current.style.transform = `translate3d(${(sample.x - half).toFixed(2)}px, ${(sample.y - half).toFixed(2)}px, 0px)`;
 
         if (isMobile) {
@@ -297,7 +297,8 @@ export function SuiseiConstellationTimeline({
       const height = stageRect.height;
       if (width <= 0 || height <= 0) return;
 
-      const isMobile = width < 640;
+      const isSingleRail =
+        typeof window !== "undefined" ? window.innerWidth < 1024 : width < 820;
       const nodes: { x: number; y: number }[] = [];
 
       for (let i = 0; i < visibleItems.length; i++) {
@@ -310,9 +311,10 @@ export function SuiseiConstellationTimeline({
         });
       }
 
-      const startX = isMobile ? 28 : width / 2;
+      const railFallbackX = width < 640 ? 30 : 44;
+      const startX = isSingleRail ? (nodes[0]?.x ?? railFallbackX) : width / 2;
       const startY = 16;
-      const endX = isMobile ? 28 : width / 2;
+      const endX = isSingleRail ? (nodes.at(-1)?.x ?? railFallbackX) : width / 2;
       const endY = Math.max(startY + 24, height - 16);
 
       let d = `M ${startX.toFixed(1)} ${startY.toFixed(1)}`;
@@ -331,9 +333,9 @@ export function SuiseiConstellationTimeline({
       const tailDy = Math.max(24, endY - prevY);
       d += ` C ${prevX.toFixed(1)} ${(prevY + tailDy * 0.55).toFixed(1)}, ${endX.toFixed(1)} ${(endY - tailDy * 0.55).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
 
-      stageSizeRef.current = { width, height, isMobile };
+      stageSizeRef.current = { width, height, isMobile: isSingleRail };
       nodePositionsRef.current = nodes;
-      setGeometry({ width, height, isMobile, d, nodes });
+      setGeometry({ width, height, isMobile: isSingleRail, d, nodes });
     };
 
     measure();
@@ -540,7 +542,7 @@ export function SuiseiConstellationTimeline({
         </div>
 
         {/* Measured Stage Container */}
-        <div className="relative mx-auto max-w-[1040px]" ref={stageRef}>
+        <div className="relative mx-auto max-w-[1060px]" ref={stageRef}>
           {/* 1. Base Dotted Constellation Guide Path */}
           {geometry.d && geometry.width > 0 && (
             <svg
@@ -641,7 +643,7 @@ export function SuiseiConstellationTimeline({
           {geometry.d && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-30 size-[50px] sm:size-[72px]"
+              className="pointer-events-none absolute top-0 left-0 z-30 size-[44px] lg:size-[56px]"
               ref={cometRef}
               style={{ willChange: "transform" }}
             >
@@ -741,14 +743,14 @@ export function SuiseiConstellationTimeline({
                     itemRefs.current[idx] = el;
                   }}
                 >
-                  {/* Star Medallion Anchor */}
+                  {/* Star Medallion Anchor (Single left rail < lg; dedicated 41%–59% center corridor on lg+) */}
                   <div
                     className={cn(
-                      "absolute top-6 z-20 -translate-x-1/2 sm:top-10",
-                      "left-[28px]",
+                      "absolute top-6 z-20 -translate-x-1/2 sm:top-8",
+                      "left-[30px] sm:left-[44px]",
                       isLeftMedallion
-                        ? "sm:left-[16%] md:left-[24%]"
-                        : "sm:left-[84%] md:left-[76%]"
+                        ? "lg:left-[48.5%]"
+                        : "lg:left-[51.5%]"
                     )}
                     ref={(el) => {
                       medallionRefs.current[idx] = el;
@@ -756,7 +758,7 @@ export function SuiseiConstellationTimeline({
                   >
                     <div
                       className={cn(
-                        "suisei-medallion relative flex size-[52px] items-center justify-center rounded-full border-2 bg-[#fdfbf7] p-1.5 shadow-md sm:size-[72px] md:size-[84px]",
+                        "suisei-medallion relative flex size-[50px] items-center justify-center rounded-full border-2 bg-[#fdfbf7] p-1.5 shadow-md sm:size-[62px] lg:size-[72px]",
                         "border-[#1E66E0]/35 dark:border-[#E2C275]/45"
                       )}
                     >
@@ -783,49 +785,52 @@ export function SuiseiConstellationTimeline({
                             alt={`${exp.shortOrg} logo`}
                             className="object-contain p-1"
                             fill
-                            sizes="84px"
+                            sizes="72px"
                             src={exp.logo}
                           />
                         ) : (
-                          <span className="font-mono text-[14px] font-semibold text-[#101B3A] sm:text-[17px]">
+                          <span className="font-mono text-[13px] font-semibold text-[#101B3A] sm:text-[15px] lg:text-[17px]">
                             {exp.monogram}
                           </span>
                         )}
                       </div>
                     </div>
-
-                    {/* Opposite-Side Period Callout Pill on Desktop */}
-                    <div
-                      className={cn(
-                        "mt-3 hidden text-center md:block",
-                        "whitespace-nowrap"
-                      )}
-                    >
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1E66E0]/20 bg-white/80 px-2.5 py-0.5 font-mono text-[11px] text-[#101B3A] shadow-xs backdrop-blur-sm dark:border-[#E2C275]/25 dark:bg-[#0D1529]/85 dark:text-[#E2C275]">
-                        {exp.current && (
-                          <span className="size-1.5 rounded-full bg-[#1E66E0] animate-pulse dark:bg-[#38BDF8]" />
-                        )}
-                        <span>{exp.period}</span>
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Subtle Horizontal Constellation Tether (Desktop/Tablet) */}
+                  {/* Opposite-Column Period Callout Pill on Desktop (strictly outside 41%–59% corridor) */}
+                  <div
+                    className={cn(
+                      "pointer-events-none absolute top-[54px] z-20 hidden lg:flex lg:w-[41%]",
+                      isLeftMedallion
+                        ? "left-0 justify-end pr-3"
+                        : "right-0 justify-start pl-3"
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1E66E0]/20 bg-white/88 px-3 py-1 font-mono text-[11px] text-[#101B3A] shadow-xs backdrop-blur-sm dark:border-[#E2C275]/25 dark:bg-[#0D1529]/90 dark:text-[#E2C275]">
+                      {exp.current && (
+                        <span className="size-1.5 rounded-full bg-[#1E66E0] animate-pulse dark:bg-[#38BDF8]" />
+                      )}
+                      <span>{exp.period}</span>
+                    </span>
+                  </div>
+
+                  {/* Horizontal Constellation Tether (Bridges medallion <-> active card without entering text) */}
                   <div
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute top-[76px] hidden h-px border-t border-dashed border-[#1E66E0]/25 sm:block md:top-[82px] dark:border-[#E2C275]/25",
+                      "pointer-events-none absolute z-10 h-px border-t border-dashed border-[#1E66E0]/28 dark:border-[#E2C275]/28",
+                      "top-[49px] left-[58px] w-[14px] sm:top-[63px] sm:left-[79px] sm:w-[17px] lg:w-auto",
                       isLeftMedallion
-                        ? "left-[21%] right-[64%] md:left-[28%] md:right-[54%]"
-                        : "left-[64%] right-[21%] md:left-[54%] md:right-[28%]"
+                        ? "lg:top-[68px] lg:left-[52.8%] lg:right-[41%]"
+                        : "lg:top-[68px] lg:left-[41%] lg:right-[52.8%]"
                     )}
                   />
 
-                  {/* Milestone Detail Card */}
+                  {/* Milestone Detail Card (41% width on desktop -> strict clearance from central corridor) */}
                   <div
                     className={cn(
-                      "ml-[66px] sm:ml-0 sm:w-[66%] md:w-[54%]",
-                      isLeftMedallion ? "sm:ml-auto" : "sm:mr-auto"
+                      "relative z-20 ml-[72px] sm:ml-[96px] lg:ml-0 lg:w-[41%]",
+                      isLeftMedallion ? "lg:ml-auto" : "lg:mr-auto"
                     )}
                   >
                     <article
@@ -844,7 +849,7 @@ export function SuiseiConstellationTimeline({
                           <span>{TRACK_META[exp.track].label}</span>
                         </span>
 
-                        <div className="flex items-center gap-2 font-mono text-[11.5px] text-muted md:hidden">
+                        <div className="flex items-center gap-2 font-mono text-[11.5px] text-muted lg:hidden">
                           {exp.current && (
                             <span className="inline-flex items-center gap-1 text-[#1E66E0] dark:text-[#38BDF8]">
                               <span className="size-1.5 rounded-full bg-current animate-pulse" />
@@ -855,7 +860,7 @@ export function SuiseiConstellationTimeline({
                         </div>
 
                         {exp.current && (
-                          <span className="hidden items-center gap-1.5 font-mono text-[11px] text-[#1E66E0] md:inline-flex dark:text-[#38BDF8]">
+                          <span className="hidden items-center gap-1.5 font-mono text-[11px] text-[#1E66E0] lg:inline-flex dark:text-[#38BDF8]">
                             <span className="size-1.5 rounded-full bg-current animate-pulse" />
                             Active Role
                           </span>

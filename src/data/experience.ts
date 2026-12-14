@@ -10,7 +10,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "AI & Data Science Intern (Thesis Track)",
     org: "PT Salam Pacific Indonesia Lines (PT SPIL)",
     shortOrg: "PT SPIL",
-    period: "Jan 2026 – Jul 2026",
+    period: "May 2026 – Nov 2026",
     current: false,
     monogram: "SP",
     highlightMetric: "IDR 1,593.6M DRL mean net revenue (+14.3% vs heuristic bot)",
@@ -49,7 +49,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: "FTMM UNAIR",
     period: "Odd Semester 2026/2027",
     current: true,
-    logo: "/experience/unair-logo.webp",
+    logo: "/experience/UNAIR_SEAL_LOGO_2025_RGB-01.webp",
     monogram: "DS",
     highlightMetric: "Strukdat Gaming · 60-player live SSE quiz",
     points: [
@@ -65,7 +65,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: "FTMM UNAIR",
     period: "Odd Semester 2026/2027",
     current: true,
-    logo: "/experience/unair-logo.webp",
+    logo: "/experience/UNAIR_SEAL_LOGO_2025_RGB-01.webp",
     monogram: "DM",
     highlightMetric: "PyTorch · timm · Optuna CIFAR-10 lab",
     points: [
@@ -81,7 +81,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: "FTMM UNAIR",
     period: "Even Semester 2025/2026",
     current: false,
-    logo: "/experience/unair-logo.webp",
+    logo: "/experience/UNAIR_SEAL_LOGO_2025_RGB-01.webp",
     monogram: "SC",
     highlightMetric: "RMarkdown labs + OLS vs MLE animations",
     points: [
@@ -150,6 +150,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: "BSI Scholarship UNAIR",
     period: "Oct 2024 – Present",
     current: true,
+    logo: "/experience/bsi-scholarship-logo.webp",
     monogram: "BS",
     points: [
       "Served as official mediator across scholarship awardees, mentors, and Bank Syariah Indonesia (BSI) program representatives.",
@@ -164,6 +165,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: "KKN-BBK 8 UNAIR",
     period: "Jul 2026 – Aug 2026",
     current: false,
+    logo: "/experience/UNAIR_SEAL_LOGO_2025_RGB-01.webp",
     monogram: "KK",
     points: [
       'Designed and built EduWash "Kaka PINTAS", an interactive Next.js 16 + @dnd-kit sanitation education web game for primary-school hygiene outreach.',

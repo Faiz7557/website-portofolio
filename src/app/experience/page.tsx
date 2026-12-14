@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Briefcase, Wrench } from "lucide-react";
 import ExperienceShowcaseClient from "@/components/experience/ExperienceShowcaseClient";
-import { TechLogoGroup } from "@/components/ui/tech-logo";
+import StatsBento, { type DomainBarItem } from "@/components/ui/stats-bento";
 import { EXPERIENCES } from "@/data/experience";
+import { PROJECTS } from "@/data/projects";
 import { SKILL_GROUPS } from "@/data/skills";
 import { getPortfolioStats } from "@/data/stats";
+import type { DomainTag } from "@/data/types";
 
 export const metadata: Metadata = {
   title: "Experience & Stack",
@@ -12,8 +14,27 @@ export const metadata: Metadata = {
     "Industry internships (PT SPIL, AirNav Indonesia), 3 FTMM UNAIR Teaching Assistantships, IRIS Unair R&D Director, BEM FTMM Inspectorate General, and 2026 technical stack.",
 };
 
+const DOMAIN_META: { tag: DomainTag; shortLabel: string; groupId: string }[] = [
+  { tag: "Applied ML", shortLabel: "ML", groupId: "ml-rl" },
+  { tag: "Interactive Systems", shortLabel: "Sys", groupId: "fullstack-ai" },
+  { tag: "Data Storytelling", shortLabel: "Viz", groupId: "eval-tooling" },
+  { tag: "GeoAI & Spatial", shortLabel: "Geo", groupId: "geo-econ" },
+  { tag: "Data Engineering", shortLabel: "Eng", groupId: "fullstack-ai" },
+  { tag: "NLP & Graph", shortLabel: "NLP", groupId: "nlp-graph" },
+  { tag: "Reinforcement Learning", shortLabel: "DRL", groupId: "ml-rl" },
+];
+
 export default function ExperiencePage() {
   const stats = getPortfolioStats();
+  const totalSkills = SKILL_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+  const githubRepoCount = PROJECTS.filter((p) => Boolean(p.links.github)).length;
+
+  const domainDistribution: DomainBarItem[] = DOMAIN_META.map((meta) => ({
+    label: meta.tag,
+    shortLabel: meta.shortLabel,
+    count: PROJECTS.filter((p) => p.domains.includes(meta.tag)).length,
+    groupId: meta.groupId,
+  }));
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-16 space-y-16 animate-enter">
@@ -48,7 +69,7 @@ export default function ExperiencePage() {
       {/* Concurrent Career Lanes + Anavafest-Style Suisei Constellation Timeline */}
       <ExperienceShowcaseClient experiences={EXPERIENCES} />
 
-      {/* 2026 Technical Stack */}
+      {/* 2026 Quantified Technical Stack Bento */}
       <section className="pt-12 border-t border-hairline space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-muted">
@@ -62,48 +83,34 @@ export default function ExperiencePage() {
             </span>
           </div>
           <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink">
-            Tools, frameworks &amp; methods
+            Tools, frameworks &amp;{" "}
+            <span className="font-normal italic text-secondary">
+              quantified depth
+            </span>
           </h2>
+          <p className="max-w-2xl text-[14.5px] text-secondary">
+            Every skill below is grounded in shipped repositories, production
+            internships, or national podium deliverables — click any domain bar
+            to spotlight its engineering stack.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-[14px] bg-card border border-hairline hover:border-[#1E66E0]/35 dark:hover:border-[#E2C275]/35 transition-colors duration-200 p-6 space-y-4"
-            >
-              <div className="border-b border-hairline pb-3 space-y-1">
-                <h3 className="flex items-center gap-2 text-[16px] font-medium text-ink">
-                  <span
-                    aria-hidden="true"
-                    className="text-[11px] text-[#1E66E0] dark:text-[#E2C275]"
-                  >
-                    ✦
-                  </span>
-                  <span>{group.title}</span>
-                </h3>
-                <p className="text-[13px] text-muted">{group.description}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((skill) => (
-                  <div
-                    key={skill.name}
-                    title={skill.detail}
-                    className="px-3 py-1.5 rounded-[8px] bg-raised border border-hairline text-[13px] text-ink inline-flex items-center gap-2"
-                  >
-                    <TechLogoGroup text={skill.name} size={16} max={3} />
-                    <span className="font-medium">{skill.name}</span>
-                    {skill.detail && (
-                      <span className="hidden sm:inline font-mono text-[11px] text-muted">
-                        · {skill.detail}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <StatsBento
+          domainDistribution={domainDistribution}
+          groups={SKILL_GROUPS}
+          summary={{
+            totalProjects: stats.totalProjects,
+            totalSkills,
+            externalPodiums: stats.externalPodiums,
+            firstPlaces: stats.firstPlaces,
+            secondPlaces: stats.secondPlaces,
+            thirdPlaces: stats.thirdPlaces,
+            liveDemoCount: stats.liveDemoCount,
+            githubRepoCount,
+            internships: stats.internshipCount,
+            teachingCourses: stats.teachingCoursesCount,
+          }}
+        />
       </section>
     </div>
   );

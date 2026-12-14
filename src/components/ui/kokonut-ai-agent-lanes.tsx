@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownRight, Check, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, Pause, Play, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
@@ -16,8 +16,10 @@ import { cn } from "@/lib/utils";
  */
 
 export type ToolKind = "think" | "search" | "read" | "write";
+export type AchievementTier = "1st" | "2nd" | "3rd" | "internal";
 
 export interface AgentStep {
+  id?: string;
   tool: ToolKind;
   label: string;
   /** Seconds from the start of the run. */
@@ -26,8 +28,18 @@ export interface AgentStep {
   end?: number;
   /** What came back, shown once the step is done. */
   result?: string;
-  /** Optional anchor id to jump to a matching section card. */
+  /** Optional anchor id to jump to a matching section card on the same page. */
   targetId?: string;
+  /** Optional route or hash link (e.g. /projects/slug or /profile#award-id). */
+  href?: string;
+  /** Explicit action CTA text (e.g. "Jump to Role", "Open Case Study"). */
+  actionLabel?: string;
+  /** Optional placement label (e.g. "1st Place"). */
+  placementLabel?: string;
+  /** Optional subtitle (e.g. host + competition level). */
+  subtitle?: string;
+  /** Optional milestone tier styling for milestone lanes. */
+  tier?: AchievementTier;
   /** Optional display period label (e.g. "Jan – Jul 2026"). */
   periodLabel?: string;
 }
@@ -38,6 +50,10 @@ export interface AgentLane {
   steps: AgentStep[];
   /** One line the sub-agent hands back to the lead. */
   summary?: string;
+  /** Render bars (default) or tiered achievement milestone pins. */
+  kind?: "bars" | "milestones";
+  /** Optional footer action inside the lane transcript (e.g. view all honors). */
+  footerLink?: { label: string; href: string };
 }
 
 export interface AIAgentLanesProps {
@@ -137,7 +153,158 @@ const TOOL_DITHER: Partial<Record<ToolKind, CSSProperties>> = {
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const LANE_H = 36;
+const MILESTONE_LANE_H = 54;
 const DEFAULT_TICK = 2;
+
+type TierRow = "top" | "mid" | "bot";
+
+interface IndexedStep {
+  step: PlacedStep;
+  stepIndex: number;
+  key: string;
+}
+
+interface MilestoneCluster {
+  clusterKey: string;
+  row: TierRow;
+  yPct: number;
+  xValue: number;
+  items: IndexedStep[];
+}
+
+type HoverTarget =
+  | {
+      kind: "bar";
+      laneIndex: number;
+      stepIndex: number;
+      step: PlacedStep;
+      top: number;
+    }
+  | {
+      kind: "pin";
+      laneIndex: number;
+      step: PlacedStep;
+      top: number;
+    }
+  | {
+      kind: "cluster";
+      laneIndex: number;
+      steps: PlacedStep[];
+      xValue: number;
+      top: number;
+    };
+
+function getLaneHeight(lane: Pick<AgentLane, "kind">): number {
+  return lane.kind === "milestones" ? MILESTONE_LANE_H : LANE_H;
+}
+
+function getStepKey(laneId: string, step: AgentStep, stepIndex: number): string {
+  return `${laneId}:${step.id ?? `${step.label}-${step.start}-${stepIndex}`}`;
+}
+
+function tierRowOf(tier?: AchievementTier): { row: TierRow; yPct: number } {
+  if (tier === "1st" || tier === "internal") return { row: "top", yPct: 24 };
+  if (tier === "2nd") return { row: "mid", yPct: 52 };
+  return { row: "bot", yPct: 80 };
+}
+
+function clusterMilestones(
+  laneId: string,
+  steps: PlacedStep[],
+  now: number,
+  total: number,
+  trackWidth: number
+): MilestoneCluster[] {
+  const effectiveWidth = Math.max(240, trackWidth || 640);
+  const buckets: Record<TierRow, { yPct: number; items: IndexedStep[] }> = {
+    top: { yPct: 24, items: [] },
+    mid: { yPct: 52, items: [] },
+    bot: { yPct: 80, items: [] },
+  };
+
+  steps.forEach((step, stepIndex) => {
+    if (now < step.start) return;
+    const { row } = tierRowOf(step.tier);
+    buckets[row].items.push({
+      step,
+      stepIndex,
+      key: getStepKey(laneId, step, stepIndex),
+    });
+  });
+
+  const clusters: MilestoneCluster[] = [];
+  (["top", "mid", "bot"] as const).forEach((row) => {
+    const { yPct, items } = buckets[row];
+    if (items.length === 0) return;
+    items.sort((a, b) => a.step.start - b.step.start);
+
+    let currentGroup: IndexedStep[] = [items[0]];
+    for (let i = 1; i < items.length; i++) {
+      const prev = currentGroup[currentGroup.length - 1];
+      const next = items[i];
+      const gapPx = ((next.step.start - prev.step.start) / total) * effectiveWidth;
+      if (gapPx < 20) {
+        currentGroup.push(next);
+      } else {
+        const firstStart = currentGroup[0].step.start;
+        const lastStart = currentGroup[currentGroup.length - 1].step.start;
+        clusters.push({
+          clusterKey: `${laneId}:${row}:${currentGroup.map((c) => c.key).join("|")}`,
+          row,
+          yPct,
+          xValue: (firstStart + lastStart) / 2,
+          items: currentGroup,
+        });
+        currentGroup = [next];
+      }
+    }
+    const firstStart = currentGroup[0].step.start;
+    const lastStart = currentGroup[currentGroup.length - 1].step.start;
+    clusters.push({
+      clusterKey: `${laneId}:${row}:${currentGroup.map((c) => c.key).join("|")}`,
+      row,
+      yPct,
+      xValue: (firstStart + lastStart) / 2,
+      items: currentGroup,
+    });
+  });
+
+  return clusters;
+}
+
+const TIER_BADGE_META: Record<
+  AchievementTier,
+  { dotClass: string; pillClass: string; label: string }
+> = {
+  "1st": {
+    dotClass:
+      "rounded-full bg-[#C2820A] ring-2 ring-[#FEF3C7] dark:bg-[#F5C451] dark:ring-[#1E1B16] shadow-[0_0_8px_rgba(245,196,81,0.45)]",
+    pillClass:
+      "bg-[#C2820A] text-white ring-2 ring-[#FEF3C7] dark:bg-[#F5C451] dark:text-[#161513] dark:ring-[#1E1B16]",
+    label: "1st Place",
+  },
+  internal: {
+    dotClass:
+      "rotate-45 rounded-[2px] bg-[#1E66E0] ring-2 ring-white dark:bg-[#38BDF8] dark:ring-[#0b1120] shadow-[0_0_8px_rgba(30,102,224,0.45)]",
+    pillClass:
+      "bg-[#1E66E0] text-white ring-2 ring-white dark:bg-[#38BDF8] dark:text-[#0b1120] dark:ring-[#0b1120]",
+    label: "IRIS Award",
+  },
+  "2nd": {
+    dotClass:
+      "rounded-full bg-[#475569] ring-2 ring-white dark:bg-[#CBD5E1] dark:ring-[#0b1120]",
+    pillClass:
+      "bg-[#475569] text-white ring-2 ring-white dark:bg-[#CBD5E1] dark:text-[#0b1120] dark:ring-[#0b1120]",
+    label: "2nd Place",
+  },
+  "3rd": {
+    dotClass:
+      "rounded-full bg-[#B45309] ring-2 ring-[#FFEDD5] dark:bg-[#EA8C55] dark:ring-[#0b1120]",
+    pillClass:
+      "bg-[#B45309] text-white ring-2 ring-[#FFEDD5] dark:bg-[#EA8C55] dark:text-[#0b1120] dark:ring-[#0b1120]",
+    label: "3rd Place",
+  },
+};
 
 const DEMO_LANES: AgentLane[] = [
   {
@@ -313,15 +480,33 @@ export function AIAgentLanes({
 
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState(lanes[0]?.id ?? "");
-  const [hover, setHover] = useState<{ lane: number; step: number } | null>(
-    null
-  );
+  const [focusedStepKey, setFocusedStepKey] = useState<string | null>(null);
+  const [focusedCluster, setFocusedCluster] = useState<{
+    laneId: string;
+    clusterKey: string;
+    steps: PlacedStep[];
+  } | null>(null);
+  const [hover, setHover] = useState<HoverTarget | null>(null);
+  const [trackWidth, setTrackWidth] = useState(640);
   const nowRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
+  const trackContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     nowRef.current = now;
   }, [now]);
+
+  useEffect(() => {
+    const el = trackContainerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry?.contentRect.width) {
+        setTrackWidth(entry.contentRect.width);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // The run plays only while the card is on screen: it starts the first time
   // it scrolls into view and holds its place while scrolled away.
@@ -386,7 +571,19 @@ export function AIAgentLanes({
     (l) => now >= (l.steps[0]?.start ?? 0) && now < laneEnd(l)
   ).length;
   const x = (t: number) => `${(t / total) * 100}%`;
-  const hoverStep = hover ? lanes[hover.lane]?.steps[hover.step] : undefined;
+
+  const { laneTops, laneCenters } = useMemo(() => {
+    const tops: number[] = [];
+    const centers: number[] = [];
+    let y = 0;
+    for (const lane of lanes) {
+      const h = getLaneHeight(lane);
+      tops.push(y);
+      centers.push(y + h / 2);
+      y += h;
+    }
+    return { laneTops: tops, laneCenters: centers };
+  }, [lanes]);
 
   const statusText = statusFormatter
     ? statusFormatter({ done, running, now, total })
@@ -404,6 +601,41 @@ export function AIAgentLanes({
   };
 
   const selectedLane = lanes.find((l) => l.id === selected) ?? lead;
+
+  const focusedStep = useMemo(() => {
+    if (!focusedStepKey) return undefined;
+    for (let i = 0; i < selectedLane.steps.length; i++) {
+      const step = selectedLane.steps[i];
+      if (getStepKey(selectedLane.id, step, i) === focusedStepKey) {
+        return step;
+      }
+    }
+    return undefined;
+  }, [focusedStepKey, selectedLane]);
+
+  const activeCluster =
+    focusedCluster && focusedCluster.laneId === selectedLane.id
+      ? focusedCluster
+      : null;
+
+  const handleStepOrPinClick = (
+    lane: PlacedLane,
+    step: PlacedStep,
+    stepIndex: number
+  ) => {
+    const key = getStepKey(lane.id, step, stepIndex);
+    if (
+      focusedStepKey === key &&
+      onStepAction &&
+      (step.targetId || step.href)
+    ) {
+      onStepAction(step, lane);
+      return;
+    }
+    setSelected(lane.id);
+    setFocusedStepKey(key);
+    setFocusedCluster(null);
+  };
 
   return (
     <div
@@ -477,59 +709,228 @@ export function AIAgentLanes({
 
       <div className="px-4 pt-4 sm:px-5">
         <div className="flex">
-          <ul className="w-[96px] shrink-0 sm:w-32">
+          <ul className="w-[110px] shrink-0 sm:w-32">
             {lanes.map((lane, i) => (
-              <li key={lane.id} style={{ height: LANE_H }}>
+              <li
+                className="flex items-center"
+                key={lane.id}
+                style={{ height: getLaneHeight(lane) }}
+              >
                 <LaneLabel
                   active={selected === lane.id}
                   finished={i > 0 && now >= laneEnd(lane)}
                   isSuisei={isSuisei}
                   lane={lane}
                   lead={i === 0}
-                  onSelect={() => setSelected(lane.id)}
+                  onSelect={() => {
+                    setSelected(lane.id);
+                    setFocusedStepKey(null);
+                    setFocusedCluster(null);
+                  }}
                   started={now >= (lane.steps[0]?.start ?? 0)}
                 />
               </li>
             ))}
           </ul>
 
-          <div className="relative min-w-0 flex-1">
+          <div className="relative min-w-0 flex-1" ref={trackContainerRef}>
             <Connectors
               isSuisei={isSuisei}
+              laneCenters={laneCenters}
               lead={lead}
               now={now}
               subs={subs}
               total={total}
             />
-            {lanes.map((lane, li) => (
-              <div
-                className={cn(
-                  "relative border-b border-dashed last:border-b-0",
-                  isSuisei
-                    ? "border-[#1E66E0]/12 dark:border-[#E2C275]/12"
-                    : "border-black/[0.05] dark:border-white/[0.06]"
-                )}
-                key={lane.id}
-                style={{ height: LANE_H }}
-              >
-                {lane.steps.map((step, si) => (
-                  <StepBar
-                    isSuisei={isSuisei}
-                    key={`${step.label}-${step.start}`}
-                    left={x(step.start)}
-                    now={now}
-                    onHover={(on) =>
-                      setHover(on ? { lane: li, step: si } : null)
-                    }
-                    onSelect={() => setSelected(lane.id)}
-                    step={step}
-                    toolNames={toolNames}
-                    toolStyle={toolStyle}
-                    width={x(step.end - step.start)}
-                  />
-                ))}
-              </div>
-            ))}
+            {lanes.map((lane, li) => {
+              const laneH = getLaneHeight(lane);
+              const isMilestones = lane.kind === "milestones";
+              const clusters = isMilestones
+                ? clusterMilestones(lane.id, lane.steps, now, total, trackWidth)
+                : [];
+
+              return (
+                <div
+                  className={cn(
+                    "relative border-b border-dashed last:border-b-0",
+                    isSuisei
+                      ? "border-[#1E66E0]/12 dark:border-[#E2C275]/12"
+                      : "border-black/[0.05] dark:border-white/[0.06]"
+                  )}
+                  key={lane.id}
+                  style={{ height: laneH }}
+                >
+                  {isMilestones ? (
+                    <>
+                      {/* Subtle 3-tier horizontal guide threads (1st / 2nd / 3rd) */}
+                      {[24, 52, 80].map((pct) => (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 h-px border-t border-dotted border-[#1E66E0]/10 dark:border-[#E2C275]/10"
+                          key={pct}
+                          style={{ top: `${pct}%` }}
+                        />
+                      ))}
+                      {clusters.map((cluster) => {
+                        if (cluster.items.length === 1) {
+                          const { step, stepIndex, key } = cluster.items[0];
+                          const tier = step.tier ?? "1st";
+                          const tierMeta = TIER_BADGE_META[tier];
+                          const isFocused = focusedStepKey === key;
+
+                          return (
+                            <button
+                              aria-label={`${tierMeta.label}: ${step.label}${step.periodLabel ? ` (${step.periodLabel})` : ""}`}
+                              className="group absolute -translate-x-1/2 -translate-y-1/2 flex size-6 items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#1E66E0]/60 dark:focus-visible:ring-[#E2C275]/70 cursor-pointer z-10"
+                              key={key}
+                              onBlur={() => setHover(null)}
+                              onClick={() =>
+                                handleStepOrPinClick(lane, step, stepIndex)
+                              }
+                              onFocus={() =>
+                                setHover({
+                                  kind: "pin",
+                                  laneIndex: li,
+                                  step,
+                                  top:
+                                    laneTops[li] +
+                                    (cluster.yPct / 100) * laneH -
+                                    6,
+                                })
+                              }
+                              onPointerEnter={() =>
+                                setHover({
+                                  kind: "pin",
+                                  laneIndex: li,
+                                  step,
+                                  top:
+                                    laneTops[li] +
+                                    (cluster.yPct / 100) * laneH -
+                                    6,
+                                })
+                              }
+                              onPointerLeave={() => setHover(null)}
+                              style={{
+                                left: x(step.start),
+                                top: `${cluster.yPct}%`,
+                              }}
+                              type="button"
+                            >
+                              <span
+                                className={cn(
+                                  "block transition-transform duration-150 group-hover:scale-125",
+                                  tier === "1st" || tier === "internal"
+                                    ? "size-2.5"
+                                    : "size-[9px]",
+                                  tierMeta.dotClass,
+                                  isFocused &&
+                                    "scale-135 ring-2 ring-[#1E66E0] ring-offset-1 ring-offset-white dark:ring-[#FFF4CC] dark:ring-offset-[#0b1120]"
+                                )}
+                              />
+                            </button>
+                          );
+                        }
+
+                        const leadTier: AchievementTier = cluster.items.some(
+                          (c) => c.step.tier === "1st"
+                        )
+                          ? "1st"
+                          : (cluster.items[0].step.tier ?? "1st");
+                        const tierMeta = TIER_BADGE_META[leadTier];
+                        const isClusterFocused =
+                          activeCluster?.clusterKey === cluster.clusterKey;
+
+                        return (
+                          <button
+                            aria-label={`${cluster.items.length} ${tierMeta.label} achievements grouped — click to expand list`}
+                            className={cn(
+                              "absolute -translate-x-1/2 -translate-y-1/2 inline-flex h-[18px] min-w-[24px] items-center justify-center rounded-full px-1.5 font-mono text-[9.5px] font-semibold tabular-nums shadow-xs transition-transform duration-150 hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer z-10",
+                              tierMeta.pillClass,
+                              isClusterFocused &&
+                                "scale-110 ring-2 ring-[#1E66E0] ring-offset-1 dark:ring-[#FFF4CC]"
+                            )}
+                            key={cluster.clusterKey}
+                            onBlur={() => setHover(null)}
+                            onClick={() => {
+                              setSelected(lane.id);
+                              setFocusedStepKey(null);
+                              setFocusedCluster({
+                                laneId: lane.id,
+                                clusterKey: cluster.clusterKey,
+                                steps: cluster.items.map((c) => c.step),
+                              });
+                            }}
+                            onFocus={() =>
+                              setHover({
+                                kind: "cluster",
+                                laneIndex: li,
+                                steps: cluster.items.map((c) => c.step),
+                                xValue: cluster.xValue,
+                                top:
+                                  laneTops[li] +
+                                  (cluster.yPct / 100) * laneH -
+                                  8,
+                              })
+                            }
+                            onPointerEnter={() =>
+                              setHover({
+                                kind: "cluster",
+                                laneIndex: li,
+                                steps: cluster.items.map((c) => c.step),
+                                xValue: cluster.xValue,
+                                top:
+                                  laneTops[li] +
+                                  (cluster.yPct / 100) * laneH -
+                                  8,
+                              })
+                            }
+                            onPointerLeave={() => setHover(null)}
+                            style={{
+                              left: x(cluster.xValue),
+                              top: `${cluster.yPct}%`,
+                            }}
+                            type="button"
+                          >
+                            ×{cluster.items.length}
+                          </button>
+                        );
+                      })}
+                    </>
+                  ) : (
+                    lane.steps.map((step, si) => {
+                      const stepKey = getStepKey(lane.id, step, si);
+                      return (
+                        <StepBar
+                          active={focusedStepKey === stepKey}
+                          isSuisei={isSuisei}
+                          key={stepKey}
+                          left={x(step.start)}
+                          now={now}
+                          onHover={(on) =>
+                            setHover(
+                              on
+                                ? {
+                                    kind: "bar",
+                                    laneIndex: li,
+                                    stepIndex: si,
+                                    step,
+                                    top: laneTops[li],
+                                  }
+                                : null
+                            )
+                          }
+                          onSelect={() => handleStepOrPinClick(lane, step, si)}
+                          step={step}
+                          toolNames={toolNames}
+                          toolStyle={toolStyle}
+                          width={x(step.end - step.start)}
+                        />
+                      );
+                    })
+                  )}
+                </div>
+              );
+            })}
             {/* Moved with translate, not left, so the playhead skips layout
                 on every frame. The full-width layer makes its % the track's,
                 and the clip keeps it from widening the page. */}
@@ -551,25 +952,33 @@ export function AIAgentLanes({
             </div>
             <AnimatePresence>
               {/* A bar scrubbed out of existence never fires pointerleave. */}
-              {hoverStep && hover && now > hoverStep.start && (
-                <StepTip
-                  formatDuration={formatDuration}
-                  formatTime={formatTime}
-                  isSuisei={isSuisei}
-                  key={`${hover.lane}-${hover.step}`}
-                  now={now}
-                  step={hoverStep}
-                  toolNames={toolNames}
-                  top={hover.lane * LANE_H}
-                  total={total}
-                />
-              )}
+              {hover &&
+                ((hover.kind === "bar" && now > hover.step.start) ||
+                  (hover.kind === "pin" && now >= hover.step.start) ||
+                  hover.kind === "cluster") && (
+                  <StepTip
+                    formatDuration={formatDuration}
+                    formatTime={formatTime}
+                    hover={hover}
+                    isSuisei={isSuisei}
+                    key={
+                      hover.kind === "bar"
+                        ? `bar-${hover.laneIndex}-${hover.stepIndex}`
+                        : hover.kind === "pin"
+                          ? `pin-${hover.laneIndex}-${hover.step.id ?? hover.step.label}`
+                          : `cluster-${hover.laneIndex}-${hover.xValue}`
+                    }
+                    now={now}
+                    toolNames={toolNames}
+                    total={total}
+                  />
+                )}
             </AnimatePresence>
           </div>
         </div>
 
         <div className={cn("flex items-center", live && "hidden")}>
-          <span className="w-[96px] shrink-0 sm:w-32" />
+          <span className="w-[110px] shrink-0 sm:w-32" />
           <Scrubber
             formatTick={formatTick}
             formatTime={formatTime}
@@ -589,11 +998,20 @@ export function AIAgentLanes({
 
       <Transcript
         answer={answer}
+        focusedCluster={activeCluster}
+        focusedStep={focusedStep}
         isSuisei={isSuisei}
         lane={selectedLane}
         lead={selectedLane.id === lead.id}
         live={live}
         now={now}
+        onClearFocus={() => {
+          setFocusedStepKey(null);
+          setFocusedCluster(null);
+        }}
+        onSelectStep={(step, idx) =>
+          setFocusedStepKey(getStepKey(selectedLane.id, step, idx))
+        }
         onStepAction={onStepAction}
         toolNames={toolNames}
         toolStyle={toolStyle}
@@ -602,7 +1020,13 @@ export function AIAgentLanes({
   );
 }
 
-const laneEnd = (lane: PlacedLane) => lane.steps.at(-1)?.end ?? 0;
+const laneStart = (lane: PlacedLane) =>
+  lane.steps.length === 0
+    ? 0
+    : Math.min(...lane.steps.map((s) => s.start));
+
+const laneEnd = (lane: PlacedLane) =>
+  lane.steps.length === 0 ? 0 : Math.max(...lane.steps.map((s) => s.end));
 
 const statusLine = (
   done: boolean,
@@ -664,7 +1088,7 @@ function LaneLabel({
     <button
       aria-pressed={active}
       className={cn(
-        "-ml-1.5 flex h-7 max-w-full items-center gap-1.5 rounded-md px-1.5 text-left text-[11px] sm:text-[12px] transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer",
+        "-ml-1.5 flex h-7 max-w-full items-center gap-1.5 rounded-md px-1.5 text-left text-[10.5px] sm:text-[12px] transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer",
         isSuisei
           ? "focus-visible:ring-[#1E66E0]/40 dark:focus-visible:ring-[#E2C275]/40"
           : "focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/30",
@@ -725,6 +1149,7 @@ function StepBar({
   now,
   left,
   width,
+  active,
   isSuisei,
   toolNames,
   toolStyle,
@@ -735,6 +1160,7 @@ function StepBar({
   now: number;
   left: string;
   width: string;
+  active?: boolean;
   isSuisei: boolean;
   toolNames: Record<ToolKind, string>;
   toolStyle: Record<ToolKind, string>;
@@ -749,11 +1175,16 @@ function StepBar({
   return (
     <button
       aria-label={`${toolNames[step.tool]}: ${step.label}`}
+      aria-pressed={active}
       className={cn(
-        "absolute top-1/2 h-4 -translate-y-1/2 rounded-[4px] px-px outline-hidden focus-visible:ring-2 cursor-pointer",
+        "absolute top-1/2 h-4 -translate-y-1/2 rounded-[4px] px-px outline-hidden focus-visible:ring-2 cursor-pointer transition-shadow duration-150",
         isSuisei
           ? "focus-visible:ring-[#1E66E0]/50 dark:focus-visible:ring-[#E2C275]/55"
-          : "focus-visible:ring-zinc-900/40 dark:focus-visible:ring-white/40"
+          : "focus-visible:ring-zinc-900/40 dark:focus-visible:ring-white/40",
+        active &&
+          (isSuisei
+            ? "ring-2 ring-[#1E66E0] ring-offset-1 ring-offset-card dark:ring-[#FFF4CC] dark:ring-offset-[#0B1224] z-10"
+            : "ring-2 ring-zinc-900 ring-offset-1 dark:ring-white z-10")
       )}
       onBlur={() => onHover(false)}
       onClick={onSelect}
@@ -776,30 +1207,85 @@ function StepBar({
 }
 
 function StepTip({
-  step,
+  hover,
   now,
-  top,
   total,
   isSuisei,
   toolNames,
   formatTime,
   formatDuration,
 }: {
-  step: PlacedStep;
+  hover: HoverTarget;
   now: number;
-  top: number;
   total: number;
   isSuisei: boolean;
   toolNames: Record<ToolKind, string>;
   formatTime: (s: number) => string;
   formatDuration?: (delta: number, step?: AgentStep) => string;
 }) {
-  const mid = (step.start + step.end) / 2 / total;
+  if (hover.kind === "cluster") {
+    const mid = hover.xValue / total;
+    const anchor: CSSProperties =
+      mid > 0.55
+        ? { right: `${Math.max(0, (1 - hover.xValue / total) * 100)}%` }
+        : { left: `${Math.max(0, (hover.xValue / total) * 100)}%` };
+    const leadTier = hover.steps[0]?.tier ?? "1st";
+    const tierMeta = TIER_BADGE_META[leadTier];
+    return (
+      <motion.div
+        animate={{ opacity: 1, y: 0 }}
+        className={cn(
+          "pointer-events-none absolute z-30 w-64 -translate-y-full rounded-lg px-3 py-2 text-[12px] shadow-lg",
+          isSuisei
+            ? "bg-[#101B3A] text-slate-200 ring-1 ring-[#60A5FA]/35 dark:bg-[#0B1224] dark:ring-[#E2C275]/35"
+            : "bg-zinc-900 text-zinc-300 dark:bg-zinc-800 dark:ring-1 dark:ring-white/10"
+        )}
+        exit={{ opacity: 0, transition: { duration: 0.08 } }}
+        initial={{ opacity: 0, y: 3 }}
+        style={{ ...anchor, top: hover.top }}
+        transition={{ duration: 0.14, ease: EASE_OUT }}
+      >
+        <p className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+          <span className={isSuisei ? "text-[#93C5FD] dark:text-[#E2C275]" : ""}>
+            {tierMeta.label} · Cluster
+          </span>
+          <span className="font-mono tabular-nums">{hover.steps.length} awards</span>
+        </p>
+        <ul className="mt-1 space-y-0.5 text-[11.5px] text-white">
+          {hover.steps.slice(0, 4).map((s) => (
+            <li className="truncate" key={s.id ?? s.label}>
+              • {s.label}
+              {s.periodLabel ? ` (${s.periodLabel})` : ""}
+            </li>
+          ))}
+          {hover.steps.length > 4 && (
+            <li className="text-zinc-400">
+              +{hover.steps.length - 4} more…
+            </li>
+          )}
+        </ul>
+        <p className="mt-1 font-mono text-[10px] text-zinc-400">
+          Click cluster to inspect &amp; open links
+        </p>
+      </motion.div>
+    );
+  }
+
+  const step = hover.step;
+  const mid =
+    hover.kind === "pin"
+      ? step.start / total
+      : (step.start + step.end) / 2 / total;
   const finished = now >= step.end;
   const anchor: CSSProperties =
-    mid > 0.6
-      ? { right: `${(1 - step.end / total) * 100}%` }
-      : { left: `${(step.start / total) * 100}%` };
+    mid > 0.58
+      ? {
+          right: `${Math.max(
+            0,
+            (1 - (hover.kind === "pin" ? step.start : step.end) / total) * 100
+          )}%`,
+        }
+      : { left: `${Math.max(0, (step.start / total) * 100)}%` };
   const elapsedDelta = Math.min(now, step.end) - step.start;
   const durationLabel = step.periodLabel
     ? step.periodLabel
@@ -807,30 +1293,40 @@ function StepTip({
       ? formatDuration(elapsedDelta, step)
       : formatTime(elapsedDelta);
 
+  const tierMeta = step.tier ? TIER_BADGE_META[step.tier] : undefined;
+
   return (
     <motion.div
       animate={{ opacity: 1, y: 0 }}
       className={cn(
-        "pointer-events-none absolute z-20 w-60 -translate-y-full rounded-lg px-3 py-2 text-[12px] shadow-lg",
+        "pointer-events-none absolute z-30 w-64 -translate-y-full rounded-lg px-3 py-2 text-[12px] shadow-lg",
         isSuisei
           ? "bg-[#101B3A] text-slate-200 ring-1 ring-[#60A5FA]/35 dark:bg-[#0B1224] dark:ring-[#E2C275]/35"
           : "bg-zinc-900 text-zinc-300 dark:bg-zinc-800 dark:ring-1 dark:ring-white/10"
       )}
       exit={{ opacity: 0, transition: { duration: 0.08 } }}
       initial={{ opacity: 0, y: 3 }}
-      style={{ ...anchor, top: top + 4 }}
+      style={{ ...anchor, top: hover.top + 4 }}
       transition={{ duration: 0.14, ease: EASE_OUT }}
     >
       <p className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
         <span className={isSuisei ? "text-[#93C5FD] dark:text-[#E2C275]" : ""}>
-          {toolNames[step.tool]}
+          {tierMeta ? tierMeta.label : toolNames[step.tool]}
         </span>
         <span className="font-mono tabular-nums">{durationLabel}</span>
       </p>
       <p className="mt-0.5 font-medium text-white">{step.label}</p>
+      {step.subtitle && (
+        <p className="text-[11px] text-zinc-400">{step.subtitle}</p>
+      )}
       {step.result && (
         <p className="mt-1 text-zinc-300/90">
           {finished ? step.result : "In progress…"}
+        </p>
+      )}
+      {(step.targetId || step.href) && (
+        <p className="mt-1 font-mono text-[10px] text-[#93C5FD] dark:text-[#E2C275]">
+          Click to inspect · Click again to open
         </p>
       )}
     </motion.div>
@@ -841,12 +1337,14 @@ function StepTip({
 function Connectors({
   lead,
   subs,
+  laneCenters,
   now,
   total,
   isSuisei,
 }: {
   lead: PlacedLane;
   subs: PlacedLane[];
+  laneCenters: number[];
   now: number;
   total: number;
   isSuisei: boolean;
@@ -870,7 +1368,8 @@ function Connectors({
   const fork = lead.steps[0]?.end ?? 0;
   const join = lead.steps.at(-1)?.start ?? total;
   const xAt = (t: number) => (t / total) * width;
-  const yAt = (lane: number) => lane * LANE_H + LANE_H / 2;
+  const yAt = (laneIndex: number) =>
+    laneCenters[laneIndex] ?? laneIndex * LANE_H + LANE_H / 2;
   const reach = (from: number, to: number) => {
     if (to <= from) return now >= from ? 1 : 0;
     return clamp01((now - from) / (to - from));
@@ -902,8 +1401,8 @@ function Connectors({
           />
           {subs.map((lane, i) => {
             const y = yAt(i + 1);
-            const laneStart = lane.steps[0]?.start ?? fork;
-            const sx = xAt(laneStart);
+            const firstStart = laneStart(lane);
+            const sx = xAt(firstStart);
             const ex = xAt(laneEnd(lane));
             const outSpan = Math.max(0, sx - fx);
             const c1x = fx + Math.max(6, Math.min(28, outSpan * 0.45));
@@ -913,7 +1412,7 @@ function Connectors({
             const b1x = jx - Math.max(12, Math.min(24, backSpan * 0.5));
             const b2x = jx - Math.max(8, Math.min(16, backSpan * 0.3));
             const back = `M ${ex} ${y} C ${b1x} ${y} ${b2x} ${top} ${jx} ${top}`;
-            const outEnd = Math.max(fork + 0.2, Math.min(laneStart, fork + 1.2));
+            const outEnd = Math.max(fork + 0.2, Math.min(firstStart, fork + 1.2));
             return (
               <g
                 className={
@@ -1049,6 +1548,40 @@ function writtenAnswer(
   return answer.slice(0, Math.round(answer.length * share));
 }
 
+function ActionCtaButton({
+  step,
+  lane,
+  isSuisei,
+  onStepAction,
+}: {
+  step: AgentStep;
+  lane: AgentLane;
+  isSuisei: boolean;
+  onStepAction: (step: AgentStep, lane: AgentLane) => void;
+}) {
+  const isRoute = Boolean(step.href);
+  const label = step.actionLabel ?? (isRoute ? "Open" : "Jump");
+  return (
+    <button
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-mono text-[10.5px] font-medium transition-colors cursor-pointer",
+        isSuisei
+          ? "bg-[#1E66E0]/10 text-[#1E66E0] hover:bg-[#1E66E0]/18 dark:bg-[#E2C275]/15 dark:text-[#E2C275] dark:hover:bg-[#E2C275]/25"
+          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:hover:bg-white/15"
+      )}
+      onClick={() => onStepAction(step, lane)}
+      type="button"
+    >
+      <span>{label}</span>
+      {isRoute ? (
+        <ArrowUpRight className="size-3" />
+      ) : (
+        <ArrowDownRight className="size-3" />
+      )}
+    </button>
+  );
+}
+
 function Transcript({
   lane,
   lead,
@@ -1058,6 +1591,10 @@ function Transcript({
   isSuisei,
   toolNames,
   toolStyle,
+  focusedStep,
+  focusedCluster,
+  onClearFocus,
+  onSelectStep,
   onStepAction,
 }: {
   lane: PlacedLane;
@@ -1068,22 +1605,41 @@ function Transcript({
   isSuisei: boolean;
   toolNames: Record<ToolKind, string>;
   toolStyle: Record<ToolKind, string>;
+  focusedStep?: PlacedStep;
+  focusedCluster: {
+    laneId: string;
+    clusterKey: string;
+    steps: PlacedStep[];
+  } | null;
+  onClearFocus: () => void;
+  onSelectStep: (step: PlacedStep, stepIndex: number) => void;
   onStepAction?: (step: AgentStep, lane: AgentLane) => void;
 }) {
   const steps = lane.steps.filter((s) => now >= s.start);
-  const writing = lead ? lane.steps.at(-1) : undefined;
+  const writing = lead && !focusedStep && !focusedCluster ? lane.steps.at(-1) : undefined;
   const written = writtenAnswer(answer, writing, now, live);
+  const isMilestones = lane.kind === "milestones";
+
+  const tierCounts = useMemo(() => {
+    if (!isMilestones) return null;
+    return {
+      "1st": steps.filter((s) => s.tier === "1st").length,
+      "2nd": steps.filter((s) => s.tier === "2nd").length,
+      "3rd": steps.filter((s) => s.tier === "3rd").length,
+      internal: steps.filter((s) => s.tier === "internal").length,
+    };
+  }, [isMilestones, steps]);
 
   return (
     <div
       className={cn(
-        "min-h-[148px] border-t px-4 py-3.5 sm:px-5",
+        "min-h-[156px] border-t px-4 py-3.5 sm:px-5",
         isSuisei
           ? "border-[#1E66E0]/12 dark:border-[#E2C275]/15"
           : "border-black/[0.06] dark:border-white/[0.08]"
       )}
     >
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
           <span className={isSuisei ? "font-medium text-ink" : ""}>
             {lane.name}
@@ -1101,9 +1657,183 @@ function Transcript({
             </span>
           )}
         </p>
-        <Legend toolNames={toolNames} toolStyle={toolStyle} />
+        {isMilestones ? (
+          <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-muted">
+            {(["1st", "2nd", "3rd", "internal"] as const).map((tier) => (
+              <span className="inline-flex items-center gap-1" key={tier}>
+                <span className={cn("inline-block size-2", TIER_BADGE_META[tier].dotClass)} />
+                <span>
+                  {tier === "internal" ? "IRIS" : tier}
+                  {tierCounts ? ` (${tierCounts[tier]})` : ""}
+                </span>
+              </span>
+            ))}
+          </div>
+        ) : (
+          <Legend toolNames={toolNames} toolStyle={toolStyle} />
+        )}
       </div>
-      {written ? (
+
+      {focusedCluster ? (
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span className="font-mono text-secondary">
+              Clustered achievements ({focusedCluster.steps.length}) · click any item to open
+            </span>
+            <button
+              className="font-mono text-[11px] text-accent hover:underline cursor-pointer"
+              onClick={onClearFocus}
+              type="button"
+            >
+              ← Back to all awards
+            </button>
+          </div>
+          <ol className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
+            {focusedCluster.steps.map((step) => {
+              const tier = step.tier ?? "1st";
+              const tierMeta = TIER_BADGE_META[tier];
+              return (
+                <li
+                  className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-hairline bg-card/60 px-3 py-2 text-[12px]"
+                  key={step.id ?? `${step.label}-${step.start}`}
+                >
+                  <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                    <span
+                      className={cn("mt-1.5 inline-block size-2 shrink-0", tierMeta.dotClass)}
+                    />
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink">
+                        {step.placementLabel && (
+                          <span className="mr-1.5 font-mono text-[11px] text-accent">
+                            {step.placementLabel} ·
+                          </span>
+                        )}
+                        {step.label}
+                        {step.periodLabel && (
+                          <span className="ml-1.5 font-mono text-[11px] text-muted">
+                            ({step.periodLabel})
+                          </span>
+                        )}
+                      </p>
+                      {step.subtitle && (
+                        <p className="text-[11px] text-muted">{step.subtitle}</p>
+                      )}
+                      {step.result && (
+                        <p className="mt-0.5 text-[11.5px] text-secondary">{step.result}</p>
+                      )}
+                    </div>
+                  </div>
+                  {(step.targetId || step.href) && onStepAction && (
+                    <ActionCtaButton
+                      isSuisei={isSuisei}
+                      lane={lane}
+                      onStepAction={onStepAction}
+                      step={step}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ) : focusedStep ? (
+        <div className="space-y-3">
+          <div className="rounded-xl border border-[#1E66E0]/25 bg-[#1E66E0]/[0.04] p-3.5 dark:border-[#E2C275]/25 dark:bg-[#E2C275]/[0.06]">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  {focusedStep.tier ? (
+                    <span className="inline-flex items-center gap-1.5 text-accent font-medium">
+                      <span
+                        className={cn(
+                          "inline-block size-2",
+                          TIER_BADGE_META[focusedStep.tier].dotClass
+                        )}
+                      />
+                      <span>{focusedStep.placementLabel ?? TIER_BADGE_META[focusedStep.tier].label}</span>
+                    </span>
+                  ) : (
+                    <span className="text-[#1E66E0] dark:text-[#E2C275]">
+                      {toolNames[focusedStep.tool]}
+                    </span>
+                  )}
+                  {focusedStep.periodLabel && (
+                    <span className="text-muted">· {focusedStep.periodLabel}</span>
+                  )}
+                </div>
+                <p className="text-[14px] font-medium text-ink">
+                  {focusedStep.label}
+                </p>
+                {focusedStep.subtitle && (
+                  <p className="text-[12px] text-muted">{focusedStep.subtitle}</p>
+                )}
+                {focusedStep.result && (
+                  <p className="text-[12.5px] text-secondary">
+                    {now >= focusedStep.end ? focusedStep.result : "In progress…"}
+                  </p>
+                )}
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1.5">
+                {(focusedStep.targetId || focusedStep.href) && onStepAction && (
+                  <ActionCtaButton
+                    isSuisei={isSuisei}
+                    lane={lane}
+                    onStepAction={onStepAction}
+                    step={focusedStep}
+                  />
+                )}
+                <button
+                  className="font-mono text-[10.5px] text-muted hover:text-ink cursor-pointer"
+                  onClick={onClearFocus}
+                  type="button"
+                >
+                  {lead ? "← Back to synthesis" : "Show all in lane"}
+                </button>
+              </div>
+            </div>
+            {(focusedStep.targetId || focusedStep.href) && (
+              <p className="mt-2 border-t border-hairline pt-1.5 font-mono text-[10.5px] text-muted">
+                Tip: click this highlighted {isMilestones ? "pin" : "bar"} a second time or press{" "}
+                {focusedStep.actionLabel ?? "Open"} to navigate directly.
+              </p>
+            )}
+          </div>
+
+          {!lead && steps.length > 1 && (
+            <ol className="space-y-1 max-h-[160px] overflow-y-auto pr-1">
+              {steps.map((step, idx) => {
+                const isSame =
+                  (step.id && focusedStep.id && step.id === focusedStep.id) ||
+                  (step.label === focusedStep.label && step.start === focusedStep.start);
+                if (isSame) return null;
+                return (
+                  <li
+                    className="flex flex-wrap items-baseline justify-between gap-2 text-[11.5px] text-muted"
+                    key={step.id ?? `${step.label}-${step.start}`}
+                  >
+                    <button
+                      className="min-w-0 flex-1 truncate text-left hover:text-ink cursor-pointer"
+                      onClick={() => onSelectStep(step, idx)}
+                      type="button"
+                    >
+                      · {step.label}
+                      {step.periodLabel ? ` (${step.periodLabel})` : ""}
+                    </button>
+                    {(step.targetId || step.href) && onStepAction && (
+                      <ActionCtaButton
+                        isSuisei={isSuisei}
+                        lane={lane}
+                        onStepAction={onStepAction}
+                        step={step}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
+      ) : written ? (
         <p
           className={cn(
             "text-[13px] leading-relaxed",
@@ -1123,73 +1853,104 @@ function Transcript({
           )}
         </p>
       ) : (
-        <ol className="space-y-1.5">
-          {steps.length === 0 && (
-            <li className="text-[12px] text-zinc-400 dark:text-zinc-500">
-              Not started yet
-            </li>
-          )}
-          {steps.map((step) => {
-            const finished = now >= step.end;
-            return (
-              <li
-                className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-[12px]"
-                key={`${step.label}-${step.start}`}
-              >
-                <div className="flex min-w-0 flex-1 items-baseline gap-2">
-                  <span
-                    className={cn(
-                      "mt-px size-1.5 shrink-0 translate-y-[-1px] rounded-full",
-                      finished
-                        ? isSuisei
-                          ? "bg-[#1E66E0]/45 dark:bg-[#E2C275]/55"
-                          : "bg-zinc-300 dark:bg-zinc-600"
-                        : isSuisei
-                          ? "animate-pulse bg-[#1E66E0] motion-reduce:animate-none dark:bg-[#38BDF8]"
-                          : "animate-pulse bg-teal-600 motion-reduce:animate-none dark:bg-teal-400"
-                    )}
-                  />
-                  <span className="w-16 shrink-0 font-mono text-[11px] text-muted">
-                    {toolNames[step.tool]}
-                  </span>
-                  <span
-                    className={cn(
-                      "min-w-0",
-                      isSuisei
-                        ? "text-ink"
-                        : "text-zinc-700 dark:text-zinc-300"
-                    )}
-                  >
-                    {step.label}
-                    {step.periodLabel && (
-                      <span className="ml-1.5 font-mono text-[11px] text-muted">
-                        ({step.periodLabel})
-                      </span>
-                    )}
-                    {finished && step.result && (
-                      <span className="text-secondary"> → {step.result}</span>
-                    )}
-                  </span>
-                </div>
-                {step.targetId && onStepAction && (
-                  <button
-                    className={cn(
-                      "inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 font-mono text-[10.5px] transition-colors cursor-pointer",
-                      isSuisei
-                        ? "text-[#1E66E0] hover:bg-[#1E66E0]/10 dark:text-[#E2C275] dark:hover:bg-[#E2C275]/15"
-                        : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/10"
-                    )}
-                    onClick={() => onStepAction(step, lane)}
-                    type="button"
-                  >
-                    <span>Jump</span>
-                    <ArrowDownRight className="size-3" />
-                  </button>
-                )}
+        <div className="space-y-2.5">
+          <ol
+            className={cn(
+              "space-y-1.5",
+              isMilestones && "max-h-[210px] overflow-y-auto pr-1"
+            )}
+          >
+            {steps.length === 0 && (
+              <li className="text-[12px] text-zinc-400 dark:text-zinc-500">
+                Not started yet
               </li>
-            );
-          })}
-        </ol>
+            )}
+            {steps.map((step, idx) => {
+              const finished = now >= step.end;
+              const tierMeta = step.tier ? TIER_BADGE_META[step.tier] : undefined;
+              return (
+                <li
+                  className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-[12px]"
+                  key={step.id ?? `${step.label}-${step.start}`}
+                >
+                  <div className="flex min-w-0 flex-1 items-baseline gap-2">
+                    <span
+                      className={cn(
+                        "mt-px size-1.5 shrink-0 translate-y-[-1px]",
+                        tierMeta
+                          ? tierMeta.dotClass
+                          : cn(
+                              "rounded-full",
+                              finished
+                                ? isSuisei
+                                  ? "bg-[#1E66E0]/45 dark:bg-[#E2C275]/55"
+                                  : "bg-zinc-300 dark:bg-zinc-600"
+                                : isSuisei
+                                  ? "animate-pulse bg-[#1E66E0] motion-reduce:animate-none dark:bg-[#38BDF8]"
+                                  : "animate-pulse bg-teal-600 motion-reduce:animate-none dark:bg-teal-400"
+                            )
+                      )}
+                    />
+                    <span className="w-20 shrink-0 truncate font-mono text-[11px] text-muted">
+                      {step.placementLabel ?? toolNames[step.tool]}
+                    </span>
+                    <button
+                      className={cn(
+                        "min-w-0 text-left cursor-pointer hover:underline",
+                        isSuisei
+                          ? "text-ink"
+                          : "text-zinc-700 dark:text-zinc-300"
+                      )}
+                      onClick={() => onSelectStep(step, idx)}
+                      type="button"
+                    >
+                      {step.label}
+                      {step.periodLabel && (
+                        <span className="ml-1.5 font-mono text-[11px] text-muted">
+                          ({step.periodLabel})
+                        </span>
+                      )}
+                      {finished && step.result && (
+                        <span className="text-secondary"> → {step.result}</span>
+                      )}
+                    </button>
+                  </div>
+                  {(step.targetId || step.href) && onStepAction && (
+                    <ActionCtaButton
+                      isSuisei={isSuisei}
+                      lane={lane}
+                      onStepAction={onStepAction}
+                      step={step}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+
+          {lane.footerLink && onStepAction && (
+            <div className="flex justify-end border-t border-hairline pt-2">
+              <button
+                className="inline-flex items-center gap-1 font-mono text-[11.5px] text-accent hover:underline cursor-pointer"
+                onClick={() =>
+                  onStepAction(
+                    {
+                      tool: "write",
+                      label: lane.footerLink!.label,
+                      start: 0,
+                      href: lane.footerLink!.href,
+                    },
+                    lane
+                  )
+                }
+                type="button"
+              >
+                <span>{lane.footerLink.label}</span>
+                <ArrowUpRight className="size-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

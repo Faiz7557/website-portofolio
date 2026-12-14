@@ -14,9 +14,9 @@ export const PROJECTS: Project[] = [
     category: "Industry & Thesis",
     domains: ["Reinforcement Learning", "Interactive Systems", "Data Engineering"],
     year: 2026,
-    period: "Jan 2026 – Jul 2026",
+    period: "May 2026 – Nov 2026",
     summary:
-      "Built an interactive Next.js/TypeScript maritime container routing simulator during a 6-month AI & Data Science internship at PT SPIL, paired with undergraduate thesis research benchmarking MaskablePPO Deep RL against Simulated Annealing across 4 shipping corridors.",
+      "Built an interactive Next.js/TypeScript maritime container routing simulator during an AI & Data Science internship at PT SPIL (May–Nov 2026), paired with undergraduate thesis research benchmarking MaskablePPO Deep RL against Simulated Annealing across 4 shipping corridors.",
     problem:
       "Container shipping networks face combinatorial pricing, empty-repositioning, and multi-corridor capacity trade-offs where static heuristics either leave vessel slots underutilized or misprice peak-demand legs.",
     approach:

@@ -151,8 +151,19 @@ export interface CertificationItem {
   note?: string;
 }
 
+export interface SkillItem {
+  name: string;
+  detail?: string;
+  metric?: string;
+  tier?: "core" | "production" | "applied";
+}
+
 export interface SkillGroup {
+  id: string;
   title: string;
   description: string;
-  items: { name: string; detail?: string }[];
+  countLabel: string;
+  summaryMetric: string;
+  domainTag?: DomainTag;
+  items: SkillItem[];
 }
