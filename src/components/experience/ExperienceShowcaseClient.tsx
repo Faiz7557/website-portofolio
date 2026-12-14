@@ -424,9 +424,9 @@ const CHRONOLOGICAL_ORDER = [
   "bsi-coordinator",
   "bem-irjen",
   "iris-researcher",
-  "ta-komstat",
   "iris-director",
   "airnav-indonesia",
+  "ta-komstat",
   "pt-spil",
   "kkn-bbk-8",
   "ta-strukdat",
@@ -452,7 +452,7 @@ export function ExperienceShowcaseClient({
     "all"
   );
   const [sortOrder, setSortOrder] = useState<"latest" | "chronological">(
-    "latest"
+    "chronological"
   );
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
