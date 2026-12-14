@@ -90,7 +90,7 @@ export default function ProjectVisual({
                     });
                   }
                 }}
-                className="object-contain object-center drop-shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="object-contain object-center drop-shadow-[0_10px_24px_rgba(10,16,38,0.18)]"
               />
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function ProjectVisual({
           priority={priority}
           sizes={sizes}
           className={cn(
-            "object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            "object-cover",
             fit === "cover-center" ? "object-center" : "object-top"
           )}
         />
@@ -145,16 +145,6 @@ export default function ProjectVisual({
         }}
       />
 
-      {/* Warm Editorial Radial Accent */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 w-64 h-64 rounded-full pointer-events-none opacity-65"
-        style={{
-          background:
-            "radial-gradient(circle, var(--accent-soft) 0%, transparent 72%)",
-        }}
-      />
-
       {/* Top Metadata Row */}
       <div
         className={cn(
@@ -162,7 +152,7 @@ export default function ProjectVisual({
           isAccordion && "pr-14"
         )}
       >
-        <span className="truncate uppercase tracking-[0.06em]">
+        <span className="truncate">
           {project.domains[0] ?? project.category}
         </span>
         {!isAccordion && (
@@ -187,7 +177,7 @@ export default function ProjectVisual({
             </p>
             <p
               className={cn(
-                "font-serif font-medium leading-[1.1] tracking-[-0.02em] text-ink tabular-nums",
+                "font-display font-medium leading-[1.1] tracking-[-0.02em] text-ink tabular-nums",
                 isAccordion
                   ? "text-[20px] sm:text-[24px] line-clamp-2"
                   : isStage
@@ -201,7 +191,7 @@ export default function ProjectVisual({
         ) : (
           <p
             className={cn(
-              "font-serif font-medium text-ink leading-snug line-clamp-2",
+              "font-display font-medium text-ink leading-snug line-clamp-2",
               isAccordion ? "text-[18px]" : "text-[22px]"
             )}
           >

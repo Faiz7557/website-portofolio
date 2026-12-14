@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import IndexListCarousel from "@/components/ui/index-list-carousel";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { getPortfolioStats } from "@/data/stats";
@@ -43,18 +44,18 @@ export default function Home() {
     <div className="w-full min-w-0">
       <OrbitHero ringSeconds={52} />
 
-      {/* Flagship Showcase (All 12 Categorized) + Compact Site Directory */}
+      {/* Flagship Showcase (All 12 Categorized) + Compact Star Directory */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 border-t border-hairline space-y-14">
         <div className="space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="font-mono text-[12px] text-accent inline-flex items-center gap-1.5">
-                <Sparkles size={13} strokeWidth={1.6} />
-                <span>02 · Flagship Showcase ({flagships.length})</span>
+                <SuiseiStarMark size={12} className="text-accent shrink-0" />
+                <span>CAT-02 · Flagship showcase ({flagships.length})</span>
               </span>
-              <h2 className="font-serif text-[28px] md:text-[36px] font-medium text-ink leading-tight tracking-[-0.02em]">
+              <h2 className="font-display text-[28px] md:text-[36px] font-medium text-ink leading-tight tracking-[-0.02em]">
                 Lead engineering &amp;{" "}
-                <span className="italic font-normal text-secondary">
+                <span className="font-normal text-secondary">
                   competition work
                 </span>
               </h2>
@@ -80,11 +81,12 @@ export default function Home() {
           />
         </div>
 
-        {/* Compact 4-Column Site Directory */}
+        {/* Compact 4-Column Star Directory */}
         <div className="pt-10 border-t border-hairline space-y-5">
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-[12px] text-muted">
-              03 · Index
+            <span className="font-mono text-[12px] text-muted inline-flex items-center gap-1.5">
+              <SuiseiStarMark size={10} className="text-accent shrink-0" />
+              <span>CAT-03 · Star directory</span>
             </span>
             <span className="font-mono text-[11.5px] text-muted tabular-nums">
               04 Sections

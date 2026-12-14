@@ -544,16 +544,16 @@ export default function FlagshipInteractiveStage({
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-[9px] bg-raised/70 border border-hairline p-3 space-y-1">
-                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">
-                  01 · Problem Context
+                <p className="font-mono text-[10.5px] text-accent">
+                  01 · Problem context
                 </p>
                 <p className="text-[12px] leading-[1.5] text-ink">
                   {current.problem}
                 </p>
               </div>
               <div className="rounded-[9px] bg-raised/70 border border-hairline p-3 space-y-1">
-                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">
-                  02 · Engineering Approach
+                <p className="font-mono text-[10.5px] text-accent">
+                  02 · Engineering approach
                 </p>
                 <p className="text-[12px] leading-[1.5] text-ink">
                   {current.approach}
@@ -562,8 +562,8 @@ export default function FlagshipInteractiveStage({
             </div>
 
             <div className="rounded-[9px] bg-page/80 border border-hairline p-3 space-y-1.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                03 · Measured Impact
+              <p className="font-mono text-[10.5px] text-muted">
+                03 · Measured impact
               </p>
               <ul className="space-y-1 text-[12px] leading-[1.45] text-secondary">
                 {current.impact.map((pt) => (
@@ -577,9 +577,9 @@ export default function FlagshipInteractiveStage({
 
             {current.honestBoundary && (
               <div className="rounded-[9px] bg-accent-soft border border-accent-border p-3 space-y-1">
-                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent inline-flex items-center gap-1.5 font-medium">
+                <p className="font-mono text-[10.5px] text-accent inline-flex items-center gap-1.5 font-medium">
                   <ShieldAlert size={11} strokeWidth={1.7} />
-                  <span>04 · Honesty &amp; Scope Boundary</span>
+                  <span>04 · Honesty &amp; scope boundary</span>
                 </p>
                 <p className="text-[11.5px] leading-[1.5] text-ink">
                   {current.honestBoundary}
@@ -743,7 +743,7 @@ export default function FlagshipInteractiveStage({
               <img
                 src={activeGalleryItem.src}
                 alt={activeGalleryItem.alt}
-                className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-[10px] border border-white/15 bg-[#161513]"
+                className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-[10px] border border-white/15 bg-[#0a1026]"
               />
 
               {galleryItems.length > 1 && (

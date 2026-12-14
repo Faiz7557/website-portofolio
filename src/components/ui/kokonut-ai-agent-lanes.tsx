@@ -3,6 +3,7 @@
 import { ArrowDownRight, ArrowUpRight, Check, Pause, Play, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { cn } from "@/lib/utils";
 
 /**
@@ -278,30 +279,30 @@ const TIER_BADGE_META: Record<
 > = {
   "1st": {
     dotClass:
-      "rounded-full bg-[#C2820A] ring-2 ring-[#FEF3C7] dark:bg-[#F5C451] dark:ring-[#1E1B16] shadow-[0_0_8px_rgba(245,196,81,0.45)]",
+      "rounded-full bg-[#8C6A24] ring-2 ring-page dark:bg-[#D4B06A]",
     pillClass:
-      "bg-[#C2820A] text-white ring-2 ring-[#FEF3C7] dark:bg-[#F5C451] dark:text-[#161513] dark:ring-[#1E1B16]",
+      "bg-[#8C6A24] text-[#FAFCFF] ring-2 ring-page dark:bg-[#D4B06A] dark:text-[#0A1026]",
     label: "1st Place",
   },
   internal: {
     dotClass:
-      "rotate-45 rounded-[2px] bg-[#1E66E0] ring-2 ring-white dark:bg-[#38BDF8] dark:ring-[#0b1120] shadow-[0_0_8px_rgba(30,102,224,0.45)]",
+      "rotate-45 rounded-[2px] bg-[#274C9B] ring-2 ring-page dark:bg-[#5D7EA8]",
     pillClass:
-      "bg-[#1E66E0] text-white ring-2 ring-white dark:bg-[#38BDF8] dark:text-[#0b1120] dark:ring-[#0b1120]",
+      "bg-[#274C9B] text-[#FAFCFF] ring-2 ring-page dark:bg-[#5D7EA8] dark:text-[#0A1026]",
     label: "IRIS Award",
   },
   "2nd": {
     dotClass:
-      "rounded-full bg-[#475569] ring-2 ring-white dark:bg-[#CBD5E1] dark:ring-[#0b1120]",
+      "rounded-full bg-[#475569] ring-2 ring-page dark:bg-[#C7D2E0]",
     pillClass:
-      "bg-[#475569] text-white ring-2 ring-white dark:bg-[#CBD5E1] dark:text-[#0b1120] dark:ring-[#0b1120]",
+      "bg-[#475569] text-[#FAFCFF] ring-2 ring-page dark:bg-[#C7D2E0] dark:text-[#0A1026]",
     label: "2nd Place",
   },
   "3rd": {
     dotClass:
-      "rounded-full bg-[#B45309] ring-2 ring-[#FFEDD5] dark:bg-[#EA8C55] dark:ring-[#0b1120]",
+      "rounded-full bg-[#7C5A34] ring-2 ring-page dark:bg-[#B38B59]",
     pillClass:
-      "bg-[#B45309] text-white ring-2 ring-[#FFEDD5] dark:bg-[#EA8C55] dark:text-[#0b1120] dark:ring-[#0b1120]",
+      "bg-[#7C5A34] text-[#FAFCFF] ring-2 ring-page dark:bg-[#B38B59] dark:text-[#0A1026]",
     label: "3rd Place",
   },
 };
@@ -427,10 +428,10 @@ const DEFAULT_TOOL_STYLE: Record<ToolKind, string> = {
 };
 
 const SUISEI_TOOL_STYLE: Record<ToolKind, string> = {
-  search: "bg-[#1E66E0] dark:bg-[#38BDF8]",
-  read: "bg-[#2563EB] dark:bg-[#60A5FA]",
-  think: "bg-[#B8862D] dark:bg-[#E2C275]",
-  write: "bg-[#14234a] dark:bg-[#E2C275]",
+  search: "bg-accent",
+  read: "bg-[#5D7EA8]",
+  think: "bg-[#254A7A] dark:bg-[#F0D79A]",
+  write: "bg-ink dark:bg-[#C7D2E0]",
 };
 
 const DEFAULT_TOOL_NAME: Record<ToolKind, string> = {
@@ -640,26 +641,23 @@ export function AIAgentLanes({
   return (
     <div
       className={cn(
-        "relative w-full rounded-2xl transition-colors duration-200",
+        "relative w-full rounded-[16px] transition-colors duration-200",
         isSuisei
-          ? "overflow-hidden bg-[var(--suisei-surface)] backdrop-blur-md ring-1 ring-[#1E66E0]/20 shadow-[0_14px_38px_-14px_rgba(30,102,224,0.18)] dark:ring-[#E2C275]/22 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.65)]"
+          ? "overflow-hidden bg-card border border-hairline shadow-[var(--shadow-sm)]"
           : "max-w-2xl bg-white ring-1 ring-black/[0.08] dark:bg-zinc-900 dark:ring-white/10",
         className
       )}
       ref={rootRef}
     >
       {isSuisei && (
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-[#1E66E0]/70 via-[#60A5FA] to-[#B8862D]/80 dark:from-[#E2C275]/80 dark:via-[#38BDF8] dark:to-[#E2C275]/80"
-        />
+        <div aria-hidden="true" className="h-px w-full bg-accent/40" />
       )}
 
       <header
         className={cn(
           "flex items-start justify-between gap-4 border-b px-4 py-3.5 sm:px-5",
           isSuisei
-            ? "border-[#1E66E0]/12 dark:border-[#E2C275]/15"
+            ? "border-hairline"
             : "border-black/[0.06] dark:border-white/[0.08]"
         )}
       >
@@ -668,22 +666,18 @@ export function AIAgentLanes({
             className={cn(
               "flex items-center gap-1.5 text-[11px]",
               isSuisei
-                ? "font-mono text-[#1E66E0] dark:text-[#E2C275]"
+                ? "font-mono text-accent"
                 : "text-zinc-500 dark:text-zinc-400"
             )}
           >
-            {isSuisei && (
-              <span aria-hidden="true" className="text-[11px] leading-none">
-                ✦
-              </span>
-            )}
+            {isSuisei && <SuiseiStarMark size={10} className="shrink-0" />}
             <span>{statusText}</span>
           </p>
           <h2
             className={cn(
               "mt-0.5 font-medium leading-snug",
               isSuisei
-                ? "font-serif text-[17px] sm:text-[18px] text-ink"
+                ? "font-display text-[17px] sm:text-[18px] text-ink"
                 : "text-sm text-zinc-900 dark:text-zinc-100"
             )}
           >
@@ -696,7 +690,7 @@ export function AIAgentLanes({
             className={cn(
               "flex size-8 shrink-0 items-center justify-center rounded-full ring-1 transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer",
               isSuisei
-                ? "text-[#1E66E0] ring-[#1E66E0]/25 bg-[#1E66E0]/6 hover:bg-[#1E66E0]/14 focus-visible:ring-[#1E66E0]/40 dark:text-[#E2C275] dark:ring-[#E2C275]/30 dark:bg-[#E2C275]/10 dark:hover:bg-[#E2C275]/20 dark:focus-visible:ring-[#E2C275]/45"
+                ? "text-accent ring-accent-border bg-accent-soft hover:bg-raised focus-visible:ring-accent"
                 : "text-zinc-600 ring-black/10 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-zinc-900/30 dark:text-zinc-300 dark:ring-white/15 dark:hover:bg-white/[0.07] dark:hover:text-white"
             )}
             onClick={toggle}
@@ -754,7 +748,7 @@ export function AIAgentLanes({
                   className={cn(
                     "relative border-b border-dashed last:border-b-0",
                     isSuisei
-                      ? "border-[#1E66E0]/12 dark:border-[#E2C275]/12"
+                      ? "border-hairline"
                       : "border-black/[0.05] dark:border-white/[0.06]"
                   )}
                   key={lane.id}
@@ -766,7 +760,7 @@ export function AIAgentLanes({
                       {[24, 52, 80].map((pct) => (
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 h-px border-t border-dotted border-[#1E66E0]/10 dark:border-[#E2C275]/10"
+                          className="pointer-events-none absolute inset-x-0 h-px border-t border-dotted border-hairline"
                           key={pct}
                           style={{ top: `${pct}%` }}
                         />
@@ -781,7 +775,7 @@ export function AIAgentLanes({
                           return (
                             <button
                               aria-label={`${tierMeta.label}: ${step.label}${step.periodLabel ? ` (${step.periodLabel})` : ""}`}
-                              className="group absolute -translate-x-1/2 -translate-y-1/2 flex size-6 items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#1E66E0]/60 dark:focus-visible:ring-[#E2C275]/70 cursor-pointer z-10"
+                              className="group absolute -translate-x-1/2 -translate-y-1/2 flex size-6 items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent cursor-pointer z-10"
                               key={key}
                               onBlur={() => setHover(null)}
                               onClick={() =>
@@ -824,7 +818,7 @@ export function AIAgentLanes({
                                     : "size-[9px]",
                                   tierMeta.dotClass,
                                   isFocused &&
-                                    "scale-135 ring-2 ring-[#1E66E0] ring-offset-1 ring-offset-white dark:ring-[#FFF4CC] dark:ring-offset-[#0b1120]"
+                                    "scale-135 ring-2 ring-accent ring-offset-1 ring-offset-page"
                                 )}
                               />
                             </button>
@@ -844,10 +838,10 @@ export function AIAgentLanes({
                           <button
                             aria-label={`${cluster.items.length} ${tierMeta.label} achievements grouped — click to expand list`}
                             className={cn(
-                              "absolute -translate-x-1/2 -translate-y-1/2 inline-flex h-[18px] min-w-[24px] items-center justify-center rounded-full px-1.5 font-mono text-[9.5px] font-semibold tabular-nums shadow-xs transition-transform duration-150 hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer z-10",
+                              "absolute -translate-x-1/2 -translate-y-1/2 inline-flex h-[18px] min-w-[24px] items-center justify-center rounded-full px-1.5 font-mono text-[9.5px] font-semibold tabular-nums transition-transform duration-150 hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer z-10",
                               tierMeta.pillClass,
                               isClusterFocused &&
-                                "scale-110 ring-2 ring-[#1E66E0] ring-offset-1 dark:ring-[#FFF4CC]"
+                                "scale-110 ring-2 ring-accent ring-offset-1 ring-offset-page"
                             )}
                             key={cluster.clusterKey}
                             onBlur={() => setHover(null)}
@@ -940,9 +934,9 @@ export function AIAgentLanes({
             >
               <div className="h-full" style={{ translate: `${x(now)} 0` }}>
                 {isSuisei ? (
-                  <div className="relative h-full w-px bg-gradient-to-b from-[#1E66E0] via-[#60A5FA]/80 to-[#1E66E0]/30 dark:from-[#E2C275] dark:via-[#38BDF8]/80 dark:to-[#E2C275]/30">
-                    <span className="absolute -top-1 -left-[4.5px] text-[10px] leading-none text-[#1E66E0] drop-shadow-[0_0_6px_rgba(30,102,224,0.7)] dark:text-[#FFF4CC] dark:drop-shadow-[0_0_8px_rgba(226,194,117,0.9)]">
-                      ✦
+                  <div className="relative h-full w-px bg-accent/80">
+                    <span className="absolute -top-1.5 -left-[4.5px] text-accent">
+                      <SuiseiStarMark size={10} />
                     </span>
                   </div>
                 ) : (
@@ -1090,11 +1084,11 @@ function LaneLabel({
       className={cn(
         "-ml-1.5 flex h-7 max-w-full items-center gap-1.5 rounded-md px-1.5 text-left text-[10.5px] sm:text-[12px] transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 cursor-pointer",
         isSuisei
-          ? "focus-visible:ring-[#1E66E0]/40 dark:focus-visible:ring-[#E2C275]/40"
+          ? "focus-visible:ring-accent"
           : "focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/30",
         active
           ? isSuisei
-            ? "bg-[#1E66E0]/10 font-medium text-[#101B3A] dark:bg-[#E2C275]/15 dark:text-[#FFF4CC]"
+            ? "bg-accent-soft font-medium text-ink"
             : "bg-zinc-100 font-medium text-zinc-900 dark:bg-white/[0.08] dark:text-zinc-100"
           : isSuisei
             ? "text-secondary hover:text-ink"
@@ -1112,7 +1106,7 @@ function LaneLabel({
               className={cn(
                 "flex size-3.5 items-center justify-center rounded-full",
                 isSuisei
-                  ? "bg-[#1E66E0] text-white shadow-[0_0_8px_rgba(30,102,224,0.45)] dark:bg-[#E2C275] dark:text-[#0b1120] dark:shadow-[0_0_10px_rgba(226,194,117,0.65)]"
+                  ? "bg-accent text-accent-fg"
                   : "bg-teal-600 text-white dark:bg-teal-500"
               )}
               initial={{ opacity: 0, scale: 0.5 }}
@@ -1127,10 +1121,10 @@ function LaneLabel({
                 "size-2 rounded-full",
                 lead
                   ? isSuisei
-                    ? "bg-[#1E66E0] dark:bg-[#E2C275]"
+                    ? "bg-accent"
                     : "bg-zinc-900 dark:bg-zinc-100"
                   : isSuisei
-                    ? "ring-[1.5px] ring-[#1E66E0]/55 ring-inset dark:ring-[#38BDF8]/65"
+                    ? "ring-[1.5px] ring-accent-border ring-inset"
                     : "ring-[1.5px] ring-zinc-400 ring-inset dark:ring-zinc-500"
               )}
               exit={{ opacity: 0 }}
@@ -1179,11 +1173,11 @@ function StepBar({
       className={cn(
         "absolute top-1/2 h-4 -translate-y-1/2 rounded-[4px] px-px outline-hidden focus-visible:ring-2 cursor-pointer transition-shadow duration-150",
         isSuisei
-          ? "focus-visible:ring-[#1E66E0]/50 dark:focus-visible:ring-[#E2C275]/55"
+          ? "focus-visible:ring-accent"
           : "focus-visible:ring-zinc-900/40 dark:focus-visible:ring-white/40",
         active &&
           (isSuisei
-            ? "ring-2 ring-[#1E66E0] ring-offset-1 ring-offset-card dark:ring-[#FFF4CC] dark:ring-offset-[#0B1224] z-10"
+            ? "ring-2 ring-accent ring-offset-1 ring-offset-card z-10"
             : "ring-2 ring-zinc-900 ring-offset-1 dark:ring-white z-10")
       )}
       onBlur={() => onHover(false)}
@@ -1237,7 +1231,7 @@ function StepTip({
         className={cn(
           "pointer-events-none absolute z-30 w-64 -translate-y-full rounded-lg px-3 py-2 text-[12px] shadow-lg",
           isSuisei
-            ? "bg-[#101B3A] text-slate-200 ring-1 ring-[#60A5FA]/35 dark:bg-[#0B1224] dark:ring-[#E2C275]/35"
+            ? "bg-[#0A1026] text-[#C7D2E0] ring-1 ring-[#D4B06A]/35"
             : "bg-zinc-900 text-zinc-300 dark:bg-zinc-800 dark:ring-1 dark:ring-white/10"
         )}
         exit={{ opacity: 0, transition: { duration: 0.08 } }}
@@ -1245,8 +1239,8 @@ function StepTip({
         style={{ ...anchor, top: hover.top }}
         transition={{ duration: 0.14, ease: EASE_OUT }}
       >
-        <p className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-          <span className={isSuisei ? "text-[#93C5FD] dark:text-[#E2C275]" : ""}>
+        <p className="flex items-center justify-between gap-2 text-[11px] text-[#8EA4C4]">
+          <span className={isSuisei ? "text-[#F0D79A]" : ""}>
             {tierMeta.label} · Cluster
           </span>
           <span className="font-mono tabular-nums">{hover.steps.length} awards</span>
@@ -1301,7 +1295,7 @@ function StepTip({
       className={cn(
         "pointer-events-none absolute z-30 w-64 -translate-y-full rounded-lg px-3 py-2 text-[12px] shadow-lg",
         isSuisei
-          ? "bg-[#101B3A] text-slate-200 ring-1 ring-[#60A5FA]/35 dark:bg-[#0B1224] dark:ring-[#E2C275]/35"
+          ? "bg-[#0A1026] text-[#C7D2E0] ring-1 ring-[#D4B06A]/35"
           : "bg-zinc-900 text-zinc-300 dark:bg-zinc-800 dark:ring-1 dark:ring-white/10"
       )}
       exit={{ opacity: 0, transition: { duration: 0.08 } }}
@@ -1309,23 +1303,23 @@ function StepTip({
       style={{ ...anchor, top: hover.top + 4 }}
       transition={{ duration: 0.14, ease: EASE_OUT }}
     >
-      <p className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-        <span className={isSuisei ? "text-[#93C5FD] dark:text-[#E2C275]" : ""}>
+      <p className="flex items-center justify-between gap-2 text-[11px] text-[#8EA4C4]">
+        <span className={isSuisei ? "text-[#F0D79A]" : ""}>
           {tierMeta ? tierMeta.label : toolNames[step.tool]}
         </span>
         <span className="font-mono tabular-nums">{durationLabel}</span>
       </p>
-      <p className="mt-0.5 font-medium text-white">{step.label}</p>
+      <p className="mt-0.5 font-medium text-[#F8F6EE]">{step.label}</p>
       {step.subtitle && (
-        <p className="text-[11px] text-zinc-400">{step.subtitle}</p>
+        <p className="text-[11px] text-[#8EA4C4]">{step.subtitle}</p>
       )}
       {step.result && (
-        <p className="mt-1 text-zinc-300/90">
+        <p className="mt-1 text-[#C7D2E0]">
           {finished ? step.result : "In progress…"}
         </p>
       )}
       {(step.targetId || step.href) && (
-        <p className="mt-1 font-mono text-[10px] text-[#93C5FD] dark:text-[#E2C275]">
+        <p className="mt-1 font-mono text-[10px] text-[#F0D79A]">
           Click to inspect · Click again to open
         </p>
       )}
@@ -1390,7 +1384,7 @@ function Connectors({
           <line
             className={
               isSuisei
-                ? "stroke-[#1E66E0]/35 dark:stroke-[#E2C275]/40"
+                ? "stroke-[var(--accent)]/40"
                 : "stroke-zinc-300 dark:stroke-zinc-600"
             }
             strokeDasharray="2 3"
@@ -1417,7 +1411,7 @@ function Connectors({
               <g
                 className={
                   isSuisei
-                    ? "fill-none stroke-[#1E66E0]/45 dark:stroke-[#38BDF8]/50"
+                    ? "fill-none stroke-[var(--suisei-secondary)]/55"
                     : "fill-none stroke-zinc-400 dark:stroke-zinc-500"
                 }
                 key={lane.id}
@@ -1500,7 +1494,7 @@ function Scrubber({
         className={cn(
           "pointer-events-none absolute -top-[3px] h-[7px] w-[7px] -translate-x-1/2 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2",
           isSuisei
-            ? "bg-[#1E66E0] shadow-[0_0_8px_rgba(30,102,224,0.65)] peer-focus-visible:ring-[#1E66E0]/45 peer-focus-visible:ring-offset-page dark:bg-[#E2C275] dark:shadow-[0_0_10px_rgba(226,194,117,0.8)] dark:peer-focus-visible:ring-[#E2C275]/50"
+            ? "bg-accent peer-focus-visible:ring-accent peer-focus-visible:ring-offset-page"
             : "bg-zinc-900 peer-focus-visible:ring-zinc-900/30 peer-focus-visible:ring-offset-white dark:bg-white dark:peer-focus-visible:ring-white/40 dark:peer-focus-visible:ring-offset-zinc-900"
         )}
         style={{ left: `${(now / total) * 100}%` }}
@@ -1566,7 +1560,7 @@ function ActionCtaButton({
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-mono text-[10.5px] font-medium transition-colors cursor-pointer",
         isSuisei
-          ? "bg-[#1E66E0]/10 text-[#1E66E0] hover:bg-[#1E66E0]/18 dark:bg-[#E2C275]/15 dark:text-[#E2C275] dark:hover:bg-[#E2C275]/25"
+          ? "bg-accent-soft text-accent hover:bg-raised"
           : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:hover:bg-white/15"
       )}
       onClick={() => onStepAction(step, lane)}
@@ -1635,7 +1629,7 @@ function Transcript({
       className={cn(
         "min-h-[156px] border-t px-4 py-3.5 sm:px-5",
         isSuisei
-          ? "border-[#1E66E0]/12 dark:border-[#E2C275]/15"
+          ? "border-hairline"
           : "border-black/[0.06] dark:border-white/[0.08]"
       )}
     >
@@ -1648,7 +1642,7 @@ function Transcript({
             <span
               className={
                 isSuisei
-                  ? "text-[#1E66E0] dark:text-[#E2C275]"
+                  ? "text-accent"
                   : "text-zinc-900 dark:text-zinc-100"
               }
             >
@@ -1738,7 +1732,7 @@ function Transcript({
         </div>
       ) : focusedStep ? (
         <div className="space-y-3">
-          <div className="rounded-xl border border-[#1E66E0]/25 bg-[#1E66E0]/[0.04] p-3.5 dark:border-[#E2C275]/25 dark:bg-[#E2C275]/[0.06]">
+          <div className="rounded-xl border border-accent-border bg-accent-soft p-3.5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
@@ -1753,7 +1747,7 @@ function Transcript({
                       <span>{focusedStep.placementLabel ?? TIER_BADGE_META[focusedStep.tier].label}</span>
                     </span>
                   ) : (
-                    <span className="text-[#1E66E0] dark:text-[#E2C275]">
+                    <span className="text-accent">
                       {toolNames[focusedStep.tool]}
                     </span>
                   )}
@@ -1846,7 +1840,7 @@ function Transcript({
               className={cn(
                 "ml-0.5 inline-block h-3 w-1.5 translate-y-[2px] rounded-[2px]",
                 isSuisei
-                  ? "bg-[#1E66E0] dark:bg-[#E2C275]"
+                  ? "bg-accent"
                   : "bg-zinc-800 dark:bg-zinc-200"
               )}
             />
@@ -1883,11 +1877,11 @@ function Transcript({
                               "rounded-full",
                               finished
                                 ? isSuisei
-                                  ? "bg-[#1E66E0]/45 dark:bg-[#E2C275]/55"
+                                  ? "bg-accent/55"
                                   : "bg-zinc-300 dark:bg-zinc-600"
                                 : isSuisei
-                                  ? "animate-pulse bg-[#1E66E0] motion-reduce:animate-none dark:bg-[#38BDF8]"
-                                  : "animate-pulse bg-teal-600 motion-reduce:animate-none dark:bg-teal-400"
+                                  ? "bg-accent"
+                                  : "bg-teal-600 dark:bg-teal-400"
                             )
                       )}
                     />

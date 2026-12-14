@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-3">
-          <h1 className="font-serif text-[34px] md:text-[48px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+          <h1 className="font-display text-[34px] md:text-[48px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             {project.title}
           </h1>
           <p className="text-[17px] md:text-[19px] font-medium text-secondary leading-snug">
@@ -167,7 +167,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <span className="font-mono text-[12px] text-muted block">
             01 · Problem Context
           </span>
-          <h2 className="font-serif text-[24px] font-medium text-ink">
+          <h2 className="font-display text-[24px] font-medium text-ink">
             Why this problem mattered
           </h2>
           <p className="text-[15.5px] leading-[1.7] text-secondary">
@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <span className="font-mono text-[12px] text-muted block">
             02 · Architecture &amp; Methodology
           </span>
-          <h2 className="font-serif text-[24px] font-medium text-ink">
+          <h2 className="font-display text-[24px] font-medium text-ink">
             How it was engineered
           </h2>
           <p className="text-[15.5px] leading-[1.7] text-secondary">
@@ -191,7 +191,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <span className="font-mono text-[12px] text-muted block">
             03 · Verified Impact &amp; Results
           </span>
-          <h2 className="font-serif text-[24px] font-medium text-ink">
+          <h2 className="font-display text-[24px] font-medium text-ink">
             Measured outcomes
           </h2>
           <ul className="space-y-2.5 text-[15px] leading-[1.65] text-secondary">
@@ -246,7 +246,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       {related.length > 0 && (
         <section className="pt-10 border-t border-hairline space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-[22px] font-medium text-ink">
+            <h2 className="font-display text-[22px] font-medium text-ink">
               Related work
             </h2>
             <Link

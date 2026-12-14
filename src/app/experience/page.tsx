@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Briefcase, Wrench } from "lucide-react";
 import ExperienceShowcaseClient from "@/components/experience/ExperienceShowcaseClient";
 import StatsBento, { type DomainBarItem } from "@/components/ui/stats-bento";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { EXPERIENCES } from "@/data/experience";
 import { PROJECTS } from "@/data/projects";
 import { SKILL_GROUPS } from "@/data/skills";
@@ -41,20 +42,16 @@ export default function ExperiencePage() {
       {/* Header */}
       <header className="max-w-3xl space-y-4 pb-8 border-b border-hairline">
         <div className="flex flex-wrap items-center gap-2.5 text-muted">
-          <Briefcase
-            size={16}
-            strokeWidth={1.5}
-            className="text-[#1E66E0] dark:text-[#E2C275]"
-          />
+          <Briefcase size={16} strokeWidth={1.5} className="text-accent" />
           <span className="font-mono text-[12px]">02 / Experience</span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#1E66E0]/25 bg-[#1E66E0]/8 px-2.5 py-0.5 font-mono text-[10.5px] text-[#1E66E0] dark:border-[#E2C275]/30 dark:bg-[#E2C275]/10 dark:text-[#E2C275]">
-            <span aria-hidden="true">✦</span>
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] text-accent">
+            <SuiseiStarMark size={10} className="text-accent shrink-0" />
             <span>Starlight Constellation</span>
           </span>
         </div>
-        <h1 className="font-serif text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+        <h1 className="font-display text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
           Industry, teaching &amp;{" "}
-          <span className="italic font-normal text-secondary">
+          <span className="font-normal text-secondary">
             research leadership
           </span>
         </h1>
@@ -73,18 +70,14 @@ export default function ExperiencePage() {
       <section className="pt-12 border-t border-hairline space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-muted">
-            <Wrench
-              size={16}
-              strokeWidth={1.5}
-              className="text-[#1E66E0] dark:text-[#E2C275]"
-            />
+            <Wrench size={16} strokeWidth={1.5} className="text-accent" />
             <span className="font-mono text-[12px]">
               03 / Technical Stack (2026)
             </span>
           </div>
-          <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink">
+          <h2 className="font-display text-[28px] md:text-[32px] font-medium text-ink">
             Tools, frameworks &amp;{" "}
-            <span className="font-normal italic text-secondary">
+            <span className="font-normal text-secondary">
               quantified depth
             </span>
           </h2>

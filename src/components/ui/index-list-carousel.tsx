@@ -10,6 +10,7 @@ import {
   Play,
 } from "lucide-react";
 import FlagshipInteractiveStage from "@/components/projects/FlagshipInteractiveStage";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { TechLogoGroup } from "@/components/ui/tech-logo";
 import { cn } from "@/lib/utils";
 import type { Project, ProjectCategory } from "@/data/types";
@@ -391,7 +392,7 @@ export function IndexListCarousel({
         {/* Typographic Index Column (second on mobile, left on desktop) */}
         <div className="order-2 lg:order-1 min-w-0">
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-hairline">
-            <div className="flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
+            <div className="flex items-center gap-2.5 font-mono text-[11.5px] text-muted">
               <span>{label}</span>
               <span className="text-strong">/</span>
               <span className="tabular-nums text-ink font-medium">
@@ -431,7 +432,7 @@ export function IndexListCarousel({
             {groupedSections.map((section) => (
               <div key={section.category ?? "flat"}>
                 {section.category && (
-                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-raised/55 border-b border-hairline font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-raised/55 border-b border-hairline font-mono text-[11px] text-muted">
                     <span>{section.category}</span>
                     <span className="tabular-nums">
                       {pad2(section.items.length)}
@@ -484,7 +485,7 @@ export function IndexListCarousel({
                             </span>
                             <span
                               className={cn(
-                                "font-serif tracking-[-0.015em] leading-[1.2] transition-colors duration-200 truncate",
+                                "font-display tracking-[-0.015em] leading-[1.2] transition-colors duration-200 truncate",
                                 isCompact
                                   ? "text-[21px] xl:text-[25px]"
                                   : "text-[17.5px] xl:text-[20px]",
@@ -502,12 +503,12 @@ export function IndexListCarousel({
                               <span
                                 title={`${project.award.placement} · ${project.award.event}`}
                                 className={cn(
-                                  "w-1.5 h-1.5 rounded-full transition-opacity",
-                                  isActive
-                                    ? "bg-accent opacity-100"
-                                    : "bg-accent/55 opacity-80"
+                                  "text-accent transition-opacity",
+                                  isActive ? "opacity-100" : "opacity-75"
                                 )}
-                              />
+                              >
+                                <SuiseiStarMark size={9} />
+                              </span>
                             )}
                             <span className="font-mono text-[11px] text-muted tabular-nums">
                               {project.year}
@@ -580,7 +581,7 @@ export function IndexListCarousel({
 
             <div className="space-y-1.5">
               <Link href={`/projects/${current.slug}`} className="group/title block">
-                <h3 className="font-serif text-[20px] md:text-[23px] font-medium text-ink leading-snug group-hover/title:text-accent transition-colors duration-150">
+                <h3 className="font-display text-[20px] md:text-[23px] font-medium text-ink leading-snug group-hover/title:text-accent transition-colors duration-150">
                   {current.title}
                 </h3>
               </Link>

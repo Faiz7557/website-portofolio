@@ -141,27 +141,27 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                           sizes="(max-width: 1024px) 50vw, 360px"
                         />
 
-                        {/* Contrast-safe bottom scrim */}
+                        {/* Contrast-safe Celestial Night bottom scrim */}
                         <div
                           aria-hidden="true"
                           className={cn(
                             "pointer-events-none absolute inset-0 transition-opacity duration-300",
                             isExpanded
-                              ? "bg-gradient-to-t from-[#12100e]/96 via-[#12100e]/82 via-52% to-[#12100e]/10"
-                              : "bg-gradient-to-t from-[#12100e]/95 via-[#12100e]/65 via-30% to-transparent"
+                              ? "bg-gradient-to-t from-[#0a1026]/96 via-[#0a1026]/82 via-52% to-[#0a1026]/10"
+                              : "bg-gradient-to-t from-[#0a1026]/95 via-[#0a1026]/65 via-30% to-transparent"
                           )}
                         />
 
                         {/* Top-left subtle indicator when collapsed/expanded */}
                         <div className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2">
                           {project.links.live ? (
-                            <span className="px-2 py-0.5 rounded-[5px] bg-[#12100e]/75 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-[#e7e0d4]">
+                            <span className="px-2 py-0.5 rounded-[5px] bg-[#0a1026]/80 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-[#f8f6ee]">
                               Live
                             </span>
                           ) : (
                             <span />
                           )}
-                          <span className="px-2 py-0.5 rounded-[5px] bg-[#12100e]/70 backdrop-blur-sm border border-white/10 font-mono text-[10px] text-[#d6cfc4] tabular-nums">
+                          <span className="px-2 py-0.5 rounded-[5px] bg-[#0a1026]/75 backdrop-blur-sm border border-white/10 font-mono text-[10px] text-[#c7d2e0] tabular-nums">
                             {project.year}
                           </span>
                         </div>
@@ -170,20 +170,20 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                         <div className="relative z-10 p-3 sm:p-4 flex flex-col gap-1.5 min-w-0">
                           <div className="flex items-center gap-1.5 min-w-0 font-mono text-[10.5px]">
                             {project.award ? (
-                              <span className="inline-flex items-center gap-1.5 text-[#e4be6e] font-medium truncate">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#e4be6e] shrink-0" />
+                              <span className="inline-flex items-center gap-1.5 text-[#f0d79a] font-medium truncate">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f0d79a] shrink-0" />
                                 <span className="truncate">
                                   {project.award.placement}
                                 </span>
                               </span>
                             ) : (
-                              <span className="text-[#c8c0b4] truncate">
+                              <span className="text-[#c7d2e0] truncate">
                                 {project.category}
                               </span>
                             )}
                           </div>
 
-                          <h3 className="font-serif font-medium text-[#f5f0e6] leading-[1.2] min-w-0">
+                          <h3 className="font-display font-medium text-[#f8f6ee] leading-[1.2] min-w-0">
                             <Link
                               href={`/projects/${project.slug}`}
                               onClick={(e) => {
@@ -196,7 +196,7 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                                 }
                               }}
                               className={cn(
-                                "block hover:text-[#e4be6e] transition-colors duration-150 focus-visible:outline-none focus-visible:underline",
+                                "block hover:text-[#f0d79a] transition-colors duration-150 focus-visible:outline-none focus-visible:underline",
                                 isExpanded
                                   ? "text-[16px] sm:text-[19px] line-clamp-2"
                                   : "text-[14px] sm:text-[15.5px] line-clamp-2"
@@ -218,13 +218,13 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                             )}
                           >
                             <div className="overflow-hidden space-y-2.5 pt-0.5">
-                              <p className="text-[12px] sm:text-[12.5px] leading-[1.45] text-[#d6cfc4] line-clamp-2">
+                              <p className="text-[12px] sm:text-[12.5px] leading-[1.45] text-[#c7d2e0] line-clamp-2">
                                 {project.subtitle}
                               </p>
 
                               {primaryMetric && (
-                                <div className="inline-flex items-center gap-2 px-2 py-1 rounded-[6px] bg-white/10 border border-white/15 font-mono text-[10.5px] text-[#f5f0e6] max-w-full">
-                                  <span className="text-[#c8c0b4] truncate">
+                                <div className="inline-flex items-center gap-2 px-2 py-1 rounded-[6px] bg-white/10 border border-white/15 font-mono text-[10.5px] text-[#f8f6ee] max-w-full">
+                                  <span className="text-[#c7d2e0] truncate">
                                     {primaryMetric.label}:
                                   </span>
                                   <span className="font-medium tabular-nums shrink-0">
@@ -237,7 +237,7 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                                 <Link
                                   href={`/projects/${project.slug}`}
                                   tabIndex={isExpanded ? 0 : -1}
-                                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[#e4be6e] hover:underline"
+                                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[#f0d79a] hover:underline"
                                 >
                                   <span>Open Case Study</span>
                                   <ArrowRight size={12} strokeWidth={1.7} />
@@ -250,7 +250,7 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       tabIndex={isExpanded ? 0 : -1}
-                                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#f5f0e6] hover:text-[#e4be6e]"
+                                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#f8f6ee] hover:text-[#f0d79a]"
                                     >
                                       <span>Live</span>
                                       <ExternalLink size={11} strokeWidth={1.6} />
@@ -262,7 +262,7 @@ export function ImageGallery({ projects, className }: ImageGalleryProps) {
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       tabIndex={isExpanded ? 0 : -1}
-                                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#d6cfc4] hover:text-[#f5f0e6]"
+                                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#c7d2e0] hover:text-[#f8f6ee]"
                                     >
                                       <span>Code</span>
                                       <ArrowUpRight size={11} strokeWidth={1.6} />

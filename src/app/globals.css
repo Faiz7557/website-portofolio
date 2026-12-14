@@ -3,73 +3,75 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f7f4ee;
-  --bg-card: #fdfbf7;
-  --bg-raised: #efe9df;
-  --bg-subtle: #e6dfd3;
-  --text-primary: #1f1b16;
-  --text-secondary: #5e554a;
-  --text-muted: #746b5f;
-  --border-hairline: rgba(31, 27, 22, 0.09);
-  --border-strong: rgba(31, 27, 22, 0.17);
-  --accent: #9e6b1e;
-  --accent-soft: rgba(158, 107, 30, 0.1);
-  --accent-border: rgba(158, 107, 30, 0.28);
-  --positive: #16a34a;
-  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
-  --shadow-float: 0 12px 32px -12px rgba(31, 27, 22, 0.12);
+  /* Light Theme — Crisp Porcelain Daylight + Prismatic Comet (KV 05) */
+  --bg-page: #fafcff;
+  --bg-card: #ffffff;
+  --bg-raised: #f0f5fc;
+  --bg-subtle: #e1edf6;
+  --text-primary: #0a1026;
+  --text-secondary: #38496b;
+  --text-muted: #56688a;
+  --border-hairline: rgba(10, 16, 38, 0.08);
+  --border-strong: rgba(10, 16, 38, 0.16);
+  --accent: #274c9b;
+  --accent-fg: #fafcff;
+  --accent-soft: rgba(171, 192, 246, 0.24);
+  --accent-border: rgba(39, 76, 155, 0.26);
+  --positive: #15803d;
+  --negative: #dc2626;
+  --shadow-sm: 0 1px 2px rgba(10, 16, 38, 0.05);
+  --shadow-float: 0 10px 28px -10px rgba(10, 16, 38, 0.1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
+
+  --font-display: "Space Grotesk", "Geist", "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Geist", "Instrument Sans", system-ui, sans-serif;
+  --font-serif: var(--font-display);
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Hoshimachi Suisei Starlight Tokens (Light Mode: Daybreak Sky & Star Gold) */
-  --suisei-primary: #1e66e0;
-  --suisei-secondary: #60a5fa;
-  --suisei-gold: #b8862d;
-  --suisei-star: #e2c275;
-  --suisei-glow: rgba(30, 102, 224, 0.24);
-  --suisei-glow-strong: rgba(30, 102, 224, 0.45);
-  --suisei-surface: rgba(253, 251, 247, 0.92);
-  --suisei-stage-bg: linear-gradient(
-    180deg,
-    rgba(236, 245, 255, 0.72) 0%,
-    rgba(244, 249, 255, 0.85) 50%,
-    rgba(247, 244, 238, 0.5) 100%
-  );
+  /* Reference Light Prismatic & Suisei Semantic Tokens */
+  --prism-1: #e1edf6;
+  --prism-2: #e4e2f8;
+  --prism-3: #d5d9f2;
+  --prism-4: #c7d6f7;
+  --prism-5: #abc0f6;
+  --suisei-primary: #274c9b;
+  --suisei-secondary: #5d7ea8;
+  --suisei-gold: #8c6a24;
+  --suisei-star: #274c9b;
+  --suisei-surface: #ffffff;
+  --suisei-stage-bg: #f4f8fe;
 }
 
 html.dark {
-  --bg-page: #161513;
-  --bg-card: #1c1a18;
-  --bg-raised: #262421;
-  --bg-subtle: #302d29;
-  --text-primary: #efe9de;
-  --text-secondary: #aaa398;
-  --text-muted: #8d877d;
-  --border-hairline: rgba(239, 233, 222, 0.09);
-  --border-strong: rgba(239, 233, 222, 0.17);
-  --accent: #d4a853;
-  --accent-soft: rgba(212, 168, 83, 0.12);
-  --accent-border: rgba(212, 168, 83, 0.3);
+  /* Dark Theme — Celestial Night + SuperNova Astrolabe (KV 03) */
+  --bg-page: #0a1026;
+  --bg-card: #101b38;
+  --bg-raised: #142b52;
+  --bg-subtle: #1d3966;
+  --text-primary: #f8f6ee;
+  --text-secondary: #c7d2e0;
+  --text-muted: #8ea4c4;
+  --border-hairline: rgba(248, 246, 238, 0.09);
+  --border-strong: rgba(248, 246, 238, 0.18);
+  --accent: #d4b06a;
+  --accent-fg: #0a1026;
+  --accent-soft: rgba(212, 176, 106, 0.12);
+  --accent-border: rgba(212, 176, 106, 0.3);
   --positive: #4cc38a;
+  --negative: #e5484d;
   --shadow-sm: none;
-  --shadow-float: 0 18px 38px -14px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 16px 36px -14px rgba(4, 7, 18, 0.65);
 
-  /* Hoshimachi Suisei Starlight Tokens (Dark Mode: Midnight Comet Gold & Sapphire) */
-  --suisei-primary: #e2c275;
-  --suisei-secondary: #38bdf8;
-  --suisei-gold: #e2c275;
-  --suisei-star: #fff4cc;
-  --suisei-glow: rgba(226, 194, 117, 0.28);
-  --suisei-glow-strong: rgba(226, 194, 117, 0.62);
-  --suisei-surface: rgba(18, 23, 38, 0.86);
-  --suisei-stage-bg: linear-gradient(
-    180deg,
-    rgba(10, 17, 34, 0.78) 0%,
-    rgba(13, 21, 41, 0.88) 50%,
-    rgba(22, 21, 19, 0.55) 100%
-  );
+  /* Reference Dark Celestial & Suisei Semantic Tokens */
+  --celestial-constellation: #254a7a;
+  --celestial-moonlight: #5d7ea8;
+  --celestial-gold-soft: #f0d79a;
+  --suisei-primary: #d4b06a;
+  --suisei-secondary: #5d7ea8;
+  --suisei-gold: #f0d79a;
+  --suisei-star: #f8f6ee;
+  --suisei-surface: #101b38;
+  --suisei-stage-bg: #0d1630;
 }
 
 @theme inline {
@@ -83,13 +85,16 @@ html.dark {
   --color-hairline: var(--border-hairline);
   --color-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-accent-border: var(--accent-border);
   --color-positive: var(--positive);
+  --color-negative: var(--negative);
 
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
 @layer base {
@@ -142,6 +147,15 @@ html.dark {
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  .suisei-tartan-bg {
+    background-image:
+      linear-gradient(to right, rgba(93, 126, 168, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(93, 126, 168, 0.14) 1px, transparent 1px),
+      linear-gradient(to right, rgba(212, 176, 106, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 176, 106, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px, 36px 36px, 18px 18px, 18px 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,91 +168,34 @@ html.dark {
   }
 }
 
-/* ─── HOSHIMACHI SUISEI STARLIGHT TIMELINE THEME ───────────────────────────── */
+/* ─── HOSHIMACHI SUISEI STARLIGHT TIMELINE THEME (UNSLOP CRISP) ───────────── */
 .suisei-astrolabe {
-  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 0 L32 64 M0 32 L64 32 M27 27 L37 37 M27 37 L37 27' stroke='%231E66E0' stroke-width='0.55' fill='none'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%231E66E0' stroke-width='0.45' fill='none' stroke-dasharray='2 3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 0 L32 64 M0 32 L64 32 M27 27 L37 37 M27 37 L37 27' stroke='%23274C9B' stroke-width='0.55' fill='none'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23274C9B' stroke-width='0.45' fill='none' stroke-dasharray='2 3'/%3E%3C/svg%3E");
   background-size: 128px 128px;
-  opacity: 0.1;
+  opacity: 0.06;
 }
 
 html.dark .suisei-astrolabe {
-  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 0 L32 64 M0 32 L64 32 M27 27 L37 37 M27 37 L37 27' stroke='%23E2C275' stroke-width='0.55' fill='none'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23E2C275' stroke-width='0.45' fill='none' stroke-dasharray='2 3'/%3E%3C/svg%3E");
-  opacity: 0.08;
-}
-
-@keyframes suiseiDrift {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  100% {
-    transform: translate3d(42px, -16px, 0) rotate(12deg);
-  }
-}
-
-@keyframes suiseiTwinkle {
-  0%,
-  100% {
-    opacity: 0.95;
-    transform: scale(1);
-  }
-  45% {
-    opacity: 0.35;
-    transform: scale(0.75);
-  }
-  75% {
-    opacity: 0.85;
-    transform: scale(1.12);
-  }
-}
-
-@keyframes suiseiBob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, 6px, 0) rotate(2.5deg);
-  }
-}
-
-@keyframes suiseiHaloPulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translateX(-50%) scaleX(1.3);
-    opacity: 0.85;
-  }
-}
-
-@keyframes suiseiFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 0 L32 64 M0 32 L64 32 M27 27 L37 37 M27 37 L37 27' stroke='%23D4B06A' stroke-width='0.55' fill='none'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%23D4B06A' stroke-width='0.45' fill='none' stroke-dasharray='2 3'/%3E%3C/svg%3E");
+  opacity: 0.07;
 }
 
 @keyframes suiseiStardust {
   0% {
-    opacity: 0.95;
-    transform: translate3d(-50%, -50%, 0) scale(0.65);
+    opacity: 0.85;
+    transform: translate3d(-50%, -50%, 0) scale(0.75);
   }
   100% {
     opacity: 0;
-    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% - 18px), 0)
-      scale(2.1);
+    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% - 16px), 0)
+      scale(1.5);
   }
 }
 
 @keyframes suiseiStarburst {
   0% {
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) scale(0.95) rotate(0deg);
+    opacity: 0.9;
+    transform: translate3d(-50%, -50%, 0) scale(0.9) rotate(0deg);
   }
   100% {
     opacity: 0;
@@ -247,96 +204,51 @@ html.dark .suisei-astrolabe {
         calc(-50% + var(--dy, 0px)),
         0
       )
-      scale(0.2) rotate(90deg);
+      scale(0.3) rotate(45deg);
   }
-}
-
-@keyframes suiseiOrbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.suisei-drift {
-  animation: suiseiDrift 26s ease-in-out alternate infinite;
-  will-change: transform;
-}
-
-.suisei-twinkle {
-  animation: suiseiTwinkle 3.6s ease-in-out infinite;
-}
-
-.suisei-bob {
-  animation: suiseiBob 3s ease-in-out infinite;
-}
-
-.suisei-halo-pulse {
-  animation: suiseiHaloPulse 1.6s ease-in-out infinite;
-}
-
-.suisei-orbit-spin {
-  animation: suiseiOrbitSpin 28s linear infinite;
 }
 
 .suisei-stardust {
   position: absolute;
   pointer-events: none;
-  animation: suiseiStardust 1.35s ease-out forwards;
+  animation: suiseiStardust 900ms var(--ease-out) forwards;
   will-change: transform, opacity;
 }
 
 .suisei-starburst {
   position: absolute;
   pointer-events: none;
-  animation: suiseiStarburst 0.9s ease-out forwards;
+  animation: suiseiStarburst 700ms var(--ease-out) forwards;
   will-change: transform, opacity;
 }
 
 .suisei-medallion {
-  animation: suiseiFloat 5s ease-in-out infinite;
   transition:
-    transform 0.5s cubic-bezier(0.2, 1.2, 0.4, 1),
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+    transform 320ms var(--ease-out),
+    border-color 240ms var(--ease-out);
 }
 
 .suisei-node .suisei-card {
-  opacity: 0.34;
-  transform: translate3d(0, 24px, 0) scale(0.965);
+  opacity: 0.38;
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.2, 1.2, 0.4, 1),
-    transform 0.75s cubic-bezier(0.2, 1.2, 0.4, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out),
+    border-color 200ms var(--ease-out);
   will-change: opacity, transform;
 }
 
 .suisei-node.on .suisei-card {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 .suisei-node.on .suisei-medallion {
-  transform: scale(1.1);
-  box-shadow:
-    0 0 0 4px var(--suisei-glow),
-    0 12px 28px -6px var(--suisei-glow-strong);
-  border-color: var(--suisei-primary);
+  transform: scale(1.06);
+  border-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .suisei-drift,
-  .suisei-twinkle,
-  .suisei-bob,
-  .suisei-halo-pulse,
-  .suisei-orbit-spin,
-  .suisei-medallion {
-    animation: none !important;
-  }
-
   .suisei-node .suisei-card {
     opacity: 1 !important;
     transform: none !important;
@@ -344,6 +256,6 @@ html.dark .suisei-astrolabe {
   }
 
   .suisei-node.on .suisei-medallion {
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
 }

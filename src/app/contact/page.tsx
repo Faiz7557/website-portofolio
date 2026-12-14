@@ -33,7 +33,7 @@ export default function Contact() {
         <span className="font-mono text-[12px] text-muted block">
           04 / Contact
         </span>
-        <h1 className="font-serif text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+        <h1 className="font-display text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
           Get in touch
         </h1>
         <p className="text-[16px] leading-[1.6] text-secondary max-w-xl">

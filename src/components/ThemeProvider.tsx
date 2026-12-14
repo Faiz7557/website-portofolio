@@ -20,18 +20,50 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const listeners = new Set<() => void>();
 
+function applySystemOrStoredTheme() {
+  try {
+    const stored = localStorage.getItem("theme");
+    const isDark =
+      stored === "dark" ||
+      (stored !== "light" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch {
+    // Ignore storage/matchMedia errors in restricted contexts.
+  }
+}
+
 function subscribe(callback: () => void) {
   listeners.add(callback);
+
   const onStorage = (e: StorageEvent) => {
     if (e.key === "theme") {
-      document.documentElement.classList.toggle("dark", e.newValue === "dark");
+      applySystemOrStoredTheme();
       callback();
     }
   };
+
+  const mql = window.matchMedia("(prefers-color-scheme: dark)");
+  const onMediaChange = (e: MediaQueryListEvent) => {
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored !== "dark" && stored !== "light") {
+        document.documentElement.classList.toggle("dark", e.matches);
+        callback();
+      }
+    } catch {
+      document.documentElement.classList.toggle("dark", e.matches);
+      callback();
+    }
+  };
+
   window.addEventListener("storage", onStorage);
+  mql.addEventListener("change", onMediaChange);
+
   return () => {
     listeners.delete(callback);
     window.removeEventListener("storage", onStorage);
+    mql.removeEventListener("change", onMediaChange);
   };
 }
 

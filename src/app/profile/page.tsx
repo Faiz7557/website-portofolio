@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import ProfilePortrait from "@/components/profile/ProfilePortrait";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { AWARDS } from "@/data/awards";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { PROFILE } from "@/data/profile";
@@ -55,9 +56,9 @@ export default function ProfilePage() {
             </span>
           </div>
 
-          <h1 className="font-serif text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+          <h1 className="font-display text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             AI &amp; Data Systems shaped by{" "}
-            <span className="italic font-normal text-secondary">
+            <span className="font-normal text-secondary">
               operational evidence
             </span>
           </h1>
@@ -134,7 +135,7 @@ export default function ProfilePage() {
             </span>
           </div>
 
-          <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink leading-tight">
+          <h2 className="font-display text-[28px] md:text-[32px] font-medium text-ink leading-tight">
             Academic background
           </h2>
 
@@ -161,7 +162,10 @@ export default function ProfilePage() {
                 <ul className="pt-3 border-t border-hairline space-y-2 text-[14px] text-secondary">
                   {edu.highlights.map((item) => (
                     <li key={item} className="flex items-baseline gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 translate-y-[-1px]" />
+                      <SuiseiStarMark
+                        size={9}
+                        className="text-accent shrink-0 translate-y-[1px]"
+                      />
                       <span className="tabular-nums">{item}</span>
                     </li>
                   ))}
@@ -180,7 +184,7 @@ export default function ProfilePage() {
             </span>
           </div>
 
-          <h2 className="font-serif text-[28px] md:text-[32px] font-medium text-ink leading-tight">
+          <h2 className="font-display text-[28px] md:text-[32px] font-medium text-ink leading-tight">
             Certifications &amp; proficiency
           </h2>
 
@@ -215,7 +219,7 @@ export default function ProfilePage() {
             <span className="font-mono text-[12px] text-muted block">
               04 / Verified Honors Ledger (Updated Dec 2026)
             </span>
-            <h2 className="font-serif text-[28px] md:text-[34px] font-medium text-ink leading-tight">
+            <h2 className="font-display text-[28px] md:text-[34px] font-medium text-ink leading-tight">
               Competition podiums &amp; distinctions
             </h2>
             <p className="text-[14px] text-secondary max-w-2xl">
@@ -243,8 +247,8 @@ export default function ProfilePage() {
 
         {/* 1st Place Champions */}
         <div className="space-y-4">
-          <h3 className="font-mono text-[12px] text-accent uppercase tracking-[0.06em]">
-            1st Place Champions ({firstPlaceAwards.length})
+          <h3 className="font-mono text-[12px] text-accent">
+            1st place champions ({firstPlaceAwards.length})
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {firstPlaceAwards.map((award) => (
@@ -287,8 +291,8 @@ export default function ProfilePage() {
 
         {/* 2nd & 3rd Place Podiums */}
         <div className="space-y-4">
-          <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
-            2nd &amp; 3rd Place Podiums ({podiumRunnerAwards.length})
+          <h3 className="font-mono text-[12px] text-muted">
+            2nd &amp; 3rd place podiums ({podiumRunnerAwards.length})
           </h3>
           <div className="rounded-[14px] bg-card border border-hairline divide-y divide-hairline overflow-hidden">
             {podiumRunnerAwards.map((award) => (
@@ -331,8 +335,8 @@ export default function ProfilePage() {
         {/* Honorable Mentions, Finalists & Internal */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="rounded-[14px] bg-card border border-hairline p-5 space-y-3">
-            <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
-              Honorable Mentions, Finalists &amp; Top Ranks
+            <h3 className="font-mono text-[12px] text-muted">
+              Honorable mentions, finalists &amp; top ranks
             </h3>
             <ul className="divide-y divide-hairline text-[13.5px]">
               {honorableAndFinalists.map((award) => (
@@ -366,8 +370,8 @@ export default function ProfilePage() {
           </div>
 
           <div className="rounded-[14px] bg-card border border-hairline p-5 space-y-3 h-fit">
-            <h3 className="font-mono text-[12px] text-muted uppercase tracking-[0.06em]">
-              Internal Research Distinctions (IRIS Unair)
+            <h3 className="font-mono text-[12px] text-muted">
+              Internal research distinctions (IRIS Unair)
             </h3>
             <ul className="divide-y divide-hairline text-[13.5px]">
               {internalAwards.map((award) => (

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Compass, Sparkles } from "lucide-react";
+import { Compass } from "lucide-react";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import AIAgentLanes, {
   type AchievementTier,
   type AgentLane,
@@ -498,17 +499,14 @@ export function ExperienceShowcaseClient({
       <section aria-label="Concurrent Career Lanes" className="space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-muted">
-            <Sparkles
-              className="size-3.5 text-[#1E66E0] dark:text-[#E2C275]"
-              strokeWidth={1.6}
-            />
+            <SuiseiStarMark size={12} className="text-accent shrink-0" />
             <span className="font-mono text-[12px]">
               01 · Concurrent Career Telemetry
             </span>
           </div>
-          <h2 className="font-serif text-[26px] font-medium text-ink md:text-[32px]">
+          <h2 className="font-display text-[26px] font-medium text-ink md:text-[32px]">
             Parallel tracks across{" "}
-            <span className="font-normal italic text-secondary">
+            <span className="font-normal text-secondary">
               industry, organizations &amp; honors
             </span>
           </h2>
@@ -551,21 +549,18 @@ export function ExperienceShowcaseClient({
         />
       </section>
 
-      {/* Section 02: Anavafest-Style Hoshimachi Suisei Constellation Voyage */}
+      {/* Section 02: Starlight Constellation Voyage */}
       <section aria-label="Starlight Experience Voyage" className="space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-muted">
-            <Compass
-              className="size-3.5 text-[#1E66E0] dark:text-[#E2C275]"
-              strokeWidth={1.6}
-            />
+            <Compass className="size-3.5 text-accent" strokeWidth={1.6} />
             <span className="font-mono text-[12px]">
               02 · Starlight Experience Voyage
             </span>
           </div>
-          <h2 className="font-serif text-[26px] font-medium text-ink md:text-[32px]">
+          <h2 className="font-display text-[26px] font-medium text-ink md:text-[32px]">
             Scroll-guided{" "}
-            <span className="font-normal italic text-secondary">
+            <span className="font-normal text-secondary">
               constellation milestones
             </span>
           </h2>

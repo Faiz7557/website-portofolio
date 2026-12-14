@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Activity, Layers, ShieldAlert, Sparkles } from "lucide-react";
+import { Activity, Layers, ShieldAlert, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const INTERACTIVE_SLUGS = new Set([
@@ -118,7 +118,7 @@ function BrugadaEcgViz({ onInteract }: { onInteract?: () => void }) {
               : "bg-card border-hairline text-secondary hover:text-ink"
           )}
         >
-          <Sparkles size={11} strokeWidth={1.7} />
+          <SlidersHorizontal size={11} strokeWidth={1.7} />
           <span>SHAP {shapOn ? "ON" : "OFF"}</span>
         </button>
       </div>
@@ -288,7 +288,7 @@ function SisaUnlearningViz({ onInteract }: { onInteract?: () => void }) {
           <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted">
             <ShieldAlert
               size={12}
-              className={current.alert ? "text-red-500" : "text-accent"}
+              className={current.alert ? "text-negative" : "text-accent"}
             />
             <span className="truncate">Slice FPR</span>
           </div>
@@ -296,8 +296,8 @@ function SisaUnlearningViz({ onInteract }: { onInteract?: () => void }) {
           <div>
             <p
               className={cn(
-                "font-serif text-[26px] sm:text-[32px] font-medium leading-none tabular-nums",
-                current.alert ? "text-red-500 dark:text-red-400" : "text-ink"
+                "font-display text-[26px] sm:text-[32px] font-medium leading-none tabular-nums",
+                current.alert ? "text-negative" : "text-ink"
               )}
             >
               {current.fpr}
@@ -325,9 +325,9 @@ function SisaUnlearningViz({ onInteract }: { onInteract?: () => void }) {
                     <div
                       style={{ height: `${val}%` }}
                       className={cn(
-                        "w-full rounded-[3px] transition-all duration-300",
+                        "w-full rounded-[3px] transition-colors duration-200",
                         isCollapsedShard
-                          ? "bg-red-500 dark:bg-red-400"
+                          ? "bg-negative"
                           : "bg-accent/80"
                       )}
                     />
@@ -431,9 +431,9 @@ function NutriscanSarViz({ onInteract }: { onInteract?: () => void }) {
               }}
               aria-pressed={isSelected}
               className={cn(
-                "rounded-[7px] border px-1.5 py-1 flex flex-col items-start justify-between text-left transition-all duration-150 cursor-pointer",
+                "rounded-[7px] border px-1.5 py-1 flex flex-col items-start justify-between text-left transition-colors duration-150 cursor-pointer",
                 isSelected
-                  ? "bg-accent text-page border-accent shadow-[var(--shadow-sm)]"
+                  ? "bg-accent text-accent-fg border-accent shadow-[var(--shadow-sm)]"
                   : isSpillover
                     ? "bg-accent-soft text-ink border-accent-border"
                     : "bg-card/90 text-secondary border-hairline hover:border-strong"

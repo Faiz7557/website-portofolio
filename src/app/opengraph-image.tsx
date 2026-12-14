@@ -20,11 +20,11 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#f7f4ee",
-          color: "#1f1b16",
+          backgroundColor: "#0A1026",
+          color: "#F8F6EE",
           fontFamily: "sans-serif",
           padding: "72px",
-          borderTop: "6px solid #9e6b1e",
+          borderTop: "6px solid #D4B06A",
         }}
       >
         <div
@@ -38,11 +38,11 @@ export default async function Image() {
           <span
             style={{
               fontSize: "20px",
-              color: "#746b5f",
+              color: "#8EA4C4",
               letterSpacing: "0.02em",
             }}
           >
-            01 · AI &amp; Data Systems Engineer
+            CAT-01 · AI &amp; Data Systems Engineer
           </span>
 
           <div
@@ -50,8 +50,9 @@ export default async function Image() {
               width: "56px",
               height: "56px",
               borderRadius: "12px",
-              backgroundColor: "#1f1b16",
-              color: "#f7f4ee",
+              backgroundColor: "#142B52",
+              border: "1px solid rgba(212, 176, 106, 0.45)",
+              color: "#F8F6EE",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -68,7 +69,7 @@ export default async function Image() {
             style={{
               fontSize: "84px",
               fontWeight: 500,
-              color: "#1f1b16",
+              color: "#F8F6EE",
               margin: 0,
               lineHeight: 1.02,
               letterSpacing: "-0.03em",
@@ -78,8 +79,8 @@ export default async function Image() {
           </h1>
           <p
             style={{
-              fontSize: "34px",
-              color: "#5e554a",
+              fontSize: "32px",
+              color: "#C7D2E0",
               margin: 0,
               lineHeight: 1.3,
             }}
@@ -95,16 +96,16 @@ export default async function Image() {
             alignItems: "center",
             width: "100%",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(31, 27, 22, 0.14)",
+            borderTop: "1px solid rgba(248, 246, 238, 0.14)",
             fontSize: "22px",
-            color: "#5e554a",
+            color: "#C7D2E0",
           }}
         >
           <span>
             PT SPIL · AirNav Indonesia · IRIS Unair · {stats.externalPodiums}{" "}
             Podiums ({stats.firstPlaces}× 1st)
           </span>
-          <span style={{ color: "#9e6b1e" }}>github.com/Faiz7557</span>
+          <span style={{ color: "#D4B06A" }}>github.com/Faiz7557</span>
         </div>
       </div>
     ),

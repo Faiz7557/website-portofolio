@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -29,12 +30,9 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={() => setIsMobileMenuOpen(false)}
-          className="inline-flex items-center gap-2.5 text-[16px] font-medium tracking-[-0.01em] text-ink whitespace-nowrap"
+          className="inline-flex items-center gap-2 font-display text-[16px] font-medium tracking-[-0.015em] text-ink whitespace-nowrap"
         >
-          <span
-            aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-accent shrink-0"
-          />
+          <SuiseiStarMark size={14} className="text-accent shrink-0" />
           <span>Faiz Iqbal</span>
         </Link>
 
@@ -106,7 +104,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu Panel (opacity + transform only, no height animation) */}
+      {/* Mobile Menu Panel */}
       <div
         className={`md:hidden fixed inset-x-0 top-16 bg-page border-b border-hairline px-6 py-4 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isMobileMenuOpen
@@ -132,7 +130,7 @@ export default function Navbar() {
               >
                 <span>{link.name}</span>
                 {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <SuiseiStarMark size={10} className="text-accent shrink-0" />
                 )}
               </Link>
             );

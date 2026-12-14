@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Gauge } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
+import { HeroKeyVisualCanvas } from "@/components/ui/hero-key-visual-canvas";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import { PROFILE } from "@/data/profile";
 import { getPortfolioStats } from "@/data/stats";
 
@@ -99,6 +101,7 @@ const STAGE_CSS = `
   font-family: var(--font-sans);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  z-index: 10;
 }
 .oh .abs {
   position: absolute;
@@ -110,29 +113,29 @@ const STAGE_CSS = `
   text-align: center;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: var(--text-muted);
+  color: var(--accent);
 }
 .oh .h1 {
   left: 0;
   right: 0;
   top: 74px;
   text-align: center;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   color: var(--text-primary);
 }
 .oh .h1 .l1 {
   display: block;
   font-weight: 500;
-  font-size: 84px;
+  font-size: 80px;
   line-height: 0.96;
   letter-spacing: -0.03em;
 }
 .oh .h1 .l2 {
   display: block;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
-  font-size: 78px;
-  line-height: 1.02;
+  font-size: 68px;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--text-secondary);
 }
@@ -326,7 +329,7 @@ const STAGE_CSS = `
   transform: rotate(4deg);
 }
 
-/* Editorial circular seal */
+/* Editorial circular star-catalog seal */
 .oh .seal {
   right: 84px;
   top: 120px;
@@ -337,13 +340,12 @@ const STAGE_CSS = `
 .oh .seal .orb-text {
   width: 88px;
   height: 88px;
-  animation: oh-seal-spin 36s linear infinite;
 }
 .oh .seal text {
   font-family: var(--font-mono);
   font-size: 7.4px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   fill: var(--text-muted);
 }
 .oh .seal .center-mark {
@@ -353,16 +355,6 @@ const STAGE_CSS = `
   width: 20px;
   height: 20px;
   color: var(--accent);
-}
-@keyframes oh-seal-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .oh .seal .orb-text {
-    animation: none;
-  }
 }
 
 /* Corner metadata */
@@ -528,9 +520,10 @@ export function OrbitHero({ ringSeconds = 52 }: { ringSeconds?: number }) {
       {/* Desktop / Tablet 3D Editorial Stage */}
       <div className="hidden md:block">
         <div ref={rootRef} className="oh">
+          <HeroKeyVisualCanvas className="absolute inset-0 z-0" />
           <div className="oh-stage">
             <p className="abs eyebrow">
-              01 · {PROFILE.roleTitle} · Universitas Airlangga
+              CAT-01 · {PROFILE.roleTitle} · Universitas Airlangga
             </p>
 
             <h1 className="abs h1">
@@ -609,19 +602,19 @@ export function OrbitHero({ ringSeconds = 52 }: { ringSeconds?: number }) {
                   <img
                     src="/experience/airnav-logo.webp"
                     alt=""
-                    className="w-6 h-6 rounded-full bg-[#fdfbf7] border border-hairline object-contain p-0.5"
+                    className="w-6 h-6 rounded-full bg-[#fafcff] border border-hairline object-contain p-0.5"
                   />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/experience/iris-logo.webp"
                     alt=""
-                    className="w-6 h-6 rounded-full bg-[#fdfbf7] border border-hairline object-contain p-0.5"
+                    className="w-6 h-6 rounded-full bg-[#fafcff] border border-hairline object-contain p-0.5"
                   />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/experience/unair-logo.webp"
                     alt=""
-                    className="w-6 h-6 rounded-full bg-[#fdfbf7] border border-hairline object-contain p-0.5"
+                    className="w-6 h-6 rounded-full bg-[#fafcff] border border-hairline object-contain p-0.5"
                   />
                 </div>
               </div>
@@ -653,14 +646,11 @@ export function OrbitHero({ ringSeconds = 52 }: { ringSeconds?: number }) {
                   </textPath>
                 </text>
               </svg>
-              <svg className="center-mark" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M10 2v16M2 10h16M5.5 5.5l9 9M14.5 5.5l-9 9"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <SuiseiStarMark
+                variant="8pt"
+                size={20}
+                className="center-mark"
+              />
             </div>
 
             {/* Bottom-Left Corner */}
@@ -691,12 +681,12 @@ export function OrbitHero({ ringSeconds = 52 }: { ringSeconds?: number }) {
       {/* Mobile Clean Vertical Editorial Hero */}
       <div className="block md:hidden w-full max-w-full overflow-x-hidden px-5 pt-8 pb-10 space-y-6">
         <div className="space-y-4 min-w-0">
-          <p className="font-mono text-[12px] text-muted">
-            01 · {PROFILE.roleTitle}, Unair
+          <p className="font-mono text-[12px] text-accent">
+            CAT-01 · {PROFILE.roleTitle}, Unair
           </p>
-          <h1 className="font-serif text-[38px] leading-[1.04] tracking-[-0.025em] text-ink font-medium">
+          <h1 className="font-display text-[38px] leading-[1.04] tracking-[-0.025em] text-ink font-medium">
             {PROFILE.name}
-            <span className="block italic font-normal text-secondary text-[32px] mt-1">
+            <span className="block font-normal text-secondary text-[30px] mt-1">
               AI &amp; data systems
             </span>
           </h1>
@@ -721,13 +711,14 @@ export function OrbitHero({ ringSeconds = 52 }: { ringSeconds?: number }) {
           </div>
         </div>
 
-        {/* Portrait Cutout Stage */}
-        <div className="relative rounded-[16px] bg-raised/60 border border-hairline pt-6 px-4 flex justify-center overflow-hidden">
+        {/* Portrait Cutout Stage with Theme Key Visual Backdrop */}
+        <div className="relative rounded-[16px] bg-card border border-hairline pt-6 px-4 flex justify-center overflow-hidden">
+          <HeroKeyVisualCanvas className="absolute inset-0 z-0" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={portraitSrc}
             alt="Faiz Iqbal Itishom"
-            className="h-[300px] w-auto object-contain"
+            className="relative z-10 h-[300px] w-auto object-contain"
           />
         </div>
 

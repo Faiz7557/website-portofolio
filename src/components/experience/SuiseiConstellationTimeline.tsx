@@ -14,9 +14,9 @@ import {
   ArrowDownUp,
   Briefcase,
   GraduationCap,
-  Sparkles,
   Users,
 } from "lucide-react";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 import type { ExperienceItem, ExperienceTrack } from "@/data/types";
 import { cn } from "@/lib/utils";
 
@@ -52,15 +52,6 @@ const TRACK_META: Record<
   teaching: { label: "Teaching", icon: GraduationCap },
   leadership: { label: "Leadership", icon: Users },
 };
-
-const AMBIENT_STARS = [
-  { top: "6%", left: "8%", size: 42, delay: "0s", flip: false },
-  { top: "22%", right: "7%", size: 54, delay: "-6s", flip: true },
-  { top: "44%", left: "6%", size: 36, delay: "-11s", flip: false },
-  { top: "63%", right: "9%", size: 48, delay: "-4s", flip: true },
-  { top: "80%", left: "10%", size: 40, delay: "-15s", flip: false },
-  { top: "92%", right: "12%", size: 34, delay: "-9s", flip: true },
-] as const;
 
 function binarySearchSampleByY(samples: CurveSample[], targetY: number): number {
   let lo = 0;
@@ -149,8 +140,7 @@ export function SuiseiConstellationTimeline({
       mote.style.borderRadius = i === 0 ? "9999px" : "2px";
       mote.style.transformOrigin = "center";
       mote.style.background =
-        i === 0 ? "var(--suisei-star)" : "var(--suisei-secondary)";
-      mote.style.boxShadow = "0 0 10px var(--suisei-glow-strong)";
+        i === 0 ? "var(--accent)" : "var(--suisei-secondary)";
       mote.style.setProperty("--dx", `${dx.toFixed(1)}px`);
       layer.appendChild(mote);
 
@@ -179,8 +169,7 @@ export function SuiseiConstellationTimeline({
       spk.style.fontSize = `${10 + Math.round(Math.random() * 5)}px`;
       spk.style.lineHeight = "1";
       spk.style.color =
-        i % 2 === 0 ? "var(--suisei-primary)" : "var(--suisei-star)";
-      spk.style.textShadow = "0 0 10px var(--suisei-glow-strong)";
+        i % 2 === 0 ? "var(--accent)" : "var(--suisei-secondary)";
       spk.style.setProperty("--dx", `${dx.toFixed(1)}px`);
       spk.style.setProperty("--dy", `${dy.toFixed(1)}px`);
       layer.appendChild(spk);
@@ -454,9 +443,9 @@ export function SuiseiConstellationTimeline({
               <button
                 aria-pressed={isSelected}
                 className={cn(
-                  "inline-flex h-8.5 items-center gap-1.5 rounded-[8px] px-3 text-[12.5px] transition-all duration-150 cursor-pointer",
+                  "inline-flex h-8.5 items-center gap-1.5 rounded-[8px] px-3 text-[12.5px] transition-colors duration-150 cursor-pointer",
                   isSelected
-                    ? "bg-[#1E66E0] text-white font-medium shadow-[0_6px_18px_-6px_rgba(30,102,224,0.65)] dark:bg-[#E2C275] dark:text-[#0b1120] dark:shadow-[0_6px_20px_-6px_rgba(226,194,117,0.55)]"
+                    ? "bg-accent text-accent-fg font-medium"
                     : "bg-card border border-hairline text-secondary hover:text-ink hover:border-strong"
                 )}
                 key={tab.key}
@@ -468,7 +457,7 @@ export function SuiseiConstellationTimeline({
                   className={cn(
                     "font-mono text-[11px] tabular-nums",
                     isSelected
-                      ? "text-white/80 dark:text-[#0b1120]/75"
+                      ? "text-accent-fg/80"
                       : "text-muted"
                   )}
                 >
@@ -489,7 +478,7 @@ export function SuiseiConstellationTimeline({
           }
           type="button"
         >
-          <ArrowDownUp className="size-3.5 text-[var(--suisei-primary)]" />
+          <ArrowDownUp className="size-3.5 text-accent" />
           <span>
             {sortOrder === "latest"
               ? "Order: Latest First"
@@ -500,45 +489,17 @@ export function SuiseiConstellationTimeline({
 
       {/* Celestial Constellation Stage */}
       <div
-        className="relative overflow-hidden rounded-[22px] border border-[#1E66E0]/18 px-3 py-10 sm:px-6 sm:py-14 md:px-10 dark:border-[#E2C275]/18"
+        className="relative overflow-hidden rounded-[20px] border border-hairline px-3 py-10 sm:px-6 sm:py-14 md:px-10"
         style={{ background: "var(--suisei-stage-bg)" }}
       >
-        {/* Ambient Celestial Background Layer */}
+        {/* Crisp Astrolabe Hairline Grid (No blurred color orbs) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <div className="suisei-astrolabe absolute inset-0" />
-          <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#60A5FA]/18 blur-[95px] dark:bg-[#38BDF8]/12" />
-          <div className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-[#1E66E0]/12 blur-[110px] dark:bg-[#E2C275]/12" />
-          <div className="absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#E2C275]/16 blur-[100px] dark:bg-[#60A5FA]/10" />
-
-          {/* Orbiting Astrolabe Rings */}
-          <div className="suisei-orbit-spin absolute -top-28 -right-28 h-[340px] w-[340px] rounded-full border border-dashed border-[#1E66E0]/18 dark:border-[#E2C275]/15" />
-          <div className="absolute -bottom-32 -left-28 h-[320px] w-[320px] rounded-full border border-[#1E66E0]/12 dark:border-[#38BDF8]/12" />
-
-          {/* Drifting Translucent 4-Point Stars (Mirroring Anavafest .shadows) */}
-          {AMBIENT_STARS.map((star, idx) => (
-            <svg
-              className="suisei-drift absolute text-[#1E66E0]/12 dark:text-[#E2C275]/14"
-              height={star.size}
-              key={idx}
-              style={{
-                top: star.top,
-                left: "left" in star ? star.left : undefined,
-                right: "right" in star ? star.right : undefined,
-                animationDelay: star.delay,
-                transform: star.flip ? "scaleX(-1)" : undefined,
-              }}
-              viewBox="0 0 40 40"
-              width={star.size}
-            >
-              <path
-                d="M20 2 L23.5 16.5 L38 20 L23.5 23.5 L20 38 L16.5 23.5 L2 20 L16.5 16.5 Z"
-                fill="currentColor"
-              />
-            </svg>
-          ))}
+          <div className="absolute -top-28 -right-28 h-[340px] w-[340px] rounded-full border border-dashed border-accent-border" />
+          <div className="absolute -bottom-32 -left-28 h-[320px] w-[320px] rounded-full border border-hairline" />
         </div>
 
         {/* Measured Stage Container */}
@@ -553,17 +514,17 @@ export function SuiseiConstellationTimeline({
               width={geometry.width}
             >
               <path
-                className="fill-none stroke-[#1E66E0]/28 dark:stroke-[#E2C275]/26"
+                className="fill-none stroke-[var(--border-strong)]"
                 d={geometry.d}
                 ref={measurePathRef}
-                strokeDasharray="2 14"
+                strokeDasharray="2 12"
                 strokeLinecap="round"
-                strokeWidth={3.5}
+                strokeWidth={2.5}
               />
             </svg>
           )}
 
-          {/* 2. Dual-Translate Clipped Glowing Wake Trail (Exact Anavafest GPU Clipping) */}
+          {/* 2. Dual-Translate Clipped Crisp Constellation Wake Trail */}
           {geometry.d && geometry.width > 0 && (
             <div
               aria-hidden="true"
@@ -592,40 +553,22 @@ export function SuiseiConstellationTimeline({
                       y2={geometry.height}
                     >
                       <stop
-                        className="[stop-color:#1E66E0] dark:[stop-color:#E2C275]"
+                        style={{ stopColor: "var(--accent)" }}
                         offset="0%"
                       />
                       <stop
-                        className="[stop-color:#60A5FA] dark:[stop-color:#38BDF8]"
-                        offset="52%"
-                      />
-                      <stop
-                        className="[stop-color:#C99738] dark:[stop-color:#818CF8]"
+                        style={{ stopColor: "var(--suisei-secondary)" }}
                         offset="100%"
                       />
                     </linearGradient>
                   </defs>
-                  {/* Soft Outer Starlight Aura */}
                   <path
                     d={geometry.d}
                     fill="none"
-                    opacity={0.24}
+                    opacity={0.9}
                     stroke={`url(#${gradId})`}
                     strokeLinecap="round"
-                    strokeWidth={26}
-                    style={{ filter: "blur(5px)" }}
-                  />
-                  {/* Crisp Starlight Core */}
-                  <path
-                    d={geometry.d}
-                    fill="none"
-                    opacity={0.86}
-                    stroke={`url(#${gradId})`}
-                    strokeLinecap="round"
-                    strokeWidth={5.5}
-                    style={{
-                      filter: "drop-shadow(0 0 8px var(--suisei-glow-strong))",
-                    }}
+                    strokeWidth={3.5}
                   />
                 </svg>
               </div>
@@ -652,7 +595,7 @@ export function SuiseiConstellationTimeline({
                 ref={cometInnerRef}
               >
                 <svg
-                  className="suisei-bob h-full w-full overflow-visible drop-shadow-[0_6px_16px_var(--suisei-glow-strong)]"
+                  className="h-full w-full overflow-visible"
                   viewBox="0 0 80 80"
                 >
                   <defs>
@@ -664,62 +607,48 @@ export function SuiseiConstellationTimeline({
                       y2="90%"
                     >
                       <stop
-                        className="[stop-color:#1E66E0] dark:[stop-color:#FFF4CC]"
+                        style={{ stopColor: "var(--suisei-star)" }}
                         offset="0%"
                       />
                       <stop
-                        className="[stop-color:#60A5FA] dark:[stop-color:#E2C275]"
-                        offset="55%"
+                        style={{ stopColor: "var(--accent)" }}
+                        offset="60%"
                       />
                       <stop
-                        className="[stop-color:#E2C275] dark:[stop-color:#38BDF8]"
+                        style={{ stopColor: "var(--suisei-secondary)" }}
                         offset="100%"
                       />
                     </linearGradient>
                   </defs>
                   {/* Elliptical Orbit Ring */}
                   <ellipse
-                    className="stroke-[#1E66E0]/60 dark:stroke-[#38BDF8]/75"
+                    style={{ stroke: "var(--accent)" }}
+                    strokeOpacity={0.55}
                     cx="40"
                     cy="40"
                     fill="none"
                     rx="27"
                     ry="10"
                     strokeDasharray="4 3"
-                    strokeWidth="2"
+                    strokeWidth="1.75"
                     transform="rotate(-24 40 40)"
                   />
                   {/* 4-Point Faceted Suisei Star */}
                   <path
                     d="M40 8 L46.5 33.5 L72 40 L46.5 46.5 L40 72 L33.5 46.5 L8 40 L33.5 33.5 Z"
                     fill={`url(#${cometGradId})`}
-                    stroke="white"
-                    strokeOpacity="0.85"
+                    stroke="var(--bg-page)"
+                    strokeOpacity="0.9"
                     strokeWidth="1.5"
                   />
                   {/* Inner Diamond Core */}
                   <circle
-                    className="fill-white dark:fill-[#0B1224]"
+                    style={{ fill: "var(--bg-page)" }}
                     cx="40"
                     cy="40"
-                    r="5.5"
-                  />
-                  {/* Twin Orbiting Sparkles */}
-                  <circle
-                    className="fill-[#E2C275] dark:fill-[#38BDF8]"
-                    cx="63"
-                    cy="21"
-                    r="3.2"
-                  />
-                  <circle
-                    className="fill-[#1E66E0] dark:fill-[#FFF4CC]"
-                    cx="18"
-                    cy="59"
-                    r="2.4"
+                    r="5.2"
                   />
                 </svg>
-                {/* Pulsing Starlight Aura Shadow */}
-                <span className="suisei-halo-pulse absolute bottom-0 left-1/2 h-2.5 w-10 rounded-full bg-[#60A5FA]/55 blur-[3px] dark:bg-[#E2C275]/55" />
               </div>
             </div>
           )}
@@ -758,25 +687,25 @@ export function SuiseiConstellationTimeline({
                   >
                     <div
                       className={cn(
-                        "suisei-medallion relative flex size-[50px] items-center justify-center rounded-full border-2 bg-[#fdfbf7] p-1.5 shadow-md sm:size-[62px] lg:size-[72px]",
-                        "border-[#1E66E0]/35 dark:border-[#E2C275]/45"
+                        "suisei-medallion relative flex size-[50px] items-center justify-center rounded-full border-2 bg-[#fafcff] p-1.5 shadow-[var(--shadow-sm)] sm:size-[62px] lg:size-[72px]",
+                        "border-accent-border"
                       )}
                     >
                       {/* Outer Dashed Halo */}
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-[#1E66E0]/25 dark:border-[#38BDF8]/30"
+                        className="pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-accent-border"
                       />
                       {/* Top-Right Star Index Badge */}
-                      <span className="absolute -top-2 -right-1.5 z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-white/60 bg-[#1E66E0] px-1 font-mono text-[10px] font-semibold text-white shadow-sm tabular-nums dark:border-[#0B1224] dark:bg-[#E2C275] dark:text-[#0B1224]">
+                      <span className="absolute -top-2 -right-1.5 z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-page bg-accent px-1 font-mono text-[10px] font-medium text-accent-fg tabular-nums">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       {/* Bottom-Left 4-Point Glint */}
                       <span
                         aria-hidden="true"
-                        className="suisei-twinkle pointer-events-none absolute -bottom-1.5 -left-1 text-[12px] leading-none text-[#B8862D] dark:text-[#38BDF8]"
+                        className="pointer-events-none absolute -bottom-1.5 -left-1 text-accent"
                       >
-                        ✦
+                        <SuiseiStarMark size={10} />
                       </span>
 
                       <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full">
@@ -789,7 +718,7 @@ export function SuiseiConstellationTimeline({
                             src={exp.logo}
                           />
                         ) : (
-                          <span className="font-mono text-[13px] font-semibold text-[#101B3A] sm:text-[15px] lg:text-[17px]">
+                          <span className="font-mono text-[13px] font-semibold text-[#0a1026] sm:text-[15px] lg:text-[17px]">
                             {exp.monogram}
                           </span>
                         )}
@@ -797,7 +726,7 @@ export function SuiseiConstellationTimeline({
                     </div>
                   </div>
 
-                  {/* Opposite-Column Period Callout Pill on Desktop (strictly outside 41%–59% corridor) */}
+                  {/* Opposite-Column Period Callout Pill on Desktop */}
                   <div
                     className={cn(
                       "pointer-events-none absolute top-[54px] z-20 hidden lg:flex lg:w-[41%]",
@@ -806,19 +735,19 @@ export function SuiseiConstellationTimeline({
                         : "right-0 justify-start pl-3"
                     )}
                   >
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1E66E0]/20 bg-white/88 px-3 py-1 font-mono text-[11px] text-[#101B3A] shadow-xs backdrop-blur-sm dark:border-[#E2C275]/25 dark:bg-[#0D1529]/90 dark:text-[#E2C275]">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-hairline bg-card px-3 py-1 font-mono text-[11px] text-ink">
                       {exp.current && (
-                        <span className="size-1.5 rounded-full bg-[#1E66E0] animate-pulse dark:bg-[#38BDF8]" />
+                        <span className="size-1.5 rounded-full bg-positive" />
                       )}
                       <span>{exp.period}</span>
                     </span>
                   </div>
 
-                  {/* Horizontal Constellation Tether (Bridges medallion <-> active card without entering text) */}
+                  {/* Horizontal Constellation Tether */}
                   <div
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute z-10 h-px border-t border-dashed border-[#1E66E0]/28 dark:border-[#E2C275]/28",
+                      "pointer-events-none absolute z-10 h-px border-t border-dashed border-accent-border",
                       "top-[49px] left-[58px] w-[14px] sm:top-[63px] sm:left-[79px] sm:w-[17px] lg:w-auto",
                       isLeftMedallion
                         ? "lg:top-[68px] lg:left-[52.8%] lg:right-[41%]"
@@ -826,7 +755,7 @@ export function SuiseiConstellationTimeline({
                     )}
                   />
 
-                  {/* Milestone Detail Card (41% width on desktop -> strict clearance from central corridor) */}
+                  {/* Milestone Detail Card */}
                   <div
                     className={cn(
                       "relative z-20 ml-[72px] sm:ml-[96px] lg:ml-0 lg:w-[41%]",
@@ -835,24 +764,22 @@ export function SuiseiConstellationTimeline({
                   >
                     <article
                       className={cn(
-                        "suisei-card relative rounded-[18px] border p-5 backdrop-blur-md sm:p-6",
-                        "border-[#1E66E0]/18 bg-[var(--suisei-surface)] shadow-[0_14px_36px_-14px_rgba(30,102,224,0.16)]",
-                        "dark:border-[#E2C275]/20 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.65)]",
+                        "suisei-card relative rounded-[16px] border border-hairline bg-card p-5 shadow-[var(--shadow-sm)] sm:p-6",
                         isHighlighted &&
-                          "ring-2 ring-[#1E66E0] ring-offset-2 ring-offset-page dark:ring-[#E2C275]"
+                          "ring-2 ring-accent ring-offset-2 ring-offset-page"
                       )}
                     >
                       {/* Top Meta Row */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1E66E0]/20 bg-[#1E66E0]/8 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E66E0] dark:border-[#E2C275]/25 dark:bg-[#E2C275]/10 dark:text-[#E2C275]">
-                          <TrackIcon className="size-3" strokeWidth={1.7} />
+                        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                          <TrackIcon className="size-3" strokeWidth={1.6} />
                           <span>{TRACK_META[exp.track].label}</span>
                         </span>
 
                         <div className="flex items-center gap-2 font-mono text-[11.5px] text-muted lg:hidden">
                           {exp.current && (
-                            <span className="inline-flex items-center gap-1 text-[#1E66E0] dark:text-[#38BDF8]">
-                              <span className="size-1.5 rounded-full bg-current animate-pulse" />
+                            <span className="inline-flex items-center gap-1 text-positive">
+                              <span className="size-1.5 rounded-full bg-current" />
                               Current
                             </span>
                           )}
@@ -860,8 +787,8 @@ export function SuiseiConstellationTimeline({
                         </div>
 
                         {exp.current && (
-                          <span className="hidden items-center gap-1.5 font-mono text-[11px] text-[#1E66E0] lg:inline-flex dark:text-[#38BDF8]">
-                            <span className="size-1.5 rounded-full bg-current animate-pulse" />
+                          <span className="hidden items-center gap-1.5 font-mono text-[11px] text-positive lg:inline-flex">
+                            <span className="size-1.5 rounded-full bg-current" />
                             Active Role
                           </span>
                         )}
@@ -869,7 +796,7 @@ export function SuiseiConstellationTimeline({
 
                       {/* Title & Organization */}
                       <div className="mt-3 space-y-1">
-                        <h3 className="font-serif text-[19px] leading-snug font-medium text-ink sm:text-[21px]">
+                        <h3 className="font-display text-[19px] leading-snug font-medium text-ink sm:text-[21px]">
                           {exp.role}
                         </h3>
                         <p className="text-[13.5px] font-medium text-secondary">
@@ -877,17 +804,20 @@ export function SuiseiConstellationTimeline({
                         </p>
                       </div>
 
-                      {/* Highlight Metric Pill */}
+                      {/* Highlight Metric Strip */}
                       {exp.highlightMetric && (
-                        <div className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-[8px] border border-[#1E66E0]/16 bg-[#1E66E0]/6 px-2.5 py-1 font-mono text-[11px] text-[#101B3A] dark:border-[#38BDF8]/25 dark:bg-[#38BDF8]/10 dark:text-[#E0F2FE]">
-                          <Sparkles className="size-3 shrink-0 text-[#B8862D] dark:text-[#E2C275]" />
+                        <div className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-[8px] border border-hairline bg-raised px-2.5 py-1 font-mono text-[11px] text-ink">
+                          <SuiseiStarMark
+                            size={11}
+                            className="shrink-0 text-accent"
+                          />
                           <span className="truncate sm:whitespace-normal">
                             {exp.highlightMetric}
                           </span>
                         </div>
                       )}
 
-                      {/* Key Bullet Points with Suisei ✦ Star Markers */}
+                      {/* Key Bullet Points */}
                       <ul className="mt-4 space-y-2.5 border-t border-hairline pt-3.5 text-[13.5px] leading-[1.6] text-secondary">
                         {exp.points.map((pt, pointIdx) => (
                           <li
@@ -897,14 +827,14 @@ export function SuiseiConstellationTimeline({
                             {pointIdx < exp.points.length - 1 && (
                               <span
                                 aria-hidden="true"
-                                className="absolute top-4 bottom-[-10px] left-[4.5px] w-px bg-gradient-to-b from-[#1E66E0]/30 to-transparent dark:from-[#E2C275]/35"
+                                className="absolute top-4 bottom-[-10px] left-[4.5px] w-px bg-hairline"
                               />
                             )}
                             <span
                               aria-hidden="true"
-                              className="relative z-10 mt-0.5 shrink-0 text-[11px] leading-none text-[#1E66E0] dark:text-[#E2C275]"
+                              className="relative z-10 mt-1 shrink-0 text-accent"
                             >
-                              ✦
+                              <SuiseiStarMark size={9} />
                             </span>
                             <span>{pt}</span>
                           </li>
@@ -919,17 +849,17 @@ export function SuiseiConstellationTimeline({
         </div>
       </div>
 
-      {/* Floating Desktop Constellation Progress Rail (Visible while section is in view) */}
+      {/* Floating Desktop Constellation Progress Rail */}
       <nav
         aria-label="Timeline constellation quick jump"
         className={cn(
-          "fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 transition-all duration-300 xl:flex",
+          "fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 transition-[transform,opacity] duration-300 xl:flex",
           sectionInView && visibleItems.length > 1
             ? "opacity-100 translate-x-0 pointer-events-auto"
             : "opacity-0 translate-x-4 pointer-events-none"
         )}
       >
-        <div className="flex flex-col items-center gap-2 rounded-full border border-[#1E66E0]/20 bg-white/80 px-2 py-3 shadow-md backdrop-blur-md dark:border-[#E2C275]/25 dark:bg-[#0D1529]/85">
+        <div className="flex flex-col items-center gap-2 rounded-full border border-hairline bg-card px-2 py-3 shadow-[var(--shadow-sm)]">
           {visibleItems.map((exp, idx) => {
             const isActive = idx === activeRailIdx;
             const isPassed = idx < activeRailIdx;
@@ -941,17 +871,17 @@ export function SuiseiConstellationTimeline({
                 onClick={() => jumpToMilestone(exp.id)}
                 type="button"
               >
-                <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-md border border-[#1E66E0]/20 bg-white/95 px-2 py-0.5 font-mono text-[10.5px] text-[#101B3A] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 dark:border-[#E2C275]/25 dark:bg-[#0B1224]/95 dark:text-[#FFF4CC]">
+                <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-[6px] border border-hairline bg-card px-2 py-0.5 font-mono text-[10.5px] text-ink opacity-0 shadow-[var(--shadow-sm)] transition-opacity group-hover:opacity-100">
                   {String(idx + 1).padStart(2, "0")} · {exp.shortOrg}
                 </span>
                 <span
                   className={cn(
-                    "block rounded-full transition-all duration-200",
+                    "block rounded-full transition-colors duration-200",
                     isActive
-                      ? "size-2.5 bg-[#1E66E0] shadow-[0_0_10px_rgba(30,102,224,0.85)] dark:bg-[#E2C275] dark:shadow-[0_0_10px_rgba(226,194,117,0.9)]"
+                      ? "size-2.5 bg-accent"
                       : isPassed
-                        ? "size-1.5 bg-[#60A5FA] dark:bg-[#38BDF8]"
-                        : "size-1.5 bg-zinc-300 group-hover:bg-[#1E66E0]/60 dark:bg-zinc-600 dark:group-hover:bg-[#E2C275]/70"
+                        ? "size-1.5 bg-accent/60"
+                        : "size-1.5 bg-strong group-hover:bg-accent/70"
                   )}
                 />
               </button>

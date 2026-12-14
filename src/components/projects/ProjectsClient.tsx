@@ -9,13 +9,13 @@ import {
   ExternalLink,
   RotateCcw,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { getPortfolioStats } from "@/data/stats";
 import type { DomainTag, Project, ProjectCategory } from "@/data/types";
 import IndexListCarousel from "@/components/ui/index-list-carousel";
 import ImageGallery from "@/components/ui/image-gallery";
+import { SuiseiStarMark } from "@/components/ui/suisei-star-mark";
 
 const INITIAL_ARCHIVE_COUNT = 12;
 const LOAD_MORE_STEP = 12;
@@ -178,9 +178,9 @@ export default function ProjectsClient() {
           <span className="font-mono text-[12px] text-muted block">
             03 / Projects &amp; Systems
           </span>
-          <h1 className="font-serif text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
+          <h1 className="font-display text-[36px] md:text-[52px] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
             Engineered systems &amp;{" "}
-            <span className="italic font-normal text-secondary">
+            <span className="font-normal text-secondary">
               research archive
             </span>
           </h1>
@@ -218,10 +218,10 @@ export default function ProjectsClient() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="font-mono text-[12px] text-accent inline-flex items-center gap-1.5">
-              <Sparkles size={13} strokeWidth={1.6} />
+              <SuiseiStarMark size={12} className="text-accent shrink-0" />
               <span>01 · Flagship Showcase ({flagships.length})</span>
             </span>
-            <h2 className="font-serif text-[28px] md:text-[34px] font-medium text-ink leading-tight">
+            <h2 className="font-display text-[28px] md:text-[34px] font-medium text-ink leading-tight">
               Selected engineering &amp; winning work
             </h2>
             <p className="text-[14px] text-secondary max-w-2xl">
@@ -259,7 +259,7 @@ export default function ProjectsClient() {
             <span className="font-mono text-[12px] text-muted block">
               02 · Filterable Archive
             </span>
-            <h2 className="font-serif text-[28px] md:text-[34px] font-medium text-ink leading-tight">
+            <h2 className="font-display text-[28px] md:text-[34px] font-medium text-ink leading-tight">
               All competitions, tooling &amp; academic capstones
             </h2>
             <p className="text-[14px] text-secondary max-w-2xl">
@@ -289,7 +289,7 @@ export default function ProjectsClient() {
                   setSearch(e.target.value);
                   setVisibleCount(INITIAL_ARCHIVE_COUNT);
                 }}
-                placeholder="Search title, stack, event, or host..."
+                placeholder="Search title, stack, or event"
                 aria-label="Search projects"
                 className="w-full h-10 pl-9 pr-3 rounded-[8px] bg-page border border-hairline focus:border-accent text-[13.5px] text-ink placeholder:text-muted outline-none"
               />
@@ -510,7 +510,7 @@ export default function ProjectsClient() {
       {/* Bottom CTA */}
       <section className="pt-10 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-[24px] md:text-[28px] font-medium text-ink">
+          <h2 className="font-display text-[24px] md:text-[28px] font-medium text-ink">
             Want the full methodology or code walkthrough?
           </h2>
           <p className="text-[14px] text-secondary mt-1">

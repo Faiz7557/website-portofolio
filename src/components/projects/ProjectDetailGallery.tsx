@@ -122,7 +122,7 @@ export default function ProjectDetailGallery({
                           "absolute top-3 left-3 px-2 py-0.5 rounded-[6px] font-mono text-[11px] tabular-nums backdrop-blur-sm border transition-colors",
                           isActive
                             ? "bg-page/90 border-hairline text-ink font-medium"
-                            : "bg-[#12100e]/75 border-white/15 text-[#f5f0e6]"
+                            : "bg-[#0a1026]/80 border-white/15 text-[#f8f6ee]"
                         )}
                       >
                         0{idx + 1}
@@ -131,7 +131,7 @@ export default function ProjectDetailGallery({
                       {!isActive && (
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 bg-[#12100e]/25 hover:bg-[#12100e]/10 transition-colors duration-200"
+                          className="absolute inset-0 bg-[#0a1026]/25 hover:bg-[#0a1026]/10 transition-colors duration-200"
                         />
                       )}
                     </button>
@@ -170,7 +170,7 @@ export default function ProjectDetailGallery({
                       onClick={() => setActiveIdx(idx)}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "relative aspect-[16/10] rounded-[8px] overflow-hidden border bg-raised cursor-pointer transition-all",
+                        "relative aspect-[16/10] rounded-[8px] overflow-hidden border bg-raised cursor-pointer transition-[opacity,border-color]",
                         isActive
                           ? "border-accent ring-2 ring-accent/30"
                           : "border-hairline opacity-75 hover:opacity-100"
@@ -183,7 +183,7 @@ export default function ProjectDetailGallery({
                         sizes="140px"
                         className="object-cover object-top"
                       />
-                      <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-[4px] bg-[#12100e]/80 font-mono text-[10px] text-[#f5f0e6] tabular-nums">
+                      <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-[4px] bg-[#0a1026]/85 font-mono text-[10px] text-[#f8f6ee] tabular-nums">
                         0{idx + 1}
                       </span>
                     </button>
@@ -292,7 +292,7 @@ export default function ProjectDetailGallery({
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.alt}
-                className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-[10px] border border-white/15 bg-[#161513]"
+                className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-[10px] border border-white/15 bg-[#0a1026]"
               />
 
               {galleryItems.length > 1 && (
