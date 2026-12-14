@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TechLogoGroup } from "@/components/ui/tech-logo";
 import { cn } from "@/lib/utils";
 import type { ImageFitMode, Project } from "@/data/types";
 
@@ -11,6 +12,7 @@ export interface ProjectVisualProps {
   imageFitOverride?: ImageFitMode;
   fillContainer?: boolean;
   className?: string;
+  onImageLoad?: (dims: { width: number; height: number }) => void;
 }
 
 export default function ProjectVisual({
@@ -22,6 +24,7 @@ export default function ProjectVisual({
   imageFitOverride,
   fillContainer = false,
   className,
+  onImageLoad,
 }: ProjectVisualProps) {
   const frameClass = fillContainer
     ? "absolute inset-0 w-full h-full"
@@ -78,6 +81,15 @@ export default function ProjectVisual({
                 fill
                 priority={priority}
                 sizes={sizes}
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (img.naturalWidth && img.naturalHeight) {
+                    onImageLoad?.({
+                      width: img.naturalWidth,
+                      height: img.naturalHeight,
+                    });
+                  }
+                }}
                 className="object-contain object-center drop-shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </div>
@@ -212,9 +224,10 @@ export default function ProjectVisual({
             {project.techStack.slice(0, isStage ? 4 : 3).map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded-[5px] bg-card border border-hairline font-mono text-[10.5px] text-secondary"
+                className="px-2 py-0.5 rounded-[5px] bg-card border border-hairline font-mono text-[10.5px] text-secondary inline-flex items-center gap-1.5"
               >
-                {tag}
+                <TechLogoGroup text={tag} size={12} max={2} />
+                <span>{tag}</span>
               </span>
             ))}
           </div>

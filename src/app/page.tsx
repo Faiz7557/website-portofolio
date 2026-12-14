@@ -6,19 +6,11 @@ import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { getPortfolioStats } from "@/data/stats";
 
-const HOME_FLAGSHIP_SLUGS = [
-  "spil-maritime-drl",
-  "caliber-sparekit-plantpulse",
-  "airnav-aviation-analytics",
-  "poisson-tabat-peatland",
-  "dataquest-sejiwa-plus",
-] as const;
-
 export default function Home() {
   const stats = getPortfolioStats();
-  const homeFlagships = HOME_FLAGSHIP_SLUGS.map((slug) =>
-    PROJECTS.find((p) => p.slug === slug)
-  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const flagships = PROJECTS.filter((p) => p.tier === "flagship").sort(
+    (a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99)
+  );
 
   const indexLinks = [
     {
@@ -51,14 +43,14 @@ export default function Home() {
     <div className="w-full min-w-0">
       <OrbitHero ringSeconds={52} />
 
-      {/* Selected Flagships Index Carousel + Compact Site Directory */}
+      {/* Flagship Showcase (All 12 Categorized) + Compact Site Directory */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 border-t border-hairline space-y-14">
         <div className="space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="font-mono text-[12px] text-accent inline-flex items-center gap-1.5">
                 <Sparkles size={13} strokeWidth={1.6} />
-                <span>02 · Selected Flagships</span>
+                <span>02 · Flagship Showcase ({flagships.length})</span>
               </span>
               <h2 className="font-serif text-[28px] md:text-[36px] font-medium text-ink leading-tight tracking-[-0.02em]">
                 Lead engineering &amp;{" "}
@@ -69,20 +61,22 @@ export default function Home() {
             </div>
 
             <Link
-              href="/projects"
+              href="/projects#full-archive"
               className="h-9 px-4 rounded-[8px] bg-card border border-hairline hover:border-strong text-[13px] font-medium text-ink inline-flex items-center gap-1.5 w-fit transition-colors duration-150 shrink-0"
             >
-              <span>Explore all {stats.flagshipCount} flagships</span>
+              <span>Browse full archive ({stats.totalProjects})</span>
               <ArrowRight size={14} strokeWidth={1.5} className="text-muted" />
             </Link>
           </div>
 
           <IndexListCarousel
-            projects={homeFlagships}
-            label="Selected Works"
-            mode="compact"
+            projects={flagships}
+            label="Flagship Index"
+            mode="full"
+            showCategoryFilter
+            groupByCategory
             autoplay={6000}
-            ariaLabel="Selected flagship projects carousel"
+            ariaLabel="Flagship projects showcase"
           />
         </div>
 

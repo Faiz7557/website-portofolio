@@ -1,27 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  BarChart2,
-  Briefcase,
-  Camera,
-  Check,
-  Code2,
-  Copy,
-  Mail,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { TechLogo, type TechIconId } from "@/components/ui/tech-logo";
 import { PROFILE } from "@/data/profile";
 
-const ICON_MAP = {
-  Email: Mail,
-  LinkedIn: Briefcase,
-  GitHub: Code2,
-  Kaggle: BarChart2,
-  WhatsApp: MessageCircle,
-  Instagram: Camera,
-} as const;
+const BRAND_LOGO_MAP: Partial<Record<string, TechIconId>> = {
+  LinkedIn: "linkedin",
+  GitHub: "github",
+  Kaggle: "kaggle",
+  WhatsApp: "whatsapp",
+  Instagram: "instagram",
+};
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -86,8 +76,7 @@ export default function Contact() {
         className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
       >
         {PROFILE.channels.map((item) => {
-          const Icon =
-            ICON_MAP[item.name as keyof typeof ICON_MAP] ?? Mail;
+          const brandId = BRAND_LOGO_MAP[item.name];
           return (
             <a
               key={item.name}
@@ -98,7 +87,11 @@ export default function Contact() {
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <span className="w-9 h-9 rounded-[8px] bg-raised border border-hairline text-secondary group-hover:text-ink inline-flex items-center justify-center shrink-0 transition-colors duration-150">
-                  <Icon size={16} strokeWidth={1.5} />
+                  {brandId ? (
+                    <TechLogo id={brandId} size={18} />
+                  ) : (
+                    <Mail size={16} strokeWidth={1.5} />
+                  )}
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15px] font-medium text-ink">

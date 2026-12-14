@@ -45,23 +45,23 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/AI-SPIL/SPIL-GAME",
     },
-    coverImage: "/projects/spil-game-iso.webp",
+    coverImage: "/projects/spil-game-fleet.webp",
     imageFit: "cover-top",
     gallery: [
       {
+        src: "/projects/spil-game-fleet.webp",
+        alt: "SPIL Game bayplan workspace and 4-corridor fleet controls",
+        caption: "Bayplan workspace, cargo offers & 4-corridor fleet controls",
+      },
+      {
         src: "/projects/spil-game-iso.webp",
-        alt: "SPIL Game isometric corridor simulation view",
-        caption: "Isometric 4-corridor maritime network view (1440px audit)",
+        alt: "SPIL Game Bay-Row-Tier coordinate guide",
+        caption: "Bay-Row-Tier coordinate guide & corridor reference",
       },
       {
         src: "/projects/spil-game-analytics.webp",
-        alt: "SPIL Game revenue and utilization analytics panel",
-        caption: "Corridor margin, load factor, and episode telemetry",
-      },
-      {
-        src: "/projects/spil-game-fleet.webp",
-        alt: "SPIL Game fleet allocation management screen",
-        caption: "Fleet deployment and pricing controls",
+        alt: "SPIL Game decision evaluation and revenue telemetry",
+        caption: "Decision evaluation, revenue & penalty telemetry",
       },
     ],
   },

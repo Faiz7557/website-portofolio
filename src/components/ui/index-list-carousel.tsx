@@ -5,26 +5,37 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
   Pause,
   Play,
 } from "lucide-react";
-import ProjectVisual from "@/components/projects/ProjectVisual";
+import FlagshipInteractiveStage from "@/components/projects/FlagshipInteractiveStage";
+import { TechLogoGroup } from "@/components/ui/tech-logo";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/data/types";
+import type { Project, ProjectCategory } from "@/data/types";
 
 export interface IndexListCarouselProps {
   projects: Project[];
   label?: string;
   mode?: "full" | "compact";
+  /** Render category filter pills above the index + preview stage. */
+  showCategoryFilter?: boolean;
+  /** Group rows by category order with section dividers when viewing "All". */
+  groupByCategory?: boolean;
   /** ms per row; 0 turns autoplay off. Default 6000. */
   autoplay?: number;
   onChange?: (index: number) => void;
   className?: string;
   ariaLabel?: string;
 }
+
+const CATEGORY_ORDER: ProjectCategory[] = [
+  "Industry & Thesis",
+  "Competition",
+  "Teaching",
+  "Tooling",
+  "Academic",
+];
 
 export function wrap(i: number, n: number): number {
   return n ? ((i % n) + n) % n : 0;
@@ -109,22 +120,103 @@ export function IndexListCarousel({
   projects,
   label = "Index",
   mode = "full",
+  showCategoryFilter = false,
+  groupByCategory = false,
   autoplay = 6000,
   onChange,
   className,
   ariaLabel = "Flagship projects carousel",
 }: IndexListCarouselProps) {
-  const n = projects.length;
+  const orderedProjects = React.useMemo(() => {
+    if (!groupByCategory) return projects;
+    const rank = (cat: ProjectCategory) => {
+      const idx = CATEGORY_ORDER.indexOf(cat);
+      return idx === -1 ? 99 : idx;
+    };
+    return projects
+      .map((project, originalIdx) => ({ project, originalIdx }))
+      .sort((a, b) => {
+        const ra = rank(a.project.category);
+        const rb = rank(b.project.category);
+        if (ra !== rb) return ra - rb;
+        return a.originalIdx - b.originalIdx;
+      })
+      .map((entry) => entry.project);
+  }, [projects, groupByCategory]);
+
+  const categoryOptions = React.useMemo(() => {
+    const counts = new Map<ProjectCategory, number>();
+    for (const p of orderedProjects) {
+      counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    }
+    return CATEGORY_ORDER.filter((cat) => (counts.get(cat) ?? 0) > 0).map(
+      (cat) => ({
+        category: cat,
+        count: counts.get(cat) ?? 0,
+      })
+    );
+  }, [orderedProjects]);
+
+  const [activeCategory, setActiveCategory] = React.useState<
+    "All" | ProjectCategory
+  >("All");
+
+  const visibleProjects = React.useMemo(() => {
+    if (activeCategory === "All") return orderedProjects;
+    return orderedProjects.filter((p) => p.category === activeCategory);
+  }, [orderedProjects, activeCategory]);
+
+  const groupedSections = React.useMemo(() => {
+    const showHeaders = groupByCategory && activeCategory === "All";
+    if (!showHeaders) {
+      return [
+        {
+          category: null as ProjectCategory | null,
+          items: visibleProjects.map((project, flatIndex) => ({
+            project,
+            flatIndex,
+          })),
+        },
+      ];
+    }
+
+    const sections: {
+      category: ProjectCategory | null;
+      items: { project: Project; flatIndex: number }[];
+    }[] = [];
+
+    visibleProjects.forEach((project, flatIndex) => {
+      const last = sections[sections.length - 1];
+      if (last && last.category === project.category) {
+        last.items.push({ project, flatIndex });
+      } else {
+        sections.push({
+          category: project.category,
+          items: [{ project, flatIndex }],
+        });
+      }
+    });
+
+    return sections;
+  }, [visibleProjects, groupByCategory, activeCategory]);
+
+  const n = visibleProjects.length;
   const [state, setState] = React.useState({ active: 0, previous: -1 });
   const [isPaused, setIsPaused] = React.useState(false);
 
   const rootRef = React.useRef<HTMLDivElement>(null);
   const pointerInside = React.useRef(false);
   const focusInside = React.useRef(false);
+  const stageHold = React.useRef(false);
   const lastTouch = React.useRef(0);
 
+  const handleHoldAutoplay = React.useCallback((hold: boolean) => {
+    stageHold.current = hold;
+  }, []);
+
   const active = wrap(state.active, n);
-  const previous = state.previous >= 0 && state.previous < n ? state.previous : -1;
+  const previous =
+    state.previous >= 0 && state.previous < n ? state.previous : -1;
 
   const show = React.useCallback(
     (nextIndex: number) => {
@@ -164,6 +256,7 @@ export function IndexListCarousel({
         document.hidden ||
         pointerInside.current ||
         focusInside.current ||
+        stageHold.current ||
         performance.now() - lastTouch.current < autoplay
       ) {
         return;
@@ -180,8 +273,14 @@ export function IndexListCarousel({
     };
   }, [autoplay, isPaused, n]);
 
-  const touch = () => {
+  const touch = React.useCallback(() => {
     lastTouch.current = performance.now();
+  }, []);
+
+  const handleCategorySelect = (cat: "All" | ProjectCategory) => {
+    touch();
+    setActiveCategory(cat);
+    setState({ active: 0, previous: -1 });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -197,7 +296,7 @@ export function IndexListCarousel({
 
   if (n === 0) return null;
 
-  const current = projects[active];
+  const current = visibleProjects[active];
   const isCompact = mode === "compact";
 
   return (
@@ -228,6 +327,65 @@ export function IndexListCarousel({
       )}
     >
       <style>{INDEX_LIST_CSS}</style>
+
+      {/* Category Filter Pills (placed above the split grid for clean desktop/mobile alignment) */}
+      {showCategoryFilter && categoryOptions.length > 1 && (
+        <div
+          role="group"
+          aria-label="Filter flagship projects by category"
+          className="mb-5 flex flex-wrap items-center gap-1.5"
+        >
+          <button
+            type="button"
+            aria-pressed={activeCategory === "All"}
+            onClick={() => handleCategorySelect("All")}
+            className={cn(
+              "h-8 px-3 rounded-[7px] text-[12.5px] inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer",
+              activeCategory === "All"
+                ? "bg-ink text-page font-medium"
+                : "bg-card border border-hairline text-secondary hover:text-ink hover:bg-raised"
+            )}
+          >
+            <span>All</span>
+            <span
+              className={cn(
+                "font-mono text-[11px] tabular-nums",
+                activeCategory === "All" ? "text-page/75" : "text-muted"
+              )}
+            >
+              {orderedProjects.length}
+            </span>
+          </button>
+
+          {categoryOptions.map(({ category, count }) => {
+            const isSelected = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => handleCategorySelect(category)}
+                className={cn(
+                  "h-8 px-3 rounded-[7px] text-[12.5px] inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer",
+                  isSelected
+                    ? "bg-ink text-page font-medium"
+                    : "bg-card border border-hairline text-secondary hover:text-ink hover:bg-raised"
+                )}
+              >
+                <span>{category}</span>
+                <span
+                  className={cn(
+                    "font-mono text-[11px] tabular-nums",
+                    isSelected ? "text-page/75" : "text-muted"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(320px,43%)_1fr] lg:items-start gap-8 xl:gap-12">
         {/* Typographic Index Column (second on mobile, left on desktop) */}
@@ -269,178 +427,147 @@ export function IndexListCarousel({
             )}
           </div>
 
-          <div className="divide-y divide-hairline border-b border-hairline">
-            {projects.map((project, i) => {
-              const isActive = i === active;
-              const displayTitle = project.shortTitle ?? project.title;
+          <div className="border-b border-hairline">
+            {groupedSections.map((section) => (
+              <div key={section.category ?? "flat"}>
+                {section.category && (
+                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-raised/55 border-b border-hairline font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                    <span>{section.category}</span>
+                    <span className="tabular-nums">
+                      {pad2(section.items.length)}
+                    </span>
+                  </div>
+                )}
 
-              return (
-                <div
-                  key={project.slug}
-                  data-on={isActive ? "1" : "0"}
-                  className={cn(
-                    "il-row relative transition-[padding,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                    isActive
-                      ? "pl-3.5 border-l-2 border-l-accent bg-card/60"
-                      : "pl-0 border-l-2 border-l-transparent hover:bg-raised/40"
-                  )}
-                >
-                  <button
-                    type="button"
-                    aria-current={isActive ? "true" : undefined}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === "mouse") show(i);
-                    }}
-                    onFocus={() => show(i)}
-                    onClick={() => {
-                      touch();
-                      show(i);
-                    }}
-                    className={cn(
-                      "w-full text-left flex items-baseline justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
-                      isCompact ? "py-3.5 pr-2" : "py-2.5 pr-2"
-                    )}
-                  >
-                    <div className="flex items-baseline gap-3 min-w-0 flex-1">
-                      <span
+                <div className="divide-y divide-hairline">
+                  {section.items.map(({ project, flatIndex }) => {
+                    const isActive = flatIndex === active;
+                    const displayTitle = project.shortTitle ?? project.title;
+
+                    return (
+                      <div
+                        key={project.slug}
+                        data-on={isActive ? "1" : "0"}
                         className={cn(
-                          "font-mono text-[11px] tabular-nums shrink-0 transition-colors duration-200",
-                          isActive ? "text-accent font-medium" : "text-muted"
-                        )}
-                      >
-                        {pad2(i + 1)}
-                      </span>
-                      <span
-                        className={cn(
-                          "font-serif tracking-[-0.015em] leading-[1.2] transition-colors duration-200 truncate",
-                          isCompact
-                            ? "text-[21px] xl:text-[26px]"
-                            : "text-[18px] xl:text-[21px]",
+                          "il-row relative transition-[padding,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                           isActive
-                            ? "text-ink font-medium"
-                            : "text-secondary/70 hover:text-ink"
+                            ? "pl-3.5 border-l-2 border-l-accent bg-card/60"
+                            : "pl-0 border-l-2 border-l-transparent hover:bg-raised/40"
                         )}
                       >
-                        {displayTitle}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      {project.award && (
-                        <span
-                          title={`${project.award.placement} · ${project.award.event}`}
+                        <button
+                          type="button"
+                          aria-current={isActive ? "true" : undefined}
+                          onPointerEnter={(e) => {
+                            if (e.pointerType === "mouse") show(flatIndex);
+                          }}
+                          onFocus={() => show(flatIndex)}
+                          onClick={() => {
+                            touch();
+                            show(flatIndex);
+                          }}
                           className={cn(
-                            "w-1.5 h-1.5 rounded-full transition-opacity",
-                            isActive
-                              ? "bg-accent opacity-100"
-                              : "bg-accent/55 opacity-80"
+                            "w-full text-left flex items-baseline justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+                            isCompact ? "py-3 pr-2" : "py-2 pr-2"
                           )}
-                        />
-                      )}
-                      <span className="font-mono text-[11px] text-muted tabular-nums">
-                        {project.year}
-                      </span>
-                    </div>
-                  </button>
-
-                  <div className="il-more">
-                    <div className="il-more-inner">
-                      <div className="pl-[26px] pr-2 pb-3 pt-0.5 space-y-2">
-                        <p className="text-[12.5px] leading-[1.45] text-secondary line-clamp-2">
-                          {project.subtitle}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3">
-                          <Link
-                            href={`/projects/${project.slug}`}
-                            tabIndex={isActive ? 0 : -1}
-                            className="inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:underline"
-                          >
-                            <span>Open case study</span>
-                            <ArrowRight size={12} strokeWidth={1.7} />
-                          </Link>
-                          {project.award && (
-                            <span className="font-mono text-[11px] text-muted truncate">
-                              {project.award.placement} · {project.award.event}
+                        >
+                          <div className="flex items-baseline gap-3 min-w-0 flex-1">
+                            <span
+                              className={cn(
+                                "font-mono text-[11px] tabular-nums shrink-0 transition-colors duration-200",
+                                isActive
+                                  ? "text-accent font-medium"
+                                  : "text-muted"
+                              )}
+                            >
+                              {pad2(flatIndex + 1)}
                             </span>
-                          )}
+                            <span
+                              className={cn(
+                                "font-serif tracking-[-0.015em] leading-[1.2] transition-colors duration-200 truncate",
+                                isCompact
+                                  ? "text-[21px] xl:text-[25px]"
+                                  : "text-[17.5px] xl:text-[20px]",
+                                isActive
+                                  ? "text-ink font-medium"
+                                  : "text-secondary/75 hover:text-ink"
+                              )}
+                            >
+                              {displayTitle}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            {project.award && (
+                              <span
+                                title={`${project.award.placement} · ${project.award.event}`}
+                                className={cn(
+                                  "w-1.5 h-1.5 rounded-full transition-opacity",
+                                  isActive
+                                    ? "bg-accent opacity-100"
+                                    : "bg-accent/55 opacity-80"
+                                )}
+                              />
+                            )}
+                            <span className="font-mono text-[11px] text-muted tabular-nums">
+                              {project.year}
+                            </span>
+                          </div>
+                        </button>
+
+                        <div className="il-more">
+                          <div className="il-more-inner">
+                            <div className="pl-[26px] pr-2 pb-2.5 pt-0.5 space-y-1.5">
+                              <p className="text-[12.5px] leading-[1.45] text-secondary line-clamp-2">
+                                {project.subtitle}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <Link
+                                  href={`/projects/${project.slug}`}
+                                  tabIndex={isActive ? 0 : -1}
+                                  className="inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:underline"
+                                >
+                                  <span>Open case study</span>
+                                  <ArrowRight size={12} strokeWidth={1.7} />
+                                </Link>
+                                {project.award && (
+                                  <span className="font-mono text-[11px] text-muted truncate">
+                                    {project.award.placement} ·{" "}
+                                    {project.award.event}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Sticky Preview Visual + Dossier Column (first on mobile, right on desktop) */}
+        {/* Sticky Interactive Preview Stage + Dossier Column (first on mobile, right on desktop) */}
         <div className="order-1 lg:order-2 lg:sticky lg:top-24 min-w-0 space-y-4">
-          {/* Directional Clip-Path Wipe Stage */}
-          <div className="group relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-hairline bg-raised shadow-[var(--shadow-sm)]">
-            {projects.map((project, i) => (
-              <div
-                key={project.slug}
-                data-l={layerOf(i, active, previous)}
-                aria-hidden={i !== active}
-                className="il-pane-slide"
-              >
-                <ProjectVisual
-                  project={project}
-                  fillContainer
-                  variant="stage"
-                  priority={i === 0}
-                  sizes="(max-width: 1024px) 100vw, 640px"
-                />
-              </div>
-            ))}
-
-            <Link
-              href={`/projects/${current.slug}`}
-              aria-label={`Open case study: ${current.title}`}
-              className="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-            />
-
-            {/* Top-left subtle counter chip & Mobile prev/next controls */}
-            <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2">
-              <span className="px-2.5 py-1 rounded-[6px] bg-page/85 backdrop-blur-sm border border-hairline font-mono text-[11px] text-ink tabular-nums">
-                {pad2(active + 1)} / {pad2(n)} · {current.category}
-              </span>
-
-              {n > 1 && (
-                <div className="pointer-events-auto flex items-center gap-1 lg:hidden">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      touch();
-                      show(active - 1);
-                    }}
-                    aria-label="Previous flagship project"
-                    className="w-8 h-8 rounded-[7px] bg-page/90 backdrop-blur-sm border border-hairline text-ink inline-flex items-center justify-center cursor-pointer"
-                  >
-                    <ChevronLeft size={15} strokeWidth={1.7} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      touch();
-                      show(active + 1);
-                    }}
-                    aria-label="Next flagship project"
-                    className="w-8 h-8 rounded-[7px] bg-page/90 backdrop-blur-sm border border-hairline text-ink inline-flex items-center justify-center cursor-pointer"
-                  >
-                    <ChevronRight size={15} strokeWidth={1.7} />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
+          <FlagshipInteractiveStage
+            projects={visibleProjects}
+            active={active}
+            previous={previous}
+            layerOf={layerOf}
+            pad2={pad2}
+            onStep={(delta) => show(active + delta)}
+            onInteract={touch}
+            onHoldAutoplay={handleHoldAutoplay}
+          />
 
           {/* Active Project Dossier Card */}
           <div className="rounded-[14px] bg-card border border-hairline p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono">
-              <span className="text-muted">{current.period}</span>
+              <span className="text-muted">
+                {current.category} · {current.period}
+              </span>
               {current.award && (
                 <span className="inline-flex items-center gap-1.5 text-accent font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
@@ -486,9 +613,10 @@ export function IndexListCarousel({
               {current.techStack.slice(0, 5).map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 rounded-[6px] bg-page border border-hairline font-mono text-[11px] text-secondary"
+                  className="px-2 py-0.5 rounded-[6px] bg-page border border-hairline font-mono text-[11px] text-secondary inline-flex items-center gap-1.5"
                 >
-                  {tag}
+                  <TechLogoGroup text={tag} size={13} max={2} />
+                  <span>{tag}</span>
                 </span>
               ))}
             </div>

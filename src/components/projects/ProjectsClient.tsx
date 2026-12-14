@@ -242,6 +242,8 @@ export default function ProjectsClient() {
           projects={flagships}
           label="Flagship Index"
           mode="full"
+          showCategoryFilter
+          groupByCategory
           autoplay={6000}
           ariaLabel="Flagship projects showcase"
         />

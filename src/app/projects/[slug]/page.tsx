@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import ProjectDetailGallery from "@/components/projects/ProjectDetailGallery";
+import { TechLogoGroup } from "@/components/ui/tech-logo";
 import { PROJECTS } from "@/data/projects";
 import { getProjectBySlug } from "@/data/stats";
 
@@ -231,9 +232,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 rounded-[7px] bg-card border border-hairline font-mono text-[12px] text-ink"
+                className="px-3 py-1 rounded-[7px] bg-card border border-hairline font-mono text-[12px] text-ink inline-flex items-center gap-2"
               >
-                {tech}
+                <TechLogoGroup text={tech} size={14} max={2} />
+                <span>{tech}</span>
               </span>
             ))}
           </div>
